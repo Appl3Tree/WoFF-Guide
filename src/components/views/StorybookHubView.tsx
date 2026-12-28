@@ -135,12 +135,38 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       view: 'walkthrough',
     },
     {
+      label: 'Mirage Manual',
+      detail: `${summary.baseMiragesDone}/${summary.baseMiragesTotal} Base · ${summary.miragesDone}/${summary.miragesTotal}`,
+      value: summary.miragesDone,
+      max: summary.miragesTotal,
+      view: 'mirages',
+      progressClass: 'woff-progress-emerald',
+    },
+    {
+      label: 'Mastered Boards',
+      detail: `${summary.boardsMasteredDone} / ${summary.boardsGoalTarget} Goal (${summary.boardsTotal} total)`,
+      value: Math.min(summary.boardsMasteredDone, summary.boardsGoalTarget),
+      max: summary.boardsGoalTarget,
+      view: 'mirages',
+      anchorId: 'caretaker-planner',
+      progressClass: 'woff-progress-prism',
+    },
+    {
       label: 'Treasure Chests',
       detail: `${summary.chestsOpened} / ${summary.chestsTotal} chests (${summary.chestAreasDone}/${summary.chestAreasTotal} areas)`,
       value: summary.chestsOpened,
       max: summary.chestsTotal,
       view: 'chests',
       progressClass: 'woff-progress-prism',
+    },
+    {
+      label: 'Puzzle Switches & Seals',
+      detail: `${summary.switchesDone} / ${summary.switchesTotal} (${summary.sealsDone}/${summary.sealsTotal} Seals)`,
+      value: summary.switchesDone,
+      max: summary.switchesTotal,
+      view: 'chests',
+      anchorId: 'chests-tab-switches',
+      progressClass: 'woff-progress-emerald',
     },
     {
       label: 'Intervention Quests',
@@ -183,6 +209,14 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       max: summary.championsTotal,
       view: 'arena',
       progressClass: 'woff-progress-prism',
+    },
+    {
+      label: 'Coliseum Bouts',
+      detail: `${summary.coliseumDone} / ${summary.coliseumTotal} bouts`,
+      value: summary.coliseumDone,
+      max: summary.coliseumTotal,
+      view: 'arena',
+      anchorId: 'arena-tab-coliseum',
     },
     {
       label:

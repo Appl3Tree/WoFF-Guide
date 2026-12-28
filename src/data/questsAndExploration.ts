@@ -1204,6 +1204,10 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chestCount": 2,
     "mimicCount": 0,
     "subAreaBreakdown": "Entrance clearing: 1 · Tutorial clearing near Behemoth Murkrift: 1",
+    "chestItems": [
+      "Entrance clearing (left): Potion ×3",
+      "Tutorial clearing (right): Phoenix Down"
+    ],
     "notoriousChests": "Revisit in EX Dungeon Z for a separate 1-chest tally.",
     "revisitNote": "Accessible anytime via Sylver Park or World Map.",
     "tags": [
@@ -1219,7 +1223,10 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chestCount": 1,
     "mimicCount": 0,
     "jiantRequired": true,
-    "subAreaBreakdown": "Cornelia upper rampart balcony: 1",
+    "subAreaBreakdown": "Cornelia upper building rooftop: 1",
+    "chestItems": [
+      "Upper building rooftop (Jiant form): Occult Fan, Issue 1"
+    ],
     "notoriousChests": "Unreachable in Lilikin form — switch to Jiant form so Lann/Reynn can reach the high ledge.",
     "revisitNote": "Temporarily locked in Ch. 20; reopens post-True Ending.",
     "tags": [
@@ -1236,6 +1243,9 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chestCount": 1,
     "mimicCount": 0,
     "subAreaBreakdown": "Overworld path between Cornelia and Nether Nebula: 1",
+    "chestItems": [
+      "Overworld cliff path before Nether Nebula: Potion ×3"
+    ],
     "notoriousChests": "Tucked along the cliffside path outside Cornelia.",
     "revisitNote": "Always accessible via World Map.",
     "tags": [
@@ -1255,7 +1265,18 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Flutter",
       "Sizzle"
     ],
-    "subAreaBreakdown": "Cavern 1: 2 · Cavern 2: 2 · Cavern 3: 3 (behind Earth 50 & Earth 75 switches) · Secret Cavern 4: 2",
+    "subAreaBreakdown": "Cavern 1: 1 · Cavern 2: 3 · Cavern 3: 3 (behind Earth 50 & Earth 75 switches) · Secret Cavern 4: 2",
+    "chestItems": [
+      "Cavern 1 (entrance path): Libra Mirajewel",
+      "Cavern 2 (midway up ramps): Sleekstone",
+      "Cavern 2 (past Gimme Golem, bottom path): Potion ×3",
+      "Cavern 2 (Descend ledge to lower platform): Potion",
+      "Cavern 3 (past first Earth 50 switch bridge): Phoenix Down",
+      "Cavern 3 (past first Earth 50 switch bridge): Earth Hammer",
+      "Cavern 3 (right path past second Earth 75 switch): Mega-Potion",
+      "Secret Cavern 4 (winding left path — Smash/Flutter/Sizzle): Mega-Ether ×2",
+      "Secret Cavern 4 (winding left path — Smash/Flutter/Sizzle): Mega Phoenix ×2"
+    ],
     "notoriousChests": "Cavern 4 Secret Area requires both Smash and Flutter (plus Sizzle for ice barriers) to claim the final chests and starter trio.",
     "revisitNote": "Revisit once you have Smash, Flutter, and Sizzle Mirages.",
     "tags": [
@@ -1274,6 +1295,17 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Smash"
     ],
     "subAreaBreakdown": "Backroad 1: 3 · Backroad 2: 3 · Backroad 3: 2 · Secret Area (past exit gate): 1",
+    "chestItems": [
+      "Backroad 1 (semi-hidden against rock wall past entrance): Eye Drops ×3",
+      "Backroad 1 (left promontory): Girl’s Diary, Entry 1",
+      "Backroad 1 (across bridge around rock): Ether ×2",
+      "Backroad 2 (inside goblin stockade opening): Cure Seed",
+      "Backroad 2 (around fenced-off area): Eye Drops ×3",
+      "Backroad 2 (left through natural archway past guard gate): Phoenix Down ×2",
+      "Backroad 3 (left through gap in fence): Potion ×3",
+      "Backroad 3 (by watchtower and trees near stairs): Wobblestopper ×2",
+      "Secret Area (past exit gate, behind Black Chocochick): Ether ×10"
+    ],
     "notoriousChests": "Walk left past the Backroad 3 exit gate to enter the Secret Area with Black Chocochick and the 9th chest.",
     "revisitNote": "Always accessible via World Map.",
     "tags": [
@@ -1293,6 +1325,16 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Flutter"
     ],
     "subAreaBreakdown": "Branch 1: 1 · Branch 2: 2 · Branch 3: 2 · Branch 4: 2 · Secret Branch 5 (pyrefly maze): 1",
+    "chestItems": [
+      "Branch 1 (on slight rise): Rememb Herb ×2",
+      "Branch 2 (upper-left path): Phoenix Down",
+      "Branch 2 (behind Sizzle brush): Thunder Seed",
+      "Branch 3 (upper clearing): Gold Hourglass ×3",
+      "Branch 3 (on branch near Murkrift): Wobblestopper ×2",
+      "Branch 4 (right fork diversion): Remedy",
+      "Branch 4 (left path dead end): HP+ Seed",
+      "Secret Branch 5 (pyrefly maze, behind Magic Jar): Girl’s Diary, Entry 2"
+    ],
     "notoriousChests": "Follow the glowing pyreflies in Branch 5 without taking a wrong turn to reach Magic Jar and the Secret Area chest.",
     "revisitNote": "Always accessible via World Map.",
     "tags": [
@@ -1307,7 +1349,10 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chapterRange": "Chapter 5",
     "chestCount": 1,
     "mimicCount": 0,
-    "subAreaBreakdown": "Lakeside overlook after Pyreglow Forest: 1",
+    "subAreaBreakdown": "Forest Clearing lakeside overlook after Pyreglow Forest: 1",
+    "chestItems": [
+      "Forest Clearing lakeside overlook: Teleport Stone"
+    ],
     "notoriousChests": "Single overworld chest beside the shoreline.",
     "revisitNote": "Always accessible via Ice/Cornelia Region path.",
     "tags": [
@@ -1324,6 +1369,9 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "mimicCount": 0,
     "jiantRequired": true,
     "subAreaBreakdown": "Sherlotta’s Solace Inn upper shelf/balcony: 1",
+    "chestItems": [
+      "Sherlotta’s Solace Inn upper shelf (Jiant form): Rename Prism"
+    ],
     "notoriousChests": "Switch to Jiant form inside/beside Sherlotta’s Solace (also examine the white cat in Maxima for Old Personal Posting 1).",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
@@ -1345,6 +1393,16 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Flutter"
     ],
     "subAreaBreakdown": "Slip 1: 2 · Slip 2: 2 · Slip 3: 2 · Secret Slip (11 Wt / 100 Earth switch): 1 · Slip 4: 1",
+    "chestItems": [
+      "Slip 1 (right through Sizzle ice blocks): Phoenix Down ×2",
+      "Slip 1 (ice-slide puzzle to encased chest): Potion ×3",
+      "Slip 2 (down slope platform): Blizzard Seed",
+      "Slip 2 (down slope behind Sizzle block): Wobblestopper ×3",
+      "Slip 3 (down-left ice block): Defense+ Mirajewel",
+      "Slip 3 (outer route): Squishsparkly",
+      "Secret Slip (past 11 Wt / 100 Earth switch & Holy Dragon): Elixir",
+      "Slip 4 (down-right path from previous platform): Ether ×3"
+    ],
     "notoriousChests": "Requires a 11+ Weight / 100+ Earth Resistance stack on the Slip 3 Puzzle Switch to reach Holy Dragon and the secret chest.",
     "revisitNote": "Revisit with high Earth Resistance Mirages.",
     "tags": [
@@ -1361,6 +1419,10 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "mimicCount": 0,
     "jiantRequired": true,
     "subAreaBreakdown": "Harbor market ledges: 2",
+    "chestItems": [
+      "Harbor left upper ledge (Jiant form): Occult Fan, Issue 2",
+      "Harbor docks approach ledge after path opens (Jiant form): Girl’s Diary, Entry 3"
+    ],
     "notoriousChests": "Both chests require Jiant form (also check the tree by the Gate in Maxima for Old Journalist Notes 2).",
     "revisitNote": "Temporarily inaccessible during Ch. 20 crisis; reopens after True Ending.",
     "tags": [
@@ -1381,6 +1443,28 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Zap"
     ],
     "subAreaBreakdown": "Station 1: 2 (incl. 1 Mimic) · Station 2: 4 · Secret Ghost Ship: 11 (incl. 1 Mimic) · Station 3: 3 (incl. 1 Mimic)",
+    "chestItems": [
+      "Station 1 (by the hut — Mimic encounter): Mimic (counts!)",
+      "Station 1 (small water island): Water Seed",
+      "Station 2 (gangplank onto docked ship): Strength+ Seed",
+      "Station 2 (lower steps platform): Swirlshell",
+      "Station 2 (Flutter to next boat): Phoenix Down ×2",
+      "Secret Ghost Ship (Bell order 2-1-3): Haste Stone ×2",
+      "Secret Ghost Ship (Bell order 2-1-3): Ether ×3",
+      "Secret Ghost Ship (Bell order 2-1-3): Phoenix Down ×5",
+      "Secret Ghost Ship (Bell order 2-1-3): Water Spellstone ×5",
+      "Secret Ghost Ship (Bell order 2-1-3): Holy Torch ×2",
+      "Secret Ghost Ship (Bell order 2-1-3): Elixir",
+      "Secret Ghost Ship (Bell order 2-1-3): Turbo Ether",
+      "Secret Ghost Ship (Bell order 2-1-3): Remedy ×2",
+      "Secret Ghost Ship (Bell order 2-1-3): Phoenix Pinion",
+      "Secret Ghost Ship (Bell order 2-1-3): Star Curtain ×5",
+      "Secret Ghost Ship (Bell order 2-1-3 — Mimic encounter): Mimic (counts!)",
+      "Station 2 (ship docked beside Secret Station): Fish Scale ×5",
+      "Station 3 (right dock — Mimic encounter): Mimic (counts!)",
+      "Station 3 (Flutter across gap): Potion ×3",
+      "Station 3 (far platform): Swirlshell"
+    ],
     "notoriousChests": "EXACT 20 CHESTS (3 Mimics included): Ring the three Station 2 bells in order (2nd, 1st, 3rd encountered) to summon the Ghost Ship holding 11 chests + Kupicaroon. Faris’s Pirate Ship story deck has 0 chests.",
     "revisitNote": "Bring Water Resistance (5 Wt / 50 Water ×2) plus Sizzle and Zap.",
     "tags": [
@@ -1397,6 +1481,9 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chestCount": 1,
     "mimicCount": 0,
     "subAreaBreakdown": "Low Seas landing beach: 1",
+    "chestItems": [
+      "Low Seas rock structure beside landing beach: Elixir"
+    ],
     "notoriousChests": "Single shoreline chest before ascending The Dragon Scars (Dramut also spawns here in Maxima).",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
@@ -1415,8 +1502,26 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Flutter",
       "Smash"
     ],
-    "subAreaBreakdown": "Scar 1: 4 · Scar 2: 5 · Scar 3: 5 · Secret Scar (outer cliff path): 2",
-    "notoriousChests": "Use Flutter across wind gaps and Smash on rockfalls; Secret Scar houses Cerberus and 2 chests.",
+    "subAreaBreakdown": "Scar 1: 4 · Scar 2: 5 · Scar 3 & Secret Scar: 3 · Scar 4: 3 · Scar 5: 1",
+    "chestItems": [
+      "Scar 1 (left at entrance fork): Frigicite ×5",
+      "Scar 1 (inside dragon nest): Hi-Potion ×3",
+      "Scar 1 (Flutter across gap, descend below): Phoenix Down ×2",
+      "Scar 1 (guarded by Red Dragons): Wobblestopper ×3",
+      "Scar 2 (shallow cave): Frigicite ×4",
+      "Scar 2 (leftmost Descend point, two levels down): Ether ×3",
+      "Scar 2 (right ledge): Remedy ×2",
+      "Scar 2 (Flutter point off main path): Cure Seed",
+      "Scar 2 (right Flutter point): Remedy",
+      "Scar 3 (side branch): Hi-Potion ×2",
+      "Scar 3 (upper winding path): Dragon Scale ×4",
+      "Secret Scar (guarded by Cerberus): Fluffiflower",
+      "Scar 4 (drop down one level): Wobblestopper ×2",
+      "Scar 4 (second Descend platform): Fire Resistance+ Seed",
+      "Scar 4 (other Descend point, two levels down): Phoenix Down",
+      "Scar 5 (early Flutter point along path): Hi-Potion"
+    ],
+    "notoriousChests": "Use Flutter across wind gaps and Smash on rockfalls; Secret Scar houses Cerberus and the Fluffiflower chest.",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
       "base"
@@ -1432,6 +1537,9 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "mimicCount": 0,
     "jiantRequired": true,
     "subAreaBreakdown": "Agarthir town square ledge: 1",
+    "chestItems": [
+      "Town square ledge (Jiant form): Girl’s Diary, Entry 4"
+    ],
     "notoriousChests": "Switch to Jiant form to open the chest (and grab Old Journalist Notes 3 in the right-hand corner near the Gate in Maxima).",
     "revisitNote": "Temporarily Cogna-locked in Ch. 20–21; reopens post-True Ending.",
     "tags": [
@@ -1449,6 +1557,9 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "mimicCount": 0,
     "jiantRequired": true,
     "subAreaBreakdown": "Nibelheim town square beside NPC: 1",
+    "chestItems": [
+      "Town square beside NPC (Jiant form): Earth Hammer ×3"
+    ],
     "notoriousChests": "Switch to Jiant form to open the chest (and grab Old Journalist Notes 4 in the alley beside the Honey Bee Inn in Maxima).",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
@@ -1468,8 +1579,18 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Chill",
       "Smash"
     ],
-    "subAreaBreakdown": "Cauldron 1: 3 (4 Wt/50 Fire & 5 Wt/50 Fire switches) · Cauldron 2: 2 · Cauldron 3: 2 · Secret Cauldron: 1",
-    "notoriousChests": "Defeat the 3× Memecoleous Murkrift in Cauldron 3, Chill the lava, and press the 12 Wt / 150 Fire switch to reach Phoenix and the 8th chest.",
+    "subAreaBreakdown": "Cauldron 1: 3 (4 Wt/50 Fire & 5 Wt/50 Fire switches) · Cauldron 2: 3 · Cauldron 3: 2",
+    "chestItems": [
+      "Cauldron 1 (down spiral path): Agility+ Seed",
+      "Cauldron 1 (across Puzzle Switch bridge): Jaggejaw",
+      "Cauldron 1 (upper ledge past Chill lava): Hi-Ether ×2",
+      "Cauldron 2 (lower circular path): Hi-Potion ×2",
+      "Cauldron 2 (lower path past Smash boulder): Bomb Fragment ×4",
+      "Cauldron 2 (lower-right Smash path): Phoenix Pinion",
+      "Cauldron 3 (lower circular path): Phoenix Down",
+      "Cauldron 3 (right of save point): Hi-Potion"
+    ],
+    "notoriousChests": "Defeat the 3× Memecoleous Murkrift in Cauldron 3, Chill the lava, and press the 12 Wt / 150 Fire switch to reach Secret Cauldron (Phoenix).",
     "revisitNote": "Revisit with Chill + 150 Fire Resistance.",
     "tags": [
       "base"
@@ -1487,6 +1608,12 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Chill"
     ],
     "subAreaBreakdown": "Fen 1: 1 · Fen 2: 2 · Secret Fen (14 Wt / 25 Water switch): 1",
+    "chestItems": [
+      "Fen 1 (left around circular pool): Chimeric Wing ×4",
+      "Fen 2 (across water crossing): Aero Seed",
+      "Fen 2 (south past ambush): Remedy",
+      "Secret Fen (across bridge / past 14 Wt / 25 Water switch): Remedy ×2"
+    ],
     "notoriousChests": "Press the 14+ Weight / 25+ Water Resistance switch in Fen 2 to unlock Secret Fen (Flan Princess & Malboro Menace).",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
@@ -1501,7 +1628,10 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chapterRange": "Chapter 13",
     "chestCount": 1,
     "mimicCount": 0,
-    "subAreaBreakdown": "Desert Caravan camp: 1",
+    "subAreaBreakdown": "Desert Caravan camp beside portal: 1",
+    "chestItems": [
+      "Desert Caravan camp beside portal: Occult Fan, Issue 3"
+    ],
     "notoriousChests": "Open the camp chest while picking up the Merchant’s Bizzy-izzyness Miniventures (bring a Flan for Her Jiggly Highness).",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
@@ -1516,8 +1646,17 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chapterRange": "Chapter 13",
     "chestCount": 7,
     "mimicCount": 0,
-    "subAreaBreakdown": "Toil 1: 1 · Toil 2: 2 · Secret Toil (center sandpit drop): 1 · Toil 4: 1 · Toil 5: 1 · Toil 6: 1",
-    "notoriousChests": "Drop into the central quicksand pit in Toil 2 to reach Secret Toil (Sphinx + Lure Mirajewel chest).",
+    "subAreaBreakdown": "Toil 1: 1 · Toil 2: 2 · Toil 3: 1 (Lure Mirajewel) · Secret Toil: 1 (Sphinx Memento) · Toil 4–5: 2",
+    "chestItems": [
+      "Toil 1 (semi-hidden behind rock): Gysahl Greens ×3",
+      "Toil 2 (lower level): Eye Drops ×2",
+      "Toil 2 (lower-level front exit dead end): Raise Seed",
+      "Toil 3 (bottom of sand ramp): Lure Mirajewel",
+      "Secret Toil (center quicksand pit drop, guarded by Sphinx): Sphinx Memento",
+      "Toil 5 (just past entrance): Hi-Potion ×2",
+      "Toil 4 (hidden ledge reached back from Toil 5): Phoenix Pinion"
+    ],
+    "notoriousChests": "Drop into the central quicksand pit in Toil 2 to reach Secret Toil (Sphinx + Sphinx Memento chest; once opened, that chest disappears on revisit). Grab Lure Mirajewel at the bottom of the Toil 3 ramp.",
     "revisitNote": "Revisit Toil 6 after Ch. 14 for Chrome Giant Murkrift (and Moomba in Maxima).",
     "tags": [
       "base"
@@ -1537,6 +1676,25 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Flutter"
     ],
     "subAreaBreakdown": "Ophian 1: 4 · Ophian 2: 4 · Ophian 3: 4 · Ophian 4: 3 · Secret Ophian (eastern Flutter gap): 2",
+    "chestItems": [
+      "Ophian 1 (down stairs, left): Potion ×9",
+      "Ophian 1 (right behind Zap barrier): Hi-Potion ×2",
+      "Ophian 1 (right behind Zap barrier): Electro Marble ×3",
+      "Ophian 1 (past patrol behind second Zap barrier): Potion ×9",
+      "Ophian 2 (left gangway past stairs): Eldbox",
+      "Ophian 2 (along gangway): Hi-Potion ×2",
+      "Ophian 2 (along gangway): Phoenix Down ×2",
+      "Ophian 2 (down stairs behind Zap barrier): Phoenix Down ×5",
+      "Ophian 3 (immediately past staircase): Eldbox",
+      "Ophian 3 (left of staircase): Wobblestopper ×3",
+      "Ophian 3 (right behind Zap barrier): Lightning Marble",
+      "Ophian 3 (around past stairs): Eldbox",
+      "Ophian 4 (starting outer gangway): Turbo Ether ×2",
+      "Ophian 4 (inner gangway around central structure): Lightning Spellstone ×2",
+      "Ophian 4 (upper chamber): Turbo Ether ×2",
+      "Secret Ophian (eastern Flutter ledge chamber): Occult Fan, Issue 4",
+      "Secret Ophian (eastern Flutter ledge chamber): Girl’s Diary, Entry 5"
+    ],
     "notoriousChests": "Use Flutter on the eastern ledge of Ophian 4 to reach Mist Dragon and the final 2 chests.",
     "revisitNote": "Revisit anytime once Lann and Reynn regain Prism Cases.",
     "tags": [
@@ -1554,8 +1712,19 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "supportRequired": [
       "Zap"
     ],
-    "subAreaBreakdown": "Sector 1: 2 · Sector 2: 2 (incl. 1 Mimic) · Sector 3: 2 (incl. 1 Mimic) · Sector 4: 2 · Secret Sector: 1",
-    "notoriousChests": "Includes 2 Mimic chests; hand the Gimme Golem item in Sector 4 and clear the timed switch run to enter Secret Sector (Gigantuar / Gigantrot).",
+    "subAreaBreakdown": "Sector 1: 2 · Sector 2: 2 (incl. 1 Mimic Jackpot) · Sector 3: 2 (incl. 1 Mimic Jackpot) · Sector 4: 2 · Secret Sector: 1",
+    "chestItems": [
+      "Sector 1 (down right staircase): Wobblestopper ×2",
+      "Sector 1 (down right staircase): Tranquilizer ×2",
+      "Sector 2 (down-right platform — Mimic encounter): Mimic Jackpot (counts!)",
+      "Sector 2 (across pipe): Lightning Spellstone ×2",
+      "Sector 3 (main platform): Dazzledisk",
+      "Sector 3 (right platform — Mimic encounter): Mimic Jackpot (counts!)",
+      "Sector 4 (up stairs): Shell Stone ×2",
+      "Sector 4 (left along newly opened pipe): Phoenix Pinion ×2",
+      "Secret Sector (bottom-left pipe): Hi-Ether ×2"
+    ],
+    "notoriousChests": "Includes 2 Mimic Jackpot chests; hand the Gimme Golem item in Sector 4 and clear the timed switch run to enter Secret Sector (Gigantuar / Gigantrot).",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
       "base"
@@ -1569,7 +1738,17 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chapterRange": "Chapter 16",
     "chestCount": 8,
     "mimicCount": 0,
-    "subAreaBreakdown": "Segment 1: 2 · Segment 2: 2 · Segment 3: 2 · Segment 4: 1 · Secret Tower (left of Segment 4 entrance): 1",
+    "subAreaBreakdown": "Lower Bridge & Secret Tower: 2 · Ascent Left Side: 3 · Ascent Right Side (after Jump Pad): 3",
+    "chestItems": [
+      "Lower Bridge (halfway down): Elixir",
+      "Bottom Bridge / Secret Tower (clear Mythril Giants): Stealth Mirajewel",
+      "Ascent Left Side (1/3): Phoenix Pinion",
+      "Ascent Left Side (2/3): Protect Stone ×4",
+      "Ascent Left Side (3/3): Mega Phoenix",
+      "Ascent Right Side (top, after Jump Pad): Remedy+ ×2",
+      "Ascent Right Side (middle): Earth Spellstone ×3",
+      "Ascent Right Side (bottom): X-Potion"
+    ],
     "notoriousChests": "Defeat every Mythril Giant in Segments 3 and 4 so the left tower in Segment 4 opens (Stealth Mirajewel + Iron Giant).",
     "revisitNote": "Segment 2 is also the ONLY spawn for Minotaurs in Miniventure #35.",
     "tags": [
@@ -1585,8 +1764,11 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chestCount": 1,
     "mimicCount": 0,
     "jiantRequired": true,
-    "subAreaBreakdown": "Library of the Ancients upper shelf: 1",
-    "notoriousChests": "Switch to Jiant form inside the Library (also examine the back-alley white cat for Old Personal Posting 3 and read all library books).",
+    "subAreaBreakdown": "Left of save point / Library approach: 1",
+    "chestItems": [
+      "Left of save point / Library upper shelf (Jiant form): Girl’s Diary, Entry 6"
+    ],
+    "notoriousChests": "Switch to Jiant form inside Tometown (also examine the back-alley white cat for Old Personal Posting 3 and read all library books).",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
       "base",
@@ -1606,7 +1788,28 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Sizzle",
       "Smash"
     ],
-    "subAreaBreakdown": "Necropolis 1: 3 · Necropolis 2: 4 · Necropolis 3: 4 · Necropolis 4: 4 · Necropolis 5: 2 · Secret Necropolis: 2",
+    "subAreaBreakdown": "Necropolis 1: 4 · Necropolis 2: 3 · Necropolis 3: 4 · Necropolis 4: 3 · Necropolis 5: 3 · Secret Necropolis: 2",
+    "chestItems": [
+      "Necropolis 1 (through open container tunnel, right): Hi-Ether ×3",
+      "Necropolis 1 (winding ramps): Agility+ Mirajewel",
+      "Necropolis 1 (along railcar roofs): Phoenix Pinion ×2",
+      "Necropolis 1 (hidden behind left green container): Remedy ×3",
+      "Necropolis 2 (far right): Remedy ×2",
+      "Necropolis 2 (up long railcar bridge): Phoenix Pinion ×2",
+      "Necropolis 2 (left platform): Ether ×4",
+      "Necropolis 3 (up girder bridge, second platform): Hi-Potion ×4",
+      "Necropolis 3 (up girder bridge, second platform): Eye Drops ×3",
+      "Necropolis 3 (central platform): Wearwheel",
+      "Necropolis 3 (central platform): Dark Resistance+ Seed",
+      "Necropolis 4 (down path): Remedy ×2",
+      "Necropolis 4 (down diversion off left girder): Phoenix Down ×3",
+      "Necropolis 4 (behind Zap machine path): Phoenix Pinion ×3",
+      "Necropolis 5 (down ramp, right and down): Mega Phoenix",
+      "Necropolis 5 (upper path): Megalixir",
+      "Necropolis 5 (down-left from save point): Wearwheel",
+      "Secret Necropolis (descend ramp, left railcar): Phoenix Down ×2",
+      "Secret Necropolis (down along two railcars): Magic+ Seed"
+    ],
     "notoriousChests": "Operate Zap cranes systematically; press the 11 Wt / 100 Thunder switch in Necropolis 5 for Secret Necropolis (2 chests + 5 Murkrifts).",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
@@ -1621,7 +1824,10 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chapterRange": "Chapters 17–18",
     "chestCount": 1,
     "mimicCount": 0,
-    "subAreaBreakdown": "Train Station platform: 1",
+    "subAreaBreakdown": "Train Station upper platform (up stairs, right): 1",
+    "chestItems": [
+      "Train Station upper platform (up stairs, right): Turbo Ether ×2"
+    ],
     "notoriousChests": "Loot the platform chest when speaking to the Dancer’s Dilemma NPC.",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
@@ -1636,7 +1842,10 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chapterRange": "Chapter 18",
     "chestCount": 1,
     "mimicCount": 0,
-    "subAreaBreakdown": "Overworld path outside Port Besaid: 1",
+    "subAreaBreakdown": "Overworld path south outside Port Besaid: 1",
+    "chestItems": [
+      "Overworld path south outside Port Besaid: Star Curtain ×5"
+    ],
     "notoriousChests": "Note: the one-time underwater swim sequence with Tidus has 0 treasure chests (only sparkle pickups).",
     "revisitNote": "Always accessible via World Map.",
     "tags": [
@@ -1652,7 +1861,10 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chestCount": 1,
     "mimicCount": 0,
     "jiantRequired": true,
-    "subAreaBreakdown": "Alchemist / lab rooftop ledge: 1",
+    "subAreaBreakdown": "Alchemist / lab building rooftop ledge: 1",
+    "chestItems": [
+      "Alchemist building rooftop (Jiant form): Remedy+"
+    ],
     "notoriousChests": "Switch to Jiant form to reach the elevated chest (and examine the white cat around the corner near the Gate for Old Personal Posting 4).",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
@@ -1671,7 +1883,23 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "supportRequired": [
       "Zap"
     ],
-    "subAreaBreakdown": "Quacheon 1–6: 11 · Secret Quacheon 7 (unlocked via 'The Sunken Temple’s Secret'): 3",
+    "subAreaBreakdown": "Quacheon 1–5: 11 · Secret Quacheon 7 (unlocked via 'The Sunken Temple’s Secret'): 3",
+    "chestItems": [
+      "Quacheon 1 (tunnel, up right wall): Pick-Me-Up",
+      "Quacheon 1 (side of wall): Wobblestopper",
+      "Quacheon 1 (left ledge, same level): Lightning Marble ×3",
+      "Quacheon 2 (bottom, up right wall platform): Charmchime",
+      "Quacheon 2 (climb wall onto structure roof): Lightning Marble ×4",
+      "Quacheon 2 (left wall down to obscured platform): Phoenix Down ×2",
+      "Quacheon 3 (left, up wall onto roof): Pick-Me-Up ×2",
+      "Quacheon 3 (upper roof): Lightning Marble ×2",
+      "Quacheon 4 (climb up to roof): Charmchime",
+      "Quacheon 5 (halfway along cavern): Elixir",
+      "Quacheon 5 (left end of cavern): Holy Torch ×2",
+      "Secret Quacheon 7 (via non-repeatable 'The Sunken Temple’s Secret'): Curaga Mirajewel",
+      "Secret Quacheon 7 (via non-repeatable 'The Sunken Temple’s Secret'): Water Resistance++ Seed",
+      "Secret Quacheon 7 (via non-repeatable 'The Sunken Temple’s Secret'): Resist Blindness Seed"
+    ],
     "notoriousChests": "WATCHPOINT: 3 of the 14 chests sit inside Secret Quacheon 7, unlocked ONLY by clearing non-repeatable Intervention Quest #27 'The Sunken Temple’s Secret'. Open all 3 chests immediately!",
     "revisitNote": "Revisit Quacheon 7 during or after Intervention #27.",
     "tags": [
@@ -1688,6 +1916,9 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chestCount": 1,
     "mimicCount": 0,
     "subAreaBreakdown": "Exterior approach to The Crystal Tower: 1",
+    "chestItems": [
+      "Bottom of exterior approach to Crystal Tower: Herald Report, Excerpt 1"
+    ],
     "notoriousChests": "Single overworld chest before entering the Crystal Tower.",
     "revisitNote": "Always accessible via World Map.",
     "tags": [
@@ -1702,8 +1933,24 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chapterRange": "Chapter 19",
     "chestCount": 10,
     "mimicCount": 0,
-    "subAreaBreakdown": "1F–6F: 9 (incl. 9 Wt/75 Wind on 3F & 10 Wt/75 Earth on 5F) · Ground Floor Secret Basement: 1",
-    "notoriousChests": "Defeat every Kuza Kit and Kuza Beast across the tower to collect the Gimme Golem items, then descend the Ground Floor staircase.",
+    "supportRequired": [
+      "Smash",
+      "Flutter"
+    ],
+    "subAreaBreakdown": "1F–6F: 10 (incl. 9 Wt/75 Wind on 3F & 10 Wt/75 Earth on 5F; Ground Floor Secret Basement unlocks past Clearcryst Gimme Golem)",
+    "chestItems": [
+      "1F–2F (first crossing): X-Potion",
+      "2F (behind Smash broken masonry): Hi-Ether ×3",
+      "3F (past Kuza Beast / 9 Wt / 75 Wind switch): Phoenix Pinion ×3",
+      "3F–4F (across bridge): Remedy+",
+      "4F (orange crystal warp platform): Mega Phoenix",
+      "4F (top platform): Wobblestopper ×3",
+      "5F (across landing bridge): Remedy ×3",
+      "5F (behind Smash fallen masonry / 10 Wt / 75 Earth switch): Elixir",
+      "6F (across bridge, down to Flutter point): Lightning Spellstone",
+      "6F (across bridge, down to Flutter point): Ice Spellstone"
+    ],
+    "notoriousChests": "Defeat every Kuza Kit and Kuza Beast across the tower to collect the 4 Clearcrysts for the Ground Floor Secret Basement Gimme Golem.",
     "revisitNote": "Always accessible via Warp Crystals.",
     "tags": [
       "base"
@@ -1717,7 +1964,14 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chapterRange": "Chapter 21",
     "chestCount": 5,
     "mimicCount": 0,
-    "subAreaBreakdown": "Ascent 2: 1 · Ascent 4: 1 · Final Ascent: 3",
+    "subAreaBreakdown": "Ascent 2: 2 · Ascent 4: 1 · Final Ascent: 2",
+    "chestItems": [
+      "Ascent 2 (left around first link, then right): Mega-Potion",
+      "Ascent 2 (far left side of link): Mega Phoenix",
+      "Ascent 4 (teleporter exit): Mega-Ether",
+      "Final Ascent (up right side of first link and around): Remedy+",
+      "Final Ascent (short distance south of teleporter exit): Elixir"
+    ],
     "notoriousChests": "Check behind teleport barriers on Ascent 2/4/6; take the southern teleporter in Ascent 5 for Secret Ascent (Paleberry King).",
     "revisitNote": "Always accessible via Agarthir Cathedral.",
     "tags": [
@@ -1733,6 +1987,35 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chestCount": 27,
     "mimicCount": 0,
     "subAreaBreakdown": "Ordeal 1: 3 · Ordeal 2: 2 · Ordeal 3: 4 · Ordeal 4: 3 · Ordeal 5: 1 · Ordeal 7: 2 · Ordeal 8: 12 (incl. 3 behind 11 Wt / 125 Ice switch)",
+    "chestItems": [
+      "Ordeal 1 (initial path): Mega Phoenix",
+      "Ordeal 1 (up at cross intersection): X-Potion ×2",
+      "Ordeal 1 (down lower pipe): Remedy ×2",
+      "Ordeal 2 (descend, short pipe, up structure side): Turbo Ether ×2",
+      "Ordeal 2 (left structure climb & descend): Phoenix Pinion",
+      "Ordeal 3 (next structure, up two levels): Elixir",
+      "Ordeal 3 (right branch): Remedy ×2",
+      "Ordeal 3 (up two levels, down one level): X-Potion",
+      "Ordeal 3 (right detour): Mega-Ether",
+      "Ordeal 4 (attached to wall past Carbuncle #1): Mega Phoenix",
+      "Ordeal 4 (base before next structure): Protect Stone ×3",
+      "Ordeal 4 (on connecting pipe): Remedy+",
+      "Ordeal 5 (up two levels, left): Wobblestopper ×6",
+      "Ordeal 7 (up two levels past Carbuncle #2): Hi-Potion ×9",
+      "Ordeal 7 (left pipe across to next structure, up one level): Megalixir",
+      "Ordeal 8 (1/12 — up two levels): Hi-Ether ×6",
+      "Ordeal 8 (2/12 — right structure): Phoenix Pinion ×2",
+      "Ordeal 8 (3/12 — right pipe): Remedy ×2",
+      "Ordeal 8 (4/12 — climb previous structure wall): Shell Stone ×3",
+      "Ordeal 8 (5/12 — left wall, up two levels): Turbo Ether ×2",
+      "Ordeal 8 (6/12 — across upper pipe): Mega-Ether",
+      "Ordeal 8 (7/12 — down and left): X-Potion",
+      "Ordeal 8 (8/12 — down three levels behind Carbuncle #3): Megalixir ×3",
+      "Ordeal 8 (9/12 — left across pipe): Haste Stone ×2",
+      "Ordeal 8 (10/12 — behind 11 Wt / 125 Ice switch, lower tier): Mega-Potion ×2",
+      "Ordeal 8 (11/12 — behind 11 Wt / 125 Ice switch, lower tier): Remedy+ ×2",
+      "Ordeal 8 (12/12 — behind 11 Wt / 125 Ice switch, lower tier): Mega Phoenix ×2"
+    ],
     "notoriousChests": "Largest chest cluster in the game (27 chests, 12 in Ordeal 8 alone). Defeat all 5 Auto-Reflect Carbuncles with physical hits and bring an 11 Wt / 125 Ice stack for Ordeal 8’s lower 3 chests.",
     "revisitNote": "Accessible anytime via Ends of Grymoire (Secret Ordeal opens post-True Ending).",
     "tags": [
@@ -1748,6 +2031,9 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chestCount": 1,
     "mimicCount": 0,
     "subAreaBreakdown": "Right of the main deck elevator: 1",
+    "chestItems": [
+      "Main deck, right of the lift: Herald Report, Excerpt 2"
+    ],
     "notoriousChests": "Grab the chest to the right of the lift (and examine the left-wing white cat in Maxima for Old Personal Posting 5).",
     "revisitNote": "Accessible via Gate / Airship.",
     "tags": [
@@ -1764,6 +2050,9 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "mimicCount": 0,
     "jiantRequired": true,
     "subAreaBreakdown": "Opposite side of the Airship bridge: 1",
+    "chestItems": [
+      "Opposite side of the Airship bridge (Jiant form): Mega Phoenix"
+    ],
     "notoriousChests": "Select 'Airship Interior' from Sylver Square’s portal and open the chest in Jiant form.",
     "revisitNote": "Always accessible from Ch. 21 onward.",
     "tags": [
@@ -1783,6 +2072,18 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Sizzle"
     ],
     "subAreaBreakdown": "Area 1 (Sunken Temple): 4 (Chest #1 = EXP Boost Mirajewel!) · Area 2 (Mire): 2 · Area 3 (Docks, 10 Wt/100 Water switch + Adamantoise): 2 · Area 4 (Icicle Ridge): 2 (incl. 1 Mimic)",
+    "chestItems": [
+      "Area 1 (straight down from entrance portal): EXP Boost Mirajewel",
+      "Area 1 (right and up): Water Spellstone ×3",
+      "Area 1 (slightly down and right): Gold Hourglass ×4",
+      "Area 1 (right and down): Hi-Ether ×5",
+      "Area 2 (down-left before second ice bridge): Loco Weed ×2",
+      "Area 2 (far side left, ambush-guarded): Turbo Ether ×2",
+      "Area 3 (island past 10 Wt / 100 Water switch & Adamantoise — left): Mega-Ether",
+      "Area 3 (island past 10 Wt / 100 Water switch & Adamantoise — right): Remedy+",
+      "Area 4 (right-down path — Mimic encounter): Mimic (counts!)",
+      "Area 4 (left-down from save point): X-Potion ×3"
+    ],
     "notoriousChests": "Enter the right-hand portal in Girl’s Tearoom immediately in postgame to grab Chest #1 (EXP Boost Mirajewel).",
     "revisitNote": "Unlocked after True Ending + all 41 Base Interventions.",
     "tags": [
@@ -1801,8 +2102,21 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "supportRequired": [
       "Zap"
     ],
-    "subAreaBreakdown": "Area 1 (Prison exterior): 2 · Area 2 (Prison interior): 3 · Area 3 (Train Graveyard, Zap Crane 02): 4 (incl. 1 Mimic Jackpot) · Area 4 (Crystal Tower): 2 (incl. Arise Mirajewel)",
-    "notoriousChests": "Middle portal in Girl’s Tearoom; defeat the Mimic Jackpot in Area 3 so it counts toward 253.",
+    "subAreaBreakdown": "Area 1 (Prison exterior): 2 · Area 2 (Prison interior): 3 · Area 3 (Train Graveyard, Zap Crane 02): 4 (incl. Arise Mirajewel & 1 Mimic Jackpot) · Area 4 (Crystal Tower): 2",
+    "chestItems": [
+      "Area 1 (immediately below entrance portal): Mega-Potion",
+      "Area 1 (right side): Mega-Ether",
+      "Area 2 (across round platform and down): Phoenix Pinion",
+      "Area 2 (upper circular gangway): Lightning Spellstone ×2",
+      "Area 2 (upper circular gangway): Flash Bomb ×3",
+      "Area 3 (carriage moved by Zap Crane 02): Megalixir",
+      "Area 3 (carriage moved by Zap Crane 02): Arise Mirajewel",
+      "Area 3 (upper girder platform — Mimic encounter): Mimic Jackpot (counts!)",
+      "Area 3 (upper girder platform): War Gong ×3",
+      "Area 4 (down from staircase): Mega Phoenix",
+      "Area 4 (down from staircase): Haste Stone ×4"
+    ],
+    "notoriousChests": "Middle portal in Girl’s Tearoom; activate Zap Crane 02 in Area 3 for Megalixir + Arise Mirajewel, and defeat the Area 3 Mimic Jackpot so it counts toward 253.",
     "revisitNote": "Unlocked after True Ending + all 41 Base Interventions.",
     "tags": [
       "base",
@@ -1821,8 +2135,24 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Flutter",
       "Chill"
     ],
-    "subAreaBreakdown": "Area 2 (Dragon Scars Flutter point): 1 · Area 3 (Castle Exnine pipes): 11 · Area 4 (Valley Seven Chill lava): 2 (incl. Agility++ Mirajewel)",
-    "notoriousChests": "Left portal in Girl’s Tearoom; 11 of its 14 chests sit along the Area 3 Exnine pipe maze.",
+    "subAreaBreakdown": "Area 2 (Dragon Scars Flutter crossing): 1 (Agility++ Mirajewel) · Area 3 (Castle Exnine pipes): 11 · Area 4 (Valley Seven Chill lava): 2",
+    "chestItems": [
+      "Area 2 (Dragon Scars Flutter crossing): Agility++ Mirajewel",
+      "Area 3 (straight up on Castle Exnine pipes): Dream Powder",
+      "Area 3 (right pipe and up): Potion ×6",
+      "Area 3 (up two vertical walls): Hi-Potion ×3",
+      "Area 3 (left wall climb): X-Potion ×2",
+      "Area 3 (pipe leading down): Mega-Potion",
+      "Area 3 (lower platform): Ether ×5",
+      "Area 3 (left pipe): Hi-Ether ×4",
+      "Area 3 (up pipe, around right): Turbo Ether ×2",
+      "Area 3 (down walls): Mega-Ether",
+      "Area 3 (down two more platforms): Elixir",
+      "Area 3 (right pipe platform): Megalixir",
+      "Area 4 (Valley Seven — past Chill lava patch): Fire Spellstone ×3",
+      "Area 4 (top left bridge, down spiral path): Phoenix Pinion"
+    ],
+    "notoriousChests": "Left portal in Girl’s Tearoom; grab Agility++ Mirajewel at the Area 2 Flutter crossing, then sweep all 11 chests along the Area 3 Exnine pipe maze.",
     "revisitNote": "Unlocked after True Ending + all 41 Base Interventions.",
     "tags": [
       "base",
@@ -1838,6 +2168,9 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chestCount": 1,
     "mimicCount": 0,
     "subAreaBreakdown": "Area 6 (Wellspring Woods save-crystal room): 1 (Girl’s Diary, Entry 14)",
+    "chestItems": [
+      "Area 6 (Wellspring Woods save-crystal room, beside Treasure Trove bush): Girl’s Diary, Entry 14"
+    ],
     "notoriousChests": "Final chest (#253/253) for 'Treasure Liberator', right beside the best Lv. 99 / 100-Board XP farming crystal in the game.",
     "revisitNote": "Unlocks in Girl’s Tearoom after clearing EX Dungeons A, B, and C.",
     "tags": [

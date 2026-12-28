@@ -106,6 +106,7 @@ function ModalLoadingFallback({
       open={true}
       onClose={onClose}
       closeDisabled={closeDisabled}
+      shouldRestoreFocus={() => false}
       title={title}
       maxWidthClass="max-w-md"
     >
@@ -154,7 +155,10 @@ export function App() {
   const mainRef = useRef<HTMLElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const drawerTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const skipDrawerFocusRestoreRef = useRef(false);
+  const overlayReturnFocusRef = useRef<HTMLElement | null>(null);
+  const skipOverlayFocusRestoreRef = useRef(false);
+  const activeOverlayRef = useRef<OverlayKind>('none');
+  const prevEffectiveOverlayRef = useRef<OverlayKind | 'conflict'>('none');
 
   const summary = useMemo(
     () => getProgressSummary(state.checked, state.preferences.platform),
@@ -164,44 +168,99 @@ export function App() {
   // Strict single active overlay: cloud conflict always preempts every other modal or drawer.
   const effectiveOverlay: OverlayKind | 'conflict' = conflict ? 'conflict' : activeOverlay;
 
+  useEffect(() => {
+    activeOverlayRef.current = activeOverlay;
+  }, [activeOverlay]);
+
+  const openOverlay = useCallback((kind: Exclude<OverlayKind, 'none'>) => {
+    // Capture focus BEFORE <header>/<main> receive inert and BEFORE lazy <Suspense> fallbacks mount.
+    if (
+      activeOverlayRef.current === 'none' &&
+      document.activeElement instanceof HTMLElement &&
+      document.activeElement !== document.body
+    ) {
+      overlayReturnFocusRef.current = document.activeElement;
+    } else if (kind === 'drawer' && !overlayReturnFocusRef.current) {
+      overlayReturnFocusRef.current = drawerTriggerRef.current;
+    }
+    skipOverlayFocusRestoreRef.current = false;
+    setActiveOverlay(kind);
+  }, []);
+
+  const closeOverlay = useCallback((options?: { skipFocusRestore?: boolean }) => {
+    if (options?.skipFocusRestore) {
+      skipOverlayFocusRestoreRef.current = true;
+    }
+    setActiveOverlay('none');
+  }, []);
+
+  // Restore focus once <header>/<main> are no longer inert after any modal or drawer closes.
+  useEffect(() => {
+    const prev = prevEffectiveOverlayRef.current;
+    prevEffectiveOverlayRef.current = effectiveOverlay;
+    if (prev !== 'none' && effectiveOverlay === 'none') {
+      const skip = skipOverlayFocusRestoreRef.current;
+      skipOverlayFocusRestoreRef.current = false;
+      const target = overlayReturnFocusRef.current;
+      overlayReturnFocusRef.current = null;
+      if (skip) return;
+
+      if (
+        target &&
+        target.isConnected &&
+        target.getClientRects().length > 0 &&
+        !target.closest('[inert]')
+      ) {
+        target.focus();
+      } else {
+        const activeDesktopTab = document.querySelector<HTMLElement>(
+          '.woff-ribbon-tab[aria-current="page"]',
+        );
+        if (activeDesktopTab && activeDesktopTab.getClientRects().length > 0) {
+          activeDesktopTab.focus();
+        } else {
+          mainRef.current?.focus({ preventScroll: true });
+        }
+      }
+    }
+  }, [effectiveOverlay]);
+
   // Global Ctrl+K / Cmd+K search shortcut
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.isComposing || conflict) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setActiveOverlay((prev) => (prev === 'search' ? 'none' : 'search'));
+        if (activeOverlayRef.current === 'search') {
+          closeOverlay();
+        } else {
+          openOverlay('search');
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [conflict]);
+  }, [conflict, openOverlay, closeOverlay]);
 
   // Auto-close mobile Chapters drawer if viewport resizes to lg+ (>= 1024px)
   useEffect(() => {
     if (effectiveOverlay !== 'drawer' || typeof window.matchMedia !== 'function') return;
     const mq = window.matchMedia('(min-width: 1024px)');
     if (mq.matches) {
-      setActiveOverlay('none');
+      closeOverlay();
       return;
     }
     const handleChange = (e: MediaQueryListEvent) => {
-      if (e.matches) setActiveOverlay('none');
+      if (e.matches) closeOverlay();
     };
     mq.addEventListener('change', handleChange);
     return () => mq.removeEventListener('change', handleChange);
-  }, [effectiveOverlay]);
+  }, [effectiveOverlay, closeOverlay]);
 
-  // Focus trap + ref-counted body scroll lock + focus restore for Chapters slide-over drawer
+  // Focus trap + ref-counted body scroll lock for Chapters slide-over drawer
   useEffect(() => {
     if (effectiveOverlay !== 'drawer') return;
 
-    skipDrawerFocusRestoreRef.current = false;
-    const mainEl = mainRef.current;
-    const prevFocused =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : drawerTriggerRef.current;
     const releaseLock = lockBodyScroll();
 
     const drawerEl = drawerRef.current;
@@ -215,7 +274,7 @@ export function App() {
       if (e.isComposing) return;
       if (e.key === 'Escape') {
         e.preventDefault();
-        setActiveOverlay('none');
+        closeOverlay();
         return;
       }
       if (e.key !== 'Tab') return;
@@ -248,22 +307,8 @@ export function App() {
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       releaseLock();
-      if (!skipDrawerFocusRestoreRef.current) {
-        if (prevFocused && prevFocused.isConnected && prevFocused.getClientRects().length > 0) {
-          prevFocused.focus();
-        } else {
-          const activeDesktopTab = document.querySelector<HTMLElement>(
-            '.woff-ribbon-tab[aria-current="page"]',
-          );
-          if (activeDesktopTab && activeDesktopTab.getClientRects().length > 0) {
-            activeDesktopTab.focus();
-          } else {
-            mainEl?.focus({ preventScroll: true });
-          }
-        }
-      }
     };
-  }, [effectiveOverlay]);
+  }, [effectiveOverlay, closeOverlay]);
 
   const focusMainContent = useCallback(() => {
     window.requestAnimationFrame(() => {
@@ -356,7 +401,7 @@ export function App() {
 
             <button
               type="button"
-              onClick={() => setActiveOverlay('search')}
+              onClick={() => openOverlay('search')}
               aria-label="Search Grymoire Codex (Ctrl+K)"
               className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-bold sm:px-3"
             >
@@ -369,7 +414,7 @@ export function App() {
 
             <button
               type="button"
-              onClick={() => setActiveOverlay('auth')}
+              onClick={() => openOverlay('auth')}
               aria-label={getSyncPillLabel(syncStatus, Boolean(user))}
               className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-bold sm:px-3"
             >
@@ -403,7 +448,7 @@ export function App() {
             <button
               ref={drawerTriggerRef}
               type="button"
-              onClick={() => setActiveOverlay('drawer')}
+              onClick={() => openOverlay('drawer')}
               aria-expanded={effectiveOverlay === 'drawer'}
               aria-controls="woff-chapters-drawer"
               className="woff-btn-primary woff-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs lg:hidden"
@@ -455,7 +500,7 @@ export function App() {
 
               <button
                 type="button"
-                onClick={() => setActiveOverlay('backup')}
+                onClick={() => openOverlay('backup')}
                 className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold"
               >
                 <Archive className="h-3.5 w-3.5 text-[var(--accent-prism-strong)]" aria-hidden="true" />
@@ -486,7 +531,7 @@ export function App() {
               </button>
               <button
                 type="button"
-                onClick={() => setActiveOverlay('backup')}
+                onClick={() => openOverlay('backup')}
                 className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold"
               >
                 <Archive className="h-3.5 w-3.5 text-[var(--accent-prism-strong)]" aria-hidden="true" />
@@ -605,7 +650,7 @@ export function App() {
         <div
           className="fixed inset-0 z-50 flex justify-end bg-[var(--scrim)] lg:hidden"
           onMouseDown={(e) => {
-            if (e.target === e.currentTarget) setActiveOverlay('none');
+            if (e.target === e.currentTarget) closeOverlay();
           }}
         >
           <div
@@ -626,7 +671,7 @@ export function App() {
               </div>
               <button
                 type="button"
-                onClick={() => setActiveOverlay('none')}
+                onClick={() => closeOverlay()}
                 aria-label="Close chapters drawer"
                 className="woff-btn-ghost woff-touch inline-flex h-11 w-11 items-center justify-center"
               >
@@ -645,8 +690,7 @@ export function App() {
                       type="button"
                       aria-current={current ? 'page' : undefined}
                       onClick={() => {
-                        skipDrawerFocusRestoreRef.current = true;
-                        setActiveOverlay('none');
+                        closeOverlay({ skipFocusRestore: true });
                         navigateTo(tab.id);
                         focusMainContent();
                       }}
@@ -671,8 +715,7 @@ export function App() {
                       key={vol.volume}
                       type="button"
                       onClick={() => {
-                        skipDrawerFocusRestoreRef.current = true;
-                        setActiveOverlay('none');
+                        closeOverlay({ skipFocusRestore: true });
                         navigateTo('walkthrough', vol.volume);
                         focusMainContent();
                       }}
@@ -695,19 +738,19 @@ export function App() {
       {effectiveOverlay === 'search' && (
         <ModalErrorBoundary
           title="Search Grymoire Codex"
-          onClose={() => setActiveOverlay('none')}
+          onClose={() => closeOverlay()}
         >
           <Suspense
             fallback={
               <ModalLoadingFallback
                 title="Search Grymoire Codex"
-                onClose={() => setActiveOverlay('none')}
+                onClose={() => closeOverlay()}
               />
             }
           >
             <CommandPalette
               open={true}
-              onClose={() => setActiveOverlay('none')}
+              onClose={closeOverlay}
               onSelect={handleSearchSelect}
             />
           </Suspense>
@@ -715,16 +758,16 @@ export function App() {
       )}
 
       {effectiveOverlay === 'auth' && (
-        <ModalErrorBoundary title="Save & Cloud Sync" onClose={() => setActiveOverlay('none')}>
+        <ModalErrorBoundary title="Save & Cloud Sync" onClose={() => closeOverlay()}>
           <Suspense
             fallback={
               <ModalLoadingFallback
                 title="Save & Cloud Sync"
-                onClose={() => setActiveOverlay('none')}
+                onClose={() => closeOverlay()}
               />
             }
           >
-            <AuthSyncModal open={true} onClose={() => setActiveOverlay('none')} />
+            <AuthSyncModal open={true} onClose={() => closeOverlay()} />
           </Suspense>
         </ModalErrorBoundary>
       )}
@@ -732,17 +775,17 @@ export function App() {
       {effectiveOverlay === 'backup' && (
         <ModalErrorBoundary
           title="Backup & Restore Progress"
-          onClose={() => setActiveOverlay('none')}
+          onClose={() => closeOverlay()}
         >
           <Suspense
             fallback={
               <ModalLoadingFallback
                 title="Backup & Restore Progress"
-                onClose={() => setActiveOverlay('none')}
+                onClose={() => closeOverlay()}
               />
             }
           >
-            <BackupModal open={true} onClose={() => setActiveOverlay('none')} />
+            <BackupModal open={true} onClose={() => closeOverlay()} />
           </Suspense>
         </ModalErrorBoundary>
       )}

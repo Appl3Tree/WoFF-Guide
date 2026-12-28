@@ -317,7 +317,6 @@ export class GuideSyncEngine {
         this.dirtyBeforeCloudLoad = false;
 
         if (localHas && this.pendingGuestMigration) {
-          this.persistSyncMeta(uid);
           this.raiseConflict(
             buildSyncConflict(localNow, createDefaultState()),
             null,
@@ -345,13 +344,20 @@ export class GuideSyncEngine {
 
       const cloudHash = hashPersistedState(cloudState);
       const cloudHas = hasMeaningfulProgress(cloudState);
+      const persistedMeta =
+        this.pendingHasUidCache && this.persistUid === uid
+          ? (this.adapter.readSyncMeta?.(uid) ?? null)
+          : null;
+      const preservedBase = persistedMeta?.lastSyncedBase ?? null;
+      const hadSyncedProgress =
+        preservedBase !== null && hasMeaningfulProgress(preservedBase);
+
       this.lastSyncedCloudHash = cloudHash;
-      this.lastSyncedBase = cloudState;
+      this.lastSyncedBase = preservedBase ?? cloudState;
       this.pendingEmptyCloudDoc = false;
       this.dirtyBeforeCloudLoad = false;
-      this.persistSyncMeta(uid);
 
-      if (!localHas && cloudHas && !wasDirty) {
+      if (!localHas && cloudHas && !wasDirty && !hadSyncedProgress) {
         this.adoptCloudState(uid, cloudState, cloudHash);
         return;
       }
@@ -365,6 +371,7 @@ export class GuideSyncEngine {
         this.persistUid = uid;
         this.finishGuestMigration();
         this.persistLocal(uid, localNow);
+        this.lastSyncedBase = cloudState;
         this.persistSyncMeta(uid);
         this.cloudReady = true;
         await this.drainCloudWrites(uid, gen);
@@ -373,7 +380,7 @@ export class GuideSyncEngine {
 
       this.raiseConflict(
         buildSyncConflict(localNow, cloudState),
-        null,
+        preservedBase,
         'initial-load',
         gen,
       );

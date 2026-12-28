@@ -4,25 +4,36 @@ import {
   ALL_ACHIEVEMENT_IDS,
   ALL_CHAMPION_IDS,
   ALL_CHEST_AREA_IDS,
+  ALL_COLISEUM_IDS,
   ALL_INTERVENTION_IDS,
   ALL_MINIVENTURE_IDS,
+  ALL_MIRAGE_BOARD_IDS,
+  ALL_MIRAGE_IDS,
   ALL_MURKRIFT_IDS,
+  ALL_PUZZLE_SWITCH_IDS,
   ALL_SECRET_AREA_IDS,
   ALL_STORY_STEP_IDS,
   ALL_TRACKABLE_IDS,
   BASE_ACHIEVEMENT_IDS,
   BASE_CHAMPION_IDS,
   BASE_INTERVENTION_IDS,
+  BASE_MIRAGE_IDS,
+  BASE_PUZZLE_SWITCH_IDS,
   CHEST_AREA_COUNTS,
   CORE_BASE_ACHIEVEMENT_IDS,
   CORE_XBOX_ACHIEVEMENT_IDS,
+  DLC_MIRAGE_IDS,
   getProgressSummary,
+  MAXIMA_AIRSHIP_SEAL_IDS,
   MAXIMA_CHAMPION_IDS,
   MAXIMA_EXTRA_ACHIEVEMENT_IDS,
   MAXIMA_INTERVENTION_IDS,
+  MAXIMA_MIRAGE_IDS,
+  MIRAGE_BOARD_TARGET,
   PLATINUM_ACHIEVEMENT_ID,
   TOTAL_CHEST_COUNT,
 } from '../src/data/progressIds';
+import { resolveMiragesFromItemDrops } from '../src/components/views/mirageBoardLookup';
 import { getFirebaseServices } from '../src/lib/firebase';
 import { firebaseAuthOrigin } from '../src/lib/firebaseAuthDomain';
 import {
@@ -72,7 +83,7 @@ describe('WoFF storage, progressIds, sync conflict merge, backup validation, and
   it('uses woff storage keys and defaults to Sunlit Storybook light theme, Spoiler-Safe ON, PS4, and Volume 1', () => {
     expect(GUIDE_SLUG).toBe('woff');
     expect(SCHEMA_VERSION).toBe(2);
-    expect(MAX_CHECKED_KEYS).toBe(450);
+    expect(MAX_CHECKED_KEYS).toBe(1000);
     expect(VALID_NOTE_KEYS.length).toBe(12);
     expect(MAX_NOTE_KEYS).toBe(12);
     expect(LOCAL_STORAGE_KEY).toBe('woffGuide.state.v2');
@@ -97,7 +108,7 @@ describe('WoFF storage, progressIds, sync conflict merge, backup validation, and
     });
   });
 
-  it('maintains zero imports in progressIds.ts, exact 268 trackable IDs, exact 253 chests, and platform-aware denominators', () => {
+  it('maintains zero imports in progressIds.ts, exact 787 trackable IDs, exact 253 chests, and platform-aware denominators', () => {
     const progressSource = fs.readFileSync(
       new URL('../src/data/progressIds.ts', import.meta.url),
       'utf8',
@@ -112,9 +123,19 @@ describe('WoFF storage, progressIds, sync conflict merge, backup validation, and
     expect(ALL_CHEST_AREA_IDS).toHaveLength(38);
     expect(ALL_MURKRIFT_IDS).toHaveLength(19);
     expect(ALL_SECRET_AREA_IDS).toHaveLength(17);
+    expect(ALL_PUZZLE_SWITCH_IDS).toHaveLength(20);
+    expect(BASE_PUZZLE_SWITCH_IDS).toHaveLength(14);
+    expect(MAXIMA_AIRSHIP_SEAL_IDS).toHaveLength(6);
     expect(ALL_CHAMPION_IDS).toHaveLength(20);
     expect(BASE_CHAMPION_IDS).toHaveLength(14);
     expect(MAXIMA_CHAMPION_IDS).toHaveLength(6);
+    expect(ALL_COLISEUM_IDS).toHaveLength(110);
+    expect(ALL_MIRAGE_IDS).toHaveLength(247);
+    expect(BASE_MIRAGE_IDS).toHaveLength(210);
+    expect(DLC_MIRAGE_IDS).toHaveLength(19);
+    expect(MAXIMA_MIRAGE_IDS).toHaveLength(18);
+    expect(ALL_MIRAGE_BOARD_IDS).toHaveLength(142);
+    expect(MIRAGE_BOARD_TARGET).toBe(100);
     expect(ALL_ACHIEVEMENT_IDS).toHaveLength(58);
     expect(BASE_ACHIEVEMENT_IDS).toHaveLength(49);
     expect(MAXIMA_EXTRA_ACHIEVEMENT_IDS).toHaveLength(9);
@@ -122,9 +143,9 @@ describe('WoFF storage, progressIds, sync conflict merge, backup validation, and
     expect(CORE_XBOX_ACHIEVEMENT_IDS).toHaveLength(57);
     expect(PLATINUM_ACHIEVEMENT_ID).toBe('ach-01');
 
-    expect(ALL_TRACKABLE_IDS).toHaveLength(268);
+    expect(ALL_TRACKABLE_IDS).toHaveLength(787);
     expect(ALL_TRACKABLE_IDS.length).toBeLessThanOrEqual(MAX_CHECKED_KEYS);
-    expect(new Set(ALL_TRACKABLE_IDS).size).toBe(268);
+    expect(new Set(ALL_TRACKABLE_IDS).size).toBe(787);
     for (const id of ALL_TRACKABLE_IDS) {
       expect(isSafeStorageKey(id), `unsafe trackable id "${id}"`).toBe(true);
     }
@@ -138,29 +159,49 @@ describe('WoFF storage, progressIds, sync conflict merge, backup validation, and
     expect(TOTAL_CHEST_COUNT).toBe(253);
     expect(CHEST_AREA_COUNTS['chest-11']).toBe(20); // Saronia Docks exact = 20
 
-    // Empty progress checks per platform
+    // Empty progress checks per platform (boards contribute 100-goal toward overallTotal)
     const ps4Empty = getProgressSummary({}, 'ps4');
     expect(ps4Empty.achievementsTotal).toBe(48);
     expect(ps4Empty.allAchievementsTotal).toBe(49);
-    expect(ps4Empty.overallTotal).toBe(258);
+    expect(ps4Empty.miragesTotal).toBe(247);
+    expect(ps4Empty.baseMiragesTotal).toBe(210);
+    expect(ps4Empty.boardsGoalTarget).toBe(100);
+    expect(ps4Empty.boardsTotal).toBe(142);
+    expect(ps4Empty.coliseumTotal).toBe(110);
+    expect(ps4Empty.switchesTotal).toBe(20);
+    expect(ps4Empty.sealsTotal).toBe(6);
+    expect(ps4Empty.overallTotal).toBe(735);
     expect(ps4Empty.chestsTotal).toBe(253);
 
     const steamEmpty = getProgressSummary({}, 'steam');
     expect(steamEmpty.achievementsTotal).toBe(48);
     expect(steamEmpty.allAchievementsTotal).toBe(49);
-    expect(steamEmpty.overallTotal).toBe(258);
+    expect(steamEmpty.overallTotal).toBe(735);
 
     const xboxEmpty = getProgressSummary({}, 'xbox');
     expect(xboxEmpty.achievementsTotal).toBe(57);
     expect(xboxEmpty.allAchievementsTotal).toBe(58);
-    expect(xboxEmpty.overallTotal).toBe(267);
+    expect(xboxEmpty.overallTotal).toBe(744);
 
     const switchEmpty = getProgressSummary({}, 'switch');
     expect(switchEmpty.achievementsTotal).toBe(58);
     expect(switchEmpty.allAchievementsTotal).toBe(58);
-    expect(switchEmpty.overallTotal).toBe(268);
+    expect(switchEmpty.overallTotal).toBe(745);
 
-    // Completing all non-Platinum items reaches 100% on ps4/steam/xbox, while switch requires all 58
+    // Mastering ANY 100 boards + all other non-Platinum items hits 100% on ps4/steam/xbox
+    const hundredBoardsComplete: Record<string, true> = {};
+    for (const id of ALL_TRACKABLE_IDS) {
+      if (id === PLATINUM_ACHIEVEMENT_ID) continue;
+      if (id.startsWith('board-') && Number(id.slice(6)) > MIRAGE_BOARD_TARGET) continue;
+      hundredBoardsComplete[id] = true;
+    }
+    const ps4Goal = getProgressSummary(hundredBoardsComplete, 'ps4');
+    expect(ps4Goal.boardsMasteredDone).toBe(100);
+    expect(ps4Goal.boardsPercent).toBe(100);
+    expect(ps4Goal.overallDone).toBe(735);
+    expect(ps4Goal.overallPercent).toBe(100);
+
+    // Completing all 787 items (except Platinum) caps board contribution at 100/100 cleanly
     const allExceptPlat: Record<string, true> = {};
     for (const id of ALL_TRACKABLE_IDS) {
       if (id !== PLATINUM_ACHIEVEMENT_ID) allExceptPlat[id] = true;
@@ -169,12 +210,13 @@ describe('WoFF storage, progressIds, sync conflict merge, backup validation, and
     expect(getProgressSummary(allExceptPlat, 'steam').overallPercent).toBe(100);
     expect(getProgressSummary(allExceptPlat, 'xbox').overallPercent).toBe(100);
     expect(getProgressSummary(allExceptPlat, 'xbox').chestsOpened).toBe(253);
-    expect(getProgressSummary(allExceptPlat, 'switch').overallDone).toBe(267);
+    expect(getProgressSummary(allExceptPlat, 'xbox').boardsMasteredDone).toBe(142);
+    expect(getProgressSummary(allExceptPlat, 'switch').overallDone).toBe(744);
     expect(getProgressSummary(allExceptPlat, 'switch').overallPercent).toBe(99);
 
     const allChecked: Record<string, true> = { ...allExceptPlat, [PLATINUM_ACHIEVEMENT_ID]: true };
     const switchFull = getProgressSummary(allChecked, 'switch');
-    expect(switchFull.overallDone).toBe(268);
+    expect(switchFull.overallDone).toBe(745);
     expect(switchFull.overallPercent).toBe(100);
     expect(switchFull.platinumDone).toBe(true);
   });
@@ -782,6 +824,19 @@ describe('WoFF storage, progressIds, sync conflict merge, backup validation, and
     // Spoiler-safe OFF returns verbatim text
     expect(redactSpoilers(sample, false)).toBe(sample);
     expect(cleanSpoilerText(sample, false)).toBe(sample);
+  });
+
+  it('resolves Drop and Drop (Nightmare) item sources to Mirage Manual entries including Magna Roader (all)', () => {
+    const haste = resolveMiragesFromItemDrops(
+      'Drop: Magna Roader (all), Cactuar; Drop (Nightmare): Cactuar, Mecha Choco; Buy: Chocolatte Mart',
+    );
+    expect(haste.map((d) => [d.mirage.name, d.nightmareOnly])).toEqual([
+      ['Magna Roader (Purple)', false],
+      ['Magna Roader (Yellow)', false],
+      ['Magna Roader (Red)', false],
+      ['Cactuar', false],
+      ['Mecha Choco', true],
+    ]);
   });
 
   it('defaults Firebase cloud sync to disabled without env config and locks slug to woff', async () => {

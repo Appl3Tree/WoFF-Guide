@@ -27,20 +27,24 @@ import {
   ACHIEVEMENT_BY_ID,
   CHAMPION_BY_ID,
   CHEST_AREA_BY_ID,
+  COLISEUM_BY_ID,
   INTERVENTION_BY_ID,
   MINIVENTURE_BY_ID,
   MIRAGE_BY_ID,
   MURKRIFT_BY_ID,
   SECRET_AREA_BY_ID,
+  SWITCH_BY_ID,
 } from './catalogMaps';
 import {
   AchievementDossierBody,
   ChampionDossierBody,
   ChestAreaDossierBody,
+  ColiseumBoutDossierBody,
   InterventionDossierBody,
   MiniventureDossierBody,
   MirageDossierBody,
   MurkriftDossierBody,
+  PuzzleSwitchDossierBody,
   SecretAreaDossierBody,
 } from './entryBodies';
 
@@ -68,7 +72,9 @@ function getLinkedTrackableIds(step: WalkthroughStep, platform: GuidePlatform): 
     ...(step.linkedMiniventureIds ?? []),
     ...(step.linkedMurkriftIds ?? []),
     ...(step.linkedSecretAreaIds ?? []),
+    ...(step.linkedSwitchIds ?? []),
     ...(step.linkedChampionIds ?? []),
+    ...(step.linkedColiseumIds ?? []),
     ...platformAchievementIds,
   ];
 }
@@ -239,8 +245,14 @@ export function StoryWalkthroughView({
     const linkedSecrets = (step.linkedSecretAreaIds ?? [])
       .map((id) => SECRET_AREA_BY_ID.get(id))
       .filter((x): x is NonNullable<typeof x> => Boolean(x));
+    const linkedSwitches = (step.linkedSwitchIds ?? [])
+      .map((id) => SWITCH_BY_ID.get(id))
+      .filter((x): x is NonNullable<typeof x> => Boolean(x));
     const linkedChampions = (step.linkedChampionIds ?? [])
       .map((id) => CHAMPION_BY_ID.get(id))
+      .filter((x): x is NonNullable<typeof x> => Boolean(x));
+    const linkedColiseum = (step.linkedColiseumIds ?? [])
+      .map((id) => COLISEUM_BY_ID.get(id))
       .filter((x): x is NonNullable<typeof x> => Boolean(x));
     const linkedAchievements = (step.linkedAchievementIds ?? [])
       .map((id) => ACHIEVEMENT_BY_ID.get(id))
@@ -271,7 +283,9 @@ export function StoryWalkthroughView({
     const minis = partitionTrackables(linkedMiniventures);
     const murks = partitionTrackables(linkedMurkrifts);
     const secs = partitionTrackables(linkedSecrets);
+    const sws = partitionTrackables(linkedSwitches);
     const champs = partitionTrackables(linkedChampions);
+    const cols = partitionTrackables(linkedColiseum);
     const achs = partitionTrackables(linkedAchievements);
 
     const foldedItemCount =
@@ -279,7 +293,9 @@ export function StoryWalkthroughView({
       minis.folded.length +
       murks.folded.length +
       secs.folded.length +
+      sws.folded.length +
       champs.folded.length +
+      cols.folded.length +
       achs.folded.length;
 
     const showFoldedForStep = Boolean(expandedStepFilteredItems[step.id]);
@@ -288,7 +304,9 @@ export function StoryWalkthroughView({
     const visibleMinis = showFoldedForStep ? linkedMiniventures : minis.keep;
     const visibleMurks = showFoldedForStep ? linkedMurkrifts : murks.keep;
     const visibleSecs = showFoldedForStep ? linkedSecrets : secs.keep;
+    const visibleSwitches = showFoldedForStep ? linkedSwitches : sws.keep;
     const visibleChamps = showFoldedForStep ? linkedChampions : champs.keep;
+    const visibleColiseum = showFoldedForStep ? linkedColiseum : cols.keep;
     const visibleAchs = showFoldedForStep ? linkedAchievements : achs.keep;
 
     const hasInlineDossiers =
@@ -297,7 +315,9 @@ export function StoryWalkthroughView({
       visibleMinis.length > 0 ||
       visibleMurks.length > 0 ||
       visibleSecs.length > 0 ||
+      visibleSwitches.length > 0 ||
       visibleChamps.length > 0 ||
+      visibleColiseum.length > 0 ||
       visibleAchs.length > 0 ||
       linkedMirages.length > 0 ||
       foldedItemCount > 0;
@@ -629,6 +649,47 @@ export function StoryWalkthroughView({
                   </div>
                 ))}
 
+                {/* Puzzle Switches & Airship Seals */}
+                {visibleSwitches.map((sw) => (
+                  <div
+                    key={sw.id}
+                    className="flex items-start gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2"
+                  >
+                    <WoffCheckbox
+                      checked={isChecked(sw.id)}
+                      onChange={() => toggleChecked(sw.id)}
+                      ariaLabel={cleanSpoilerText(
+                        `Mark ${sw.scope} #${sw.number} solved: ${sw.location}`,
+                        spoilerSafe,
+                      )}
+                    />
+                    <details className="woff-details group min-w-0 flex-1">
+                      <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 px-1.5 py-2 text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+                        <span className="inline-flex flex-wrap items-center gap-1.5">
+                          <Compass
+                            className="h-4 w-4 shrink-0 text-[var(--accent-royal-strong)]"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            {sw.scope === 'Maxima Airship Seal' ? 'Airship Seal' : 'Puzzle Switch'}:{' '}
+                            <SpoilerText text={sw.location} />
+                          </span>
+                          <span className="woff-badge-rose rounded px-1.5 py-0.5 text-[10px]">
+                            Wt {sw.minWeight}+ · {sw.element} {sw.minResistance}+
+                          </span>
+                        </span>
+                        <ChevronDown
+                          className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div className="border-t border-[var(--border-subtle)] px-2 pb-2 pt-2.5">
+                        <PuzzleSwitchDossierBody sw={sw} />
+                      </div>
+                    </details>
+                  </div>
+                ))}
+
                 {/* Champions */}
                 {visibleChamps.map((champ) => (
                   <div
@@ -661,6 +722,43 @@ export function StoryWalkthroughView({
                       </summary>
                       <div className="border-t border-[var(--border-subtle)] px-2 pb-2 pt-2.5">
                         <ChampionDossierBody champion={champ} />
+                      </div>
+                    </details>
+                  </div>
+                ))}
+
+                {/* Coliseum Checkpoints */}
+                {visibleColiseum.map((bout) => (
+                  <div
+                    key={bout.id}
+                    className="flex items-start gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2"
+                  >
+                    <WoffCheckbox
+                      checked={isChecked(bout.id)}
+                      onChange={() => toggleChecked(bout.id)}
+                      ariaLabel={cleanSpoilerText(
+                        `Mark Coliseum bout #${bout.number} cleared: ${bout.boutName}`,
+                        spoilerSafe,
+                      )}
+                    />
+                    <details className="woff-details group min-w-0 flex-1">
+                      <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 px-1.5 py-2 text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+                        <span className="inline-flex flex-wrap items-center gap-1.5">
+                          <Swords
+                            className="h-4 w-4 shrink-0 text-[var(--accent-royal-strong)]"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            Coliseum #{bout.number}: <SpoilerText text={bout.boutName} />
+                          </span>
+                        </span>
+                        <ChevronDown
+                          className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div className="border-t border-[var(--border-subtle)] px-2 pb-2 pt-2.5">
+                        <ColiseumBoutDossierBody bout={bout} />
                       </div>
                     </details>
                   </div>
@@ -722,21 +820,35 @@ export function StoryWalkthroughView({
                       />
                     </summary>
                     <div className="mt-2.5 grid gap-2.5 border-t border-[var(--border-subtle)] pt-2.5">
-                      {linkedMirages.map((mir) => (
-                        <div
-                          key={mir.id}
-                          className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-folio)] p-3"
-                        >
-                          <h4 className="mb-1.5 font-storybook text-sm font-bold text-[var(--text-primary)]">
-                            <SpoilerRevealTitle
-                              safeText={mir.spoilerSafeName ?? mir.name}
-                              realText={mir.name}
-                              itemLabel={`Mirage #${mir.manualNumber}`}
-                            />
-                          </h4>
-                          <MirageDossierBody mirage={mir} />
-                        </div>
-                      ))}
+                      {linkedMirages.map((mir) => {
+                        const mirDone = isChecked(mir.id);
+                        return (
+                          <div
+                            key={mir.id}
+                            className={`rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-folio)] p-3 ${
+                              mirDone ? 'opacity-85' : ''
+                            }`}
+                          >
+                            <div className="flex items-start gap-2">
+                              <WoffCheckbox
+                                checked={mirDone}
+                                onChange={() => toggleChecked(mir.id)}
+                                ariaLabel={`Mark Mirage imprismed / highlighted: #${mir.manualNumber} ${safeTitle(mir.name, mir.spoilerSafeName, spoilerSafe)}`}
+                              />
+                              <div className="min-w-0 flex-1">
+                                <h4 className="mb-1.5 font-storybook text-sm font-bold text-[var(--text-primary)]">
+                                  <SpoilerRevealTitle
+                                    safeText={mir.spoilerSafeName ?? mir.name}
+                                    realText={mir.name}
+                                    itemLabel={`Mirage #${mir.manualNumber}`}
+                                  />
+                                </h4>
+                                <MirageDossierBody mirage={mir} />
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
                   </details>
                 )}

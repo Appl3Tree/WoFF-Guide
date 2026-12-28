@@ -104,9 +104,51 @@ export const CHEST_AREA_COUNTS: Readonly<Record<string, number>> = {
 export const ALL_MURKRIFT_IDS: string[] = numberedIds('murk', 19, 2);
 export const ALL_SECRET_AREA_IDS: string[] = numberedIds('sec', 17, 2);
 
+export const ALL_PUZZLE_SWITCH_IDS: string[] = numberedIds('sw', 20, 2);
+export const BASE_PUZZLE_SWITCH_IDS: string[] = ALL_PUZZLE_SWITCH_IDS.slice(0, 14);
+export const MAXIMA_AIRSHIP_SEAL_IDS: string[] = ALL_PUZZLE_SWITCH_IDS.slice(14, 20);
+
 export const ALL_CHAMPION_IDS: string[] = numberedIds('champ', 20, 2);
 export const BASE_CHAMPION_IDS: string[] = ALL_CHAMPION_IDS.slice(0, 14);
 export const MAXIMA_CHAMPION_IDS: string[] = ALL_CHAMPION_IDS.slice(14, 20);
+
+export const ALL_COLISEUM_IDS: string[] = numberedIds('col', 110, 3);
+
+// All 247 Mirage Manual entries (210 Base + 19 Pre-Maxima DLC + 18 Maxima).
+// Pre-Maxima DLC Mirages are interleaved within #001..#229, so BASE_MIRAGE_IDS excludes them explicitly.
+export const ALL_MIRAGE_IDS: string[] = numberedIds('mir', 247, 3);
+export const DLC_MIRAGE_IDS: string[] = [
+  'mir-005',
+  'mir-011',
+  'mir-016',
+  'mir-022',
+  'mir-075',
+  'mir-079',
+  'mir-095',
+  'mir-100',
+  'mir-106',
+  'mir-116',
+  'mir-125',
+  'mir-142',
+  'mir-147',
+  'mir-164',
+  'mir-165',
+  'mir-196',
+  'mir-198',
+  'mir-210',
+  'mir-216',
+];
+export const MAXIMA_MIRAGE_IDS: string[] = ALL_MIRAGE_IDS.slice(229, 247);
+const DLC_MIRAGE_ID_MAP: Record<string, true> = Object.create(null);
+for (const id of DLC_MIRAGE_IDS) DLC_MIRAGE_ID_MAP[id] = true;
+export const BASE_MIRAGE_IDS: string[] = ALL_MIRAGE_IDS.slice(0, 229).filter(
+  (id) => !Object.prototype.hasOwnProperty.call(DLC_MIRAGE_ID_MAP, id),
+);
+
+// All 142 unique playable Silver Star Mirage Boards (109 Base + 19 Pre-Maxima DLC + 14 Maxima).
+// Legendary Caretaker requires mastering any 100 boards.
+export const ALL_MIRAGE_BOARD_IDS: string[] = numberedIds('board', 142, 3);
+export const MIRAGE_BOARD_TARGET = 100 as const;
 
 export const PLATINUM_ACHIEVEMENT_ID = 'ach-01';
 export const ALL_ACHIEVEMENT_IDS: string[] = numberedIds('ach', 58, 2);
@@ -119,7 +161,7 @@ export const CORE_XBOX_ACHIEVEMENT_IDS: string[] = ALL_ACHIEVEMENT_IDS.filter(
   (id) => id !== PLATINUM_ACHIEVEMENT_ID,
 );
 
-// 36 + 45 + 35 + 38 + 19 + 17 + 20 + 58 = 268 (<= 450 Firestore checked limit)
+// 36 + 45 + 35 + 38 + 19 + 17 + 20 + 20 + 110 + 247 + 142 + 58 = 787 (<= 1000 Firestore checked limit)
 export const ALL_TRACKABLE_IDS: string[] = [
   ...ALL_STORY_STEP_IDS,
   ...ALL_INTERVENTION_IDS,
@@ -127,7 +169,11 @@ export const ALL_TRACKABLE_IDS: string[] = [
   ...ALL_CHEST_AREA_IDS,
   ...ALL_MURKRIFT_IDS,
   ...ALL_SECRET_AREA_IDS,
+  ...ALL_PUZZLE_SWITCH_IDS,
   ...ALL_CHAMPION_IDS,
+  ...ALL_COLISEUM_IDS,
+  ...ALL_MIRAGE_IDS,
+  ...ALL_MIRAGE_BOARD_IDS,
   ...ALL_ACHIEVEMENT_IDS,
 ];
 
@@ -156,11 +202,28 @@ export interface ProgressSummary {
   secretAreasDone: number;
   secretAreasTotal: number;
   secretAreasPercent: number;
+  switchesDone: number;
+  switchesTotal: number;
+  switchesPercent: number;
+  sealsDone: number;
+  sealsTotal: number;
   championsDone: number;
   championsTotal: number;
   championsPercent: number;
   baseChampionsDone: number;
   baseChampionsTotal: number;
+  coliseumDone: number;
+  coliseumTotal: number;
+  coliseumPercent: number;
+  miragesDone: number;
+  miragesTotal: number;
+  miragesPercent: number;
+  baseMiragesDone: number;
+  baseMiragesTotal: number;
+  boardsMasteredDone: number;
+  boardsGoalTarget: number;
+  boardsTotal: number;
+  boardsPercent: number;
   achievementsDone: number;
   achievementsTotal: number;
   achievementsPercent: number;
@@ -207,8 +270,15 @@ export function getProgressSummary(
   const chestsOpened = countOpenedChests(checked);
   const murkriftsDone = countChecked(ALL_MURKRIFT_IDS, checked);
   const secretAreasDone = countChecked(ALL_SECRET_AREA_IDS, checked);
+  const switchesDone = countChecked(ALL_PUZZLE_SWITCH_IDS, checked);
+  const sealsDone = countChecked(MAXIMA_AIRSHIP_SEAL_IDS, checked);
   const championsDone = countChecked(ALL_CHAMPION_IDS, checked);
   const baseChampionsDone = countChecked(BASE_CHAMPION_IDS, checked);
+  const coliseumDone = countChecked(ALL_COLISEUM_IDS, checked);
+  const miragesDone = countChecked(ALL_MIRAGE_IDS, checked);
+  const baseMiragesDone = countChecked(BASE_MIRAGE_IDS, checked);
+  const boardsMasteredDone = countChecked(ALL_MIRAGE_BOARD_IDS, checked);
+  const boardsGoalDone = Math.min(boardsMasteredDone, MIRAGE_BOARD_TARGET);
   const platinumDone = Object.prototype.hasOwnProperty.call(checked, PLATINUM_ACHIEVEMENT_ID);
 
   // Platform-aware achievement denominators:
@@ -232,6 +302,8 @@ export function getProgressSummary(
   const allAchievementsDone = countChecked(allPlatformAchievementIds, checked);
   const allAchievementsTotal = allPlatformAchievementIds.length;
 
+  // Boards contribute Math.min(boardsMasteredDone, 100) / 100 (the Legendary Caretaker target)
+  // so mastering any 100 of the 142 playable Silver Star boards reaches 100% completion.
   const overallDone =
     storyDone +
     interventionsDone +
@@ -239,7 +311,11 @@ export function getProgressSummary(
     chestAreasDone +
     murkriftsDone +
     secretAreasDone +
+    switchesDone +
     championsDone +
+    coliseumDone +
+    miragesDone +
+    boardsGoalDone +
     achievementsDone;
 
   const overallTotal =
@@ -249,7 +325,11 @@ export function getProgressSummary(
     ALL_CHEST_AREA_IDS.length +
     ALL_MURKRIFT_IDS.length +
     ALL_SECRET_AREA_IDS.length +
+    ALL_PUZZLE_SWITCH_IDS.length +
     ALL_CHAMPION_IDS.length +
+    ALL_COLISEUM_IDS.length +
+    ALL_MIRAGE_IDS.length +
+    MIRAGE_BOARD_TARGET +
     achievementsTotal;
 
   return {
@@ -277,11 +357,28 @@ export function getProgressSummary(
     secretAreasDone,
     secretAreasTotal: ALL_SECRET_AREA_IDS.length,
     secretAreasPercent: toPercent(secretAreasDone, ALL_SECRET_AREA_IDS.length),
+    switchesDone,
+    switchesTotal: ALL_PUZZLE_SWITCH_IDS.length,
+    switchesPercent: toPercent(switchesDone, ALL_PUZZLE_SWITCH_IDS.length),
+    sealsDone,
+    sealsTotal: MAXIMA_AIRSHIP_SEAL_IDS.length,
     championsDone,
     championsTotal: ALL_CHAMPION_IDS.length,
     championsPercent: toPercent(championsDone, ALL_CHAMPION_IDS.length),
     baseChampionsDone,
     baseChampionsTotal: BASE_CHAMPION_IDS.length,
+    coliseumDone,
+    coliseumTotal: ALL_COLISEUM_IDS.length,
+    coliseumPercent: toPercent(coliseumDone, ALL_COLISEUM_IDS.length),
+    miragesDone,
+    miragesTotal: ALL_MIRAGE_IDS.length,
+    miragesPercent: toPercent(miragesDone, ALL_MIRAGE_IDS.length),
+    baseMiragesDone,
+    baseMiragesTotal: BASE_MIRAGE_IDS.length,
+    boardsMasteredDone,
+    boardsGoalTarget: MIRAGE_BOARD_TARGET,
+    boardsTotal: ALL_MIRAGE_BOARD_IDS.length,
+    boardsPercent: toPercent(boardsGoalDone, MIRAGE_BOARD_TARGET),
     achievementsDone,
     achievementsTotal,
     achievementsPercent: toPercent(achievementsDone, achievementsTotal),

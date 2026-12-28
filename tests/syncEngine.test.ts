@@ -8,6 +8,7 @@ import {
   GuideSyncEngine,
   type CloudSyncAdapter,
   type ConditionalWriteResult,
+  type SyncMeta,
 } from '../src/lib/syncEngine';
 import type { GuidePersistedState, SyncConflict, SyncStatus } from '../src/types/guide';
 
@@ -633,5 +634,160 @@ describe('WoFF GuideSyncEngine conflict safety, cross-tab alignment, and human e
     await engine.handleAuthChange(null);
     expect(observedGenerations).toEqual([1, 2]);
     expect(engine.isCleanlySynced()).toBe(false);
+  });
+
+  it('retains lastSyncedBase across offline uncheck + sign-out + re-sign-in so 3-way merge never resurrects unchecked items', async () => {
+    const initialCloud = parsePersistedState({
+      checked: { 'chest-11': true, 'int-19': true, 'mir-001': true },
+    });
+    const cloudStore = new Map<string, GuidePersistedState>([['u-offline', initialCloud]]);
+    const localStore = new Map<string, GuidePersistedState>();
+    const metaStore = new Map<string, SyncMeta>();
+
+    let status: SyncStatus = 'local-only';
+    let conflict: SyncConflict | null = null;
+
+    const adapter: CloudSyncAdapter = {
+      readCloud: async (uid) => {
+        const doc = cloudStore.get(uid) ?? null;
+        return doc ? parsePersistedState(structuredClone(doc)) : null;
+      },
+      writeCloudConditional: async (uid, next, expected) => {
+        const remote = cloudStore.get(uid) ?? null;
+        const remoteHash = remote ? hashPersistedState(remote) : null;
+        const nextHash = hashPersistedState(next);
+        if (remoteHash === nextHash) return { status: 'saved', hash: nextHash };
+        if (remoteHash !== expected) {
+          return {
+            status: 'conflict',
+            remoteState: remote
+              ? parsePersistedState(structuredClone(remote))
+              : createDefaultState(),
+            remoteHash,
+          };
+        }
+        cloudStore.set(uid, parsePersistedState(structuredClone(next)));
+        return { status: 'saved', hash: nextHash };
+      },
+      readLocal: (uid) => {
+        const val = localStore.get(uid ?? '__guest__');
+        return val ? parsePersistedState(structuredClone(val)) : createDefaultState();
+      },
+      hasLocalRecord: (uid) => localStore.has(uid ?? '__guest__'),
+      writeLocal: (uid, state) => {
+        localStore.set(uid ?? '__guest__', parsePersistedState(structuredClone(state)));
+        return true;
+      },
+      clearLocal: (uid) => {
+        localStore.delete(uid ?? '__guest__');
+      },
+      readSyncMeta: (uid) => {
+        const val = metaStore.get(uid);
+        return val ? structuredClone(val) : null;
+      },
+      writeSyncMeta: (uid, meta) => {
+        metaStore.set(uid, structuredClone(meta));
+      },
+    };
+
+    const simulateSignOut = async (eng: GuideSyncEngine) => {
+      const activeUid = eng.getActiveUid();
+      const persistUid = eng.getPersistUid();
+      const cleanlySynced = eng.isCleanlySynced();
+      if (persistUid !== null && cleanlySynced) {
+        localStore.delete(persistUid);
+      }
+      if (activeUid !== null && activeUid !== persistUid) {
+        metaStore.delete(activeUid);
+      }
+      if (persistUid !== null && cleanlySynced) {
+        metaStore.delete(persistUid);
+      }
+      await eng.handleAuthChange(null);
+    };
+
+    const engine = new GuideSyncEngine(createDefaultState(), adapter, {
+      onStateChange: () => {},
+      onStatusChange: (s) => {
+        status = s;
+      },
+      onErrorChange: () => {},
+      onConflictChange: (c) => {
+        conflict = c;
+      },
+    });
+
+    // 1. Initial sign-in syncs cloud state and records lastSyncedBase
+    await engine.handleAuthChange('u-offline');
+    expect(status).toBe('saved');
+    expect(engine.isCleanlySynced()).toBe(true);
+    expect(metaStore.get('u-offline')?.lastSyncedBase?.checked).toEqual({
+      'chest-11': true,
+      'int-19': true,
+      'mir-001': true,
+    });
+
+    // 2. Offline: user unchecks 'int-19' locally without draining to cloud
+    engine.setLocalState(
+      parsePersistedState({ checked: { 'chest-11': true, 'mir-001': true } }),
+      true,
+    );
+    expect(engine.isCleanlySynced()).toBe(false);
+
+    // 3. Sign out while offline: both :uid:u-offline and :meta:uid:u-offline are retained
+    await simulateSignOut(engine);
+    expect(localStore.has('u-offline')).toBe(true);
+    expect(metaStore.has('u-offline')).toBe(true);
+
+    // 4. Another device checks 'board-001' in cloud while this device is signed out
+    cloudStore.set(
+      'u-offline',
+      parsePersistedState({
+        checked: {
+          'chest-11': true,
+          'int-19': true,
+          'mir-001': true,
+          'board-001': true,
+        },
+      }),
+    );
+
+    // 5. Re-sign in: initial-load conflict uses retained lastSyncedBase, so merge does NOT resurrect 'int-19'
+    await engine.handleAuthChange('u-offline');
+    expect(status).toBe('conflict');
+    expect(engine.getConflictReason()).toBe('initial-load');
+    expect(conflict?.addedCloudIds).toEqual(['board-001', 'int-19']);
+
+    await engine.resolveConflict('merge');
+    expect(status).toBe('saved');
+    expect(cloudStore.get('u-offline')?.checked).toEqual({
+      'board-001': true,
+      'chest-11': true,
+      'mir-001': true,
+    });
+    expect(cloudStore.get('u-offline')?.checked['int-19']).toBeUndefined();
+
+    // 6. Clean sign-out removes BOTH local cache and syncMeta
+    expect(engine.isCleanlySynced()).toBe(true);
+    await simulateSignOut(engine);
+    expect(localStore.has('u-offline')).toBe(false);
+    expect(metaStore.has('u-offline')).toBe(false);
+
+    // 7. Edge case: offline uncheck of ALL remaining items + sign-out + re-sign-in must not silently resurrect them
+    cloudStore.set('u-offline', parsePersistedState({ checked: { 'sw-15': true } }));
+    await engine.handleAuthChange('u-offline');
+    expect(engine.isCleanlySynced()).toBe(true);
+
+    engine.setLocalState(createDefaultState(), true);
+    expect(engine.isCleanlySynced()).toBe(false);
+    await simulateSignOut(engine);
+    expect(localStore.has('u-offline')).toBe(true);
+    expect(metaStore.has('u-offline')).toBe(true);
+
+    await engine.handleAuthChange('u-offline');
+    expect(status).toBe('conflict');
+    await engine.resolveConflict('merge');
+    expect(status).toBe('saved');
+    expect(cloudStore.get('u-offline')?.checked).toEqual({});
   });
 });

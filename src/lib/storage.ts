@@ -15,7 +15,7 @@ export const AUTH_HINT_KEY = 'woffGuide.authHint';
 export const EXPORT_FORMAT_ID = 'ff-perfect-guide-backup-v2';
 
 export const MAX_IMPORT_BYTES = 1_048_576;
-export const MAX_CHECKED_KEYS = 450;
+export const MAX_CHECKED_KEYS = 1000;
 
 export const VALID_NOTE_KEYS = [
   'hub-notes',

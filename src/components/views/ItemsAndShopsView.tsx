@@ -29,7 +29,10 @@ import {
   scheduleAnchorFocus,
   type NavigationRequest,
 } from '../ui/tabListNav';
-import { resolveMiragesFromBoardSource } from './mirageBoardLookup';
+import {
+  resolveMiragesFromBoardSource,
+  resolveMiragesFromItemDrops,
+} from './mirageBoardLookup';
 
 interface ItemsAndShopsViewProps {
   pendingNav: NavigationRequest | null;
@@ -40,6 +43,7 @@ interface ItemsAndShopsViewProps {
 type ItemsTab = 'mirajewels' | 'items' | 'seeds' | 'shops';
 const ITEMS_TABS: readonly ItemsTab[] = ['mirajewels', 'items', 'seeds', 'shops'];
 const PAGE_SIZE = 40;
+const INITIAL_DROP_CHIPS = 8;
 
 function fold(raw: string): string {
   return raw
@@ -64,6 +68,7 @@ export function ItemsAndShopsView({
   const [seedCat, setSeedCat] = useState<'All' | AbilitySeedEntry['category']>('All');
   const [currencyFilter, setCurrencyFilter] = useState<'All' | 'Gil' | 'Arma Gems'>('All');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [expandedDropItems, setExpandedDropItems] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     if (!pendingNav || pendingNav.view !== 'items') return;
@@ -112,6 +117,11 @@ export function ItemsAndShopsView({
     [],
   );
 
+  const itemDropLinks = useMemo(
+    () => WOFF_ITEMS.map((item) => resolveMiragesFromItemDrops(item.sources)),
+    [],
+  );
+
   const indexedJewels = useMemo(
     () =>
       MIRAJEWELS.map((j, idx) => ({
@@ -129,8 +139,9 @@ export function ItemsAndShopsView({
 
   const indexedItems = useMemo(
     () =>
-      WOFF_ITEMS.map((i) => ({
+      WOFF_ITEMS.map((i, idx) => ({
         item: i,
+        droppedBy: itemDropLinks[idx]!,
         foldedHaystack: fold(
           cleanSpoilerText(
             `${i.name} ${i.category} ${i.effect} ${i.buyPrice ?? ''} ${i.sellPrice ?? ''} ${i.sources} ${i.notes ?? ''}`,
@@ -138,7 +149,7 @@ export function ItemsAndShopsView({
           ),
         ),
       })),
-    [spoilerSafe],
+    [itemDropLinks, spoilerSafe],
   );
 
   const indexedSeeds = useMemo(
@@ -186,13 +197,11 @@ export function ItemsAndShopsView({
 
   const filteredItems = useMemo(() => {
     if (activeTab !== 'items') return [];
-    return indexedItems
-      .filter(({ item, foldedHaystack }) => {
-        if (itemCat !== 'All' && item.category !== itemCat) return false;
-        if (tokens.length === 0) return true;
-        return tokens.every((t) => foldedHaystack.includes(t));
-      })
-      .map(({ item }) => item);
+    return indexedItems.filter(({ item, foldedHaystack }) => {
+      if (itemCat !== 'All' && item.category !== itemCat) return false;
+      if (tokens.length === 0) return true;
+      return tokens.every((t) => foldedHaystack.includes(t));
+    });
   }, [activeTab, indexedItems, itemCat, tokens]);
 
   const filteredSeeds = useMemo(() => {
@@ -488,34 +497,88 @@ export function ItemsAndShopsView({
             </div>
           ) : (
             <div className="grid gap-3 md:grid-cols-2">
-              {filteredItems.slice(0, visibleCount).map((item) => (
-                <article key={item.id} id={item.id} className="woff-folio space-y-1.5 p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-storybook text-base font-bold text-[var(--text-primary)]">
-                      <SpoilerText text={item.name} />
-                    </h3>
-                    <span className="woff-badge-royal rounded-md px-2 py-0.5 text-[11px] font-bold">
-                      {item.category}
-                    </span>
-                  </div>
-                  <p className="text-xs font-medium text-[var(--text-primary)]">
-                    <SpoilerText text={item.effect} />
-                  </p>
-                  <div className="flex flex-wrap gap-2 text-xs text-[var(--text-muted)]">
-                    {item.buyPrice && <span>Buy: {item.buyPrice}</span>}
-                    {item.sellPrice && <span>Sell: {item.sellPrice}</span>}
-                  </div>
-                  <p className="text-xs text-[var(--text-secondary)]">
-                    <strong className="text-[var(--text-primary)]">Sources: </strong>
-                    <SpoilerText text={item.sources} />
-                  </p>
-                  {item.notes && (
-                    <p className="border-t border-[var(--border-subtle)] pt-1.5 text-xs text-[var(--text-muted)]">
-                      <SpoilerText text={item.notes} />
+              {filteredItems.slice(0, visibleCount).map(({ item, droppedBy }) => {
+                const isExpanded = Boolean(expandedDropItems[item.id]);
+                const visibleDrops = isExpanded
+                  ? droppedBy
+                  : droppedBy.slice(0, INITIAL_DROP_CHIPS);
+                const hiddenDropCount = droppedBy.length - visibleDrops.length;
+
+                return (
+                  <article key={item.id} id={item.id} className="woff-folio space-y-1.5 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="font-storybook text-base font-bold text-[var(--text-primary)]">
+                        <SpoilerText text={item.name} />
+                      </h3>
+                      <span className="woff-badge-royal rounded-md px-2 py-0.5 text-[11px] font-bold">
+                        {item.category}
+                      </span>
+                    </div>
+                    <p className="text-xs font-medium text-[var(--text-primary)]">
+                      <SpoilerText text={item.effect} />
                     </p>
-                  )}
-                </article>
-              ))}
+                    <div className="flex flex-wrap gap-2 text-xs text-[var(--text-muted)]">
+                      {item.buyPrice && <span>Buy: {item.buyPrice}</span>}
+                      {item.sellPrice && <span>Sell: {item.sellPrice}</span>}
+                    </div>
+                    <p className="text-xs text-[var(--text-secondary)]">
+                      <strong className="text-[var(--text-primary)]">Sources: </strong>
+                      <SpoilerText text={item.sources} />
+                    </p>
+
+                    {/* Clickable Dropped By -> Mirage Manual Jump Chips (uncapped via inline expand) */}
+                    {droppedBy.length > 0 && (
+                      <div className="space-y-1.5 border-t border-[var(--border-subtle)] pt-2">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                          Dropped By ({droppedBy.length}{' '}
+                          {droppedBy.length === 1 ? 'Mirage' : 'Mirages'})
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {visibleDrops.map(({ mirage, nightmareOnly }) => (
+                            <button
+                              key={mirage.id}
+                              type="button"
+                              onClick={() => onNavigateToTarget('mirages', mirage.id)}
+                              className="woff-btn-ghost woff-touch inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[var(--accent-royal-strong)]"
+                            >
+                              <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
+                              <span>
+                                <SpoilerText
+                                  safeText={mirage.spoilerSafeName ?? mirage.name}
+                                  realText={mirage.name}
+                                />
+                                {nightmareOnly ? ' (Nightmare)' : ''}
+                              </span>
+                              <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                            </button>
+                          ))}
+                          {droppedBy.length > INITIAL_DROP_CHIPS && (
+                            <button
+                              type="button"
+                              aria-expanded={isExpanded}
+                              onClick={() =>
+                                setExpandedDropItems((prev) => ({
+                                  ...prev,
+                                  [item.id]: !prev[item.id],
+                                }))
+                              }
+                              className="woff-badge-prism woff-touch rounded-md px-2.5 py-1 text-[11px] font-bold transition-opacity hover:opacity-90"
+                            >
+                              {isExpanded ? 'Show fewer' : `+${hiddenDropCount} more`}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    {item.notes && (
+                      <p className="border-t border-[var(--border-subtle)] pt-1.5 text-xs text-[var(--text-muted)]">
+                        <SpoilerText text={item.notes} />
+                      </p>
+                    )}
+                  </article>
+                );
+              })}
             </div>
           )}
 

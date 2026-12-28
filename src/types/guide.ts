@@ -70,7 +70,9 @@ export interface WalkthroughStep {
   linkedChestAreaIds?: string[];
   linkedMurkriftIds?: string[];
   linkedSecretAreaIds?: string[];
+  linkedSwitchIds?: string[];
   linkedChampionIds?: string[];
+  linkedColiseumIds?: string[];
   linkedAchievementIds?: string[];
   tags: ScopeTag[];
 }
@@ -116,6 +118,7 @@ export interface MirageEntry {
   size: MirageSize;
   release: MirageRelease;
   family: string;
+  boardId?: string;
   boardLine: string;
   masteryLevel?: number;
   isSuiGeneris?: boolean;
@@ -126,6 +129,21 @@ export interface MirageEntry {
   mementoRequired?: string;
   supportAbilities?: SupportAbilityName[];
   weaknesses?: string;
+  drops?: string[];
+  notes: string;
+  tags: ScopeTag[];
+}
+
+export interface MirageBoardEntry {
+  id: string;
+  number: number;
+  title: string;
+  spoilerSafeTitle?: string;
+  release: MirageRelease;
+  memberIds: string[];
+  memberNames: string[];
+  masteryLevel: number;
+  isSuiGeneris: boolean;
   notes: string;
   tags: ScopeTag[];
 }
@@ -171,6 +189,7 @@ export interface ChestAreaEntry {
   jiantRequired?: boolean;
   supportRequired?: SupportAbilityName[];
   subAreaBreakdown: string;
+  chestItems: string[];
   notoriousChests?: string;
   revisitNote: string;
   tags: ScopeTag[];

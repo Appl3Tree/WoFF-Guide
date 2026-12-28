@@ -91,19 +91,30 @@
 
 ---
 
+## Release-Gate Hardening & Post-Review Upgrades
+
+| ID | Area | Finding / Requirement | Resolution & Verification |
+|---|---|---|---|
+| **RG-1** | **Offline Sign-Out 3-Way Merge** (`syncEngine.ts`, `useGuideProgress.tsx`, `syncEngine.test.ts`) | Signing out while offline with unsynced unchecks cleared `SyncMeta`, losing `lastSyncedBase` and allowing remote cloud merges to resurrect unchecked items (including full-clear resets). | Retained `getSyncMetaStorageKey(persistUid)` in lockstep with unsynced local cache (purged cleanly on synced sign-out and un-adopted conflict sign-out); updated `loadCloud()` to preserve `lastSyncedBase` into `raiseConflict(..., preservedBase, 'initial-load')`; added end-to-end regression test covering offline uncheck + sign-out + remote edit + re-sign-in and full-clear reset. |
+| **RG-2** | **Bidirectional Item ↔ Mirage Drops** (`mirageBoardLookup.ts`, `ItemsAndShopsView.tsx`, `mirageManual.ts`, `entryBodies.tsx`) | Items lacked clickable Mirage drop cross-links, and Mirage dossiers lacked reverse `Item Drops`. | Added uncapped clickable `"Dropped By"` Mirage jump chips (`+N more` / `Show fewer`) with `Magna Roader (all)` expansion while preserving `ItemsAndShopsView` chunk isolation, and populated verified reverse `drops` on **142** Mirages rendered inline in both `MirageManualView` and `StoryWalkthroughView`. |
+| **RG-3** | **Full Checklists, Curated 142 Disjoint Boards & Exact 253 Chest Contents** (`progressIds.ts`, `mirageManual.ts`, `questsAndExploration.ts`, `storyWalkthrough.ts`, `storage.ts`, `firestore.rules`, `audit-data.mjs`) | Added individual progress tracking for all `247` Mirages, `142` disjoint Silver Star Mirage Boards (`109` Base / `19` Pre-Maxima DLC / `14` Maxima; `236/236` playable Mirages strictly 1:1 disjoint, cross-verified against GameFAQs #75694 & FF Wiki), `110` Coliseum bouts, and `20` Puzzle Switches / `6` Seals, plus exact `chestItems` for all `253` chests across `38` areas. | Expanded zero-import `progressIds.ts` to **787** trackable IDs (`MAX_CHECKED_KEYS = 1000`, `firestore.rules` `c.size() <= 1000` & `joined.size() <= 33000` in 1:1 lockstep), linked all `20/20` switches and `11` key Coliseum checkpoints inline in `STORY_WALKTHROUGH`, and enforced strict partition & lockstep assertions in `audit-data.mjs` and `tests/storage.test.ts`. |
+| **RG-4** | **Overlay Focus Restoration Across `inert` & Lazy `<Suspense>`** (`App.tsx`, `ModalShell.tsx`) | Live Chromium QA caught `Ctrl+K` / modal first-open `Escape` dropping focus to `document.body` because `<header>`/`<main>` became `inert` before `ModalShell`'s `useEffect` read `document.activeElement` and `<ModalLoadingFallback>` unmounted mid-load. | Centralized pre-`inert` focus capture (`openOverlay`) and post-`inert` restoration (`effectiveOverlay` effect) in `App.tsx`, set `shouldRestoreFocus={() => false}` on `ModalLoadingFallback`, and honored `CommandPalette`'s `{ skipFocusRestore: true }` on search selection; verified in live Chromium across Search (`#mir-041`), Auth (`Save & Sync`), Backup (`Backup`), and Mobile Drawer (`Escape` + `390 -> 1440` resize). |
+
+---
+
 ## Final Automated Verification Telemetry
 
 All commands executed against `C:/Users/forrest/Repos/WoFF-Guide` after final edits (exit code `0` across every gate):
 
 - **`npm run typecheck`** (`tsc -b`): **0 errors**
 - **`npm run lint`** (`eslint .`): **0 errors, 0 warnings**
-- **`npm test`** (`vitest run` v5.1.2): **2 test files passed, 23 / 23 tests passed**
-- **`npm run audit:data`**: Passed — `5 volumes, 36 steps, 247 mirages (210/19/18), 45 interventions (41/1/3), 35 miniventures, 38 chest areas (253 chests; Saronia=20), 19 murkrifts, 17 secret areas, 20 switches (14/6), 20 champions (14/6), 110 coliseum bouts, 5 minigames, 67 items, 125 mirajewels (105+20), 94 seeds, 8 shops (300 rows), 58 achievements (1000G), 268/450 trackables (100% linked)`
+- **`npm test`** (`vitest run` v5.1.2): **2 test files passed, 25 / 25 tests passed**
+- **`npm run audit:data`**: Passed — `5 volumes, 36 steps, 247 mirages (210/19/18; 142 with drops), 142 boards (109/19/14; 236/236 disjoint), 45 interventions (41/1/3), 35 miniventures, 38 chest areas (253 exact chest items; Saronia=20), 19 murkrifts, 17 secret areas, 20 switches (14/6), 20 champions (14/6), 110 coliseum bouts, 5 minigames, 67 items, 125 mirajewels (105+20), 94 seeds, 8 shops (300 rows), 58 achievements (1000G), 787/1000 trackables (100% linked)`
 - **`npm run audit:missables`**: Passed — all 8 critical watchpoints, Sunken Temple 3 chests, 41-Intervention gate, 99-Mirajewel cap, Sandstalker patch, unstacked Lann, Saronia 20 chests, Silver Star 100-board rules, Noctis 10k/20k fishing, Firion/Y'shtola collectibles & farmable Spellstones verified
-- **`npm run audit:search`**: Passed — `safe=953 items (0 spoiler leaks, guarded terms intact), full=953 items, 7 views & 22 relevance queries verified`
+- **`npm run audit:search`**: Passed — `safe=1095 items (0 spoiler leaks, guarded terms intact), full=1095 items, 7 views & 26 relevance queries verified`
 - **`npm audit --omit=dev --audit-level=moderate` & `npm audit --audit-level=high`**: **0 vulnerabilities**
 - **Production Bundle (`npm run build`, Vite 6.4.6):**
-  - Core entry `dist/assets/index-D3oAZ4WZ.js`: **`125.10 kB`** (`34.80 kB` gzip) — strictly within `<= 150 kB` budget
-  - `dist/assets/ItemsAndShopsView-Dd1VFzHv.js`: **`17.91 kB`** (`4.65 kB` gzip) — imports only `vendor`, `index`, `itemsAndShops` (`130.30 kB`), and `mirageManual` (`120.31 kB`); **`148.72 kB`** of unrelated catalogs (`arenaAndAchievements` `82.98 kB` + `questsAndExploration` `65.74 kB`) eliminated
-  - `dist/assets/entryBodies-M-aPgyD-.js`: **`14.65 kB`** (`2.59 kB` gzip) — zero runtime catalog imports
-  - `dist/assets/firebase-J53xeE6f.js`: **`328.49 kB`** (`72.61 kB` gzip) — strictly lazy-loaded
+  - Core entry `dist/assets/index-Dq9o0k5x.js`: **`127.68 kB`** (`35.64 kB` gzip) — strictly within `<= 150 kB` budget
+  - `dist/assets/ItemsAndShopsView-*.js`: isolated via `mirageBoardLookup.ts` (imports only `vendor`, `index`, `itemsAndShops` `130.30 kB`, and `mirageManual` `179.05 kB`)
+  - `dist/assets/StoryWalkthroughView-BnxLZiLB.js`: **`29.35 kB`** (`6.51 kB` gzip)
+  - `dist/assets/firebase-Bu0EVV8I.js`: **`328.49 kB`** (`72.62 kB` gzip) — strictly lazy-loaded

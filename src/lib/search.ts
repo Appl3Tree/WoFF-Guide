@@ -11,7 +11,11 @@ import {
   WOFF_ITEMS,
   WOFF_SHOPS,
 } from '../data/itemsAndShops';
-import { LEGENDARY_CARETAKER_TIPS, MIRAGE_MANUAL } from '../data/mirageManual';
+import {
+  LEGENDARY_CARETAKER_TIPS,
+  MIRAGE_BOARDS,
+  MIRAGE_MANUAL,
+} from '../data/mirageManual';
 import {
   CHEST_AREAS,
   INTERVENTION_QUESTS,
@@ -93,7 +97,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
     }
   }
 
-  // 2. Mirage Manual (247) + 100-Board Caretaker Planner
+  // 2. Mirage Manual (247), Mirage Boards (142) + 100-Board Caretaker Planner
   for (const mirage of MIRAGE_MANUAL) {
     const displayName =
       spoilerSafe && mirage.spoilerSafeName ? mirage.spoilerSafeName : mirage.name;
@@ -104,7 +108,20 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       `#${String(mirage.manualNumber).padStart(3, '0')} · Size ${mirage.size} · ${mirage.family} · ${mirage.location}`,
       `Mirage · ${mirage.release}`,
       mirage.tags,
-      `#${mirage.manualNumber} ${mirage.boardLine} ${mirage.prismtunity} ${mirage.mementoRequired ?? ''} ${mirage.supportAbilities?.join(' ') ?? ''} ${mirage.weaknesses ?? ''} ${mirage.isSuiGeneris ? 'sui generis star' : ''} ${spoilerSafe ? '' : mirage.notes}`,
+      `#${mirage.manualNumber} ${mirage.boardLine} ${mirage.prismtunity} ${mirage.mementoRequired ?? ''} ${mirage.supportAbilities?.join(' ') ?? ''} ${mirage.weaknesses ?? ''} ${mirage.drops?.join(' ') ?? ''} ${mirage.isSuiGeneris ? 'sui generis star' : ''} ${spoilerSafe ? '' : mirage.notes}`,
+    );
+  }
+  for (const board of MIRAGE_BOARDS) {
+    const displayTitle =
+      spoilerSafe && board.spoilerSafeTitle ? board.spoilerSafeTitle : board.title;
+    add(
+      'mirages',
+      board.id,
+      displayTitle,
+      `Board #${String(board.number).padStart(3, '0')} · ${board.release} · Mastery ~Lv. ${board.masteryLevel}${board.isSuiGeneris ? ' · ★ Sui Generis' : ''}`,
+      `Mirage Board · ${board.release}`,
+      board.tags,
+      `${board.memberNames.join(' ')} ${board.isSuiGeneris ? 'sui generis fast board silver star' : 'silver star board'} ${spoilerSafe ? '' : board.notes}`,
     );
   }
   add(
@@ -150,7 +167,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       `Vol. ${area.volume} · ${area.chapterRange}${area.jiantRequired ? ' · Jiant Form' : ''}${area.mimicCount > 0 ? ` · ${area.mimicCount} Mimic${area.mimicCount > 1 ? 's' : ''}` : ''}`,
       'Treasure Chests',
       area.tags,
-      `${area.subAreaBreakdown} ${area.notoriousChests ?? ''} ${area.revisitNote} ${area.supportRequired?.join(' ') ?? ''} Treasure Liberator 253`,
+      `${area.subAreaBreakdown} ${area.chestItems.join(' ')} ${area.notoriousChests ?? ''} ${area.revisitNote} ${area.supportRequired?.join(' ') ?? ''} Treasure Liberator 253`,
     );
   }
   for (const murk of MURKRIFTS) {

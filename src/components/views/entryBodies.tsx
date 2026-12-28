@@ -1,14 +1,25 @@
 // Strictly ZERO runtime catalog imports — reusable memoized dossier bodies shared by Walkthrough & Directory views.
 import { memo } from 'react';
-import { AlertTriangle, Award, Compass, Gift, ShieldAlert, Sparkles, Swords } from 'lucide-react';
+import {
+  AlertTriangle,
+  Award,
+  ChevronDown,
+  Compass,
+  Gift,
+  ShieldAlert,
+  Sparkles,
+  Swords,
+} from 'lucide-react';
 import type {
   AchievementEntry,
   ChampionEntry,
   ChestAreaEntry,
+  ColiseumBoutEntry,
   InterventionQuest,
   MiniventureEntry,
   MirageEntry,
   MurkriftEntry,
+  PuzzleSwitchEntry,
   SecretAreaEntry,
 } from '../../types/guide';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
@@ -94,6 +105,23 @@ export const MirageDossierBody = memo(function MirageDossierBody({
               className="woff-badge-emerald rounded-md px-2 py-0.5 text-[11px] font-semibold"
             >
               {ab}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {mirage.drops && mirage.drops.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+          <span className="inline-flex items-center gap-1 font-semibold text-[var(--text-primary)]">
+            <Gift className="h-3.5 w-3.5 shrink-0 text-[var(--accent-prism-strong)]" aria-hidden="true" />
+            <span>Item Drops:</span>
+          </span>
+          {mirage.drops.map((drop) => (
+            <span
+              key={drop}
+              className="woff-badge-prism rounded-md px-2 py-0.5 text-[11px] font-semibold"
+            >
+              {drop}
             </span>
           ))}
         </div>
@@ -268,6 +296,45 @@ export const ChestAreaDossierBody = memo(function ChestAreaDossierBody({
           <SpoilerText text={area.subAreaBreakdown} />
         </p>
       </div>
+
+      {area.chestItems.length > 0 &&
+        (area.chestItems.length <= 4 ? (
+          <div className="woff-inset space-y-1 p-2.5">
+            <p className="font-semibold text-[var(--text-primary)]">
+              Chest Contents ({area.chestItems.length})
+            </p>
+            <ol className="list-decimal space-y-0.5 pl-4 leading-relaxed">
+              {area.chestItems.map((entry, idx) => (
+                <li key={idx}>
+                  <SpoilerText text={entry} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        ) : (
+          <details className="woff-details group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-2.5">
+            <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 font-semibold text-[var(--text-primary)]">
+              <span className="inline-flex items-center gap-1.5">
+                <Gift
+                  className="h-3.5 w-3.5 shrink-0 text-[var(--accent-prism-strong)]"
+                  aria-hidden="true"
+                />
+                <span>Exact Chest Contents ({area.chestItems.length} Chests)</span>
+              </span>
+              <ChevronDown
+                className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <ol className="mt-2 list-decimal space-y-1 border-t border-[var(--border-subtle)] pl-5 pt-2 leading-relaxed">
+              {area.chestItems.map((entry, idx) => (
+                <li key={idx}>
+                  <SpoilerText text={entry} />
+                </li>
+              ))}
+            </ol>
+          </details>
+        ))}
 
       {area.notoriousChests && (
         <div className="woff-callout-rose flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
@@ -502,6 +569,100 @@ export const AchievementDossierBody = memo(function AchievementDossierBody({
           <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-rose-strong)]" aria-hidden="true" />
           <p className="font-medium">
             Review the tip carefully before advancing past this milestone.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+});
+
+export const PuzzleSwitchDossierBody = memo(function PuzzleSwitchDossierBody({
+  sw,
+}: {
+  sw: PuzzleSwitchEntry;
+}) {
+  return (
+    <div className="space-y-1.5 text-xs text-[var(--text-secondary)]">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span
+          className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
+            sw.scope === 'Maxima Airship Seal' ? 'woff-badge-royal' : 'woff-badge-prism'
+          }`}
+        >
+          {sw.scope}
+        </span>
+        <span className="woff-badge-rose rounded-md px-2 py-0.5 text-[11px] font-bold">
+          Weight {sw.minWeight}+
+        </span>
+        <span className="woff-badge-emerald rounded-md px-2 py-0.5 text-[11px] font-bold">
+          {sw.element} {sw.minResistance}+
+        </span>
+      </div>
+      <p>
+        <strong className="text-[var(--text-primary)]">Unlocks: </strong>
+        <SpoilerText text={sw.unlocks} />
+      </p>
+      {sw.recommendedMirages && (
+        <p className="text-[var(--accent-royal-strong)]">
+          <strong className="text-[var(--text-primary)]">Suggested Stack: </strong>
+          <SpoilerText text={sw.recommendedMirages} />
+        </p>
+      )}
+    </div>
+  );
+});
+
+export const ColiseumBoutDossierBody = memo(function ColiseumBoutDossierBody({
+  bout,
+}: {
+  bout: ColiseumBoutEntry;
+}) {
+  return (
+    <div className="space-y-2 text-xs text-[var(--text-secondary)]">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="woff-badge-prism rounded-md px-2 py-0.5 text-[11px] font-bold">
+          {bout.release}
+        </span>
+        <span className="woff-badge-muted rounded-md px-2 py-0.5 text-[11px] font-semibold">
+          Bout #{bout.number}
+        </span>
+      </div>
+      <dl className="space-y-1">
+        <div>
+          <dt className="inline font-semibold text-[var(--text-primary)]">Opponents: </dt>
+          <dd className="inline">
+            <SpoilerText text={bout.opponents} />
+          </dd>
+        </div>
+        <div>
+          <dt className="inline font-semibold text-[var(--text-primary)]">Unlock: </dt>
+          <dd className="inline">
+            <SpoilerText text={bout.unlockCondition} />
+          </dd>
+        </div>
+        {bout.prismtunity && (
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Prismtunity: </dt>
+            <dd className="inline font-medium text-[var(--accent-royal-strong)]">
+              <SpoilerText text={bout.prismtunity} />
+            </dd>
+          </div>
+        )}
+        <div>
+          <dt className="inline font-semibold text-[var(--text-primary)]">Rewards: </dt>
+          <dd className="inline">
+            <SpoilerText text={bout.rewards} />
+          </dd>
+        </div>
+      </dl>
+      {bout.tactics && (
+        <div className="woff-inset flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
+          <Swords
+            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-royal-strong)]"
+            aria-hidden="true"
+          />
+          <p>
+            <SpoilerText text={bout.tactics} />
           </p>
         </div>
       )}

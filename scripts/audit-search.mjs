@@ -31,6 +31,7 @@ const validAnchorsByView = {
   ]),
   mirages: new Set([
     ...guide.MIRAGE_MANUAL.map((m) => m.id),
+    ...guide.MIRAGE_BOARDS.map((b) => b.id),
     'caretaker-planner',
   ]),
   quests: new Set([
@@ -63,10 +64,14 @@ for (const [mode, index] of [
   ['safe', safe],
   ['full', full],
 ]) {
-  check(index.length === 953, `[${mode}] Expected exact 953 search items, got ${index.length}`);
+  check(index.length === 1095, `[${mode}] Expected exact 1095 search items, got ${index.length}`);
   check(
     index.filter((i) => i.targetAnchorId?.startsWith('mir-')).length === 247,
     `[${mode}] Expected 247 Mirage search items`,
+  );
+  check(
+    index.filter((i) => i.targetAnchorId?.startsWith('board-')).length === 142,
+    `[${mode}] Expected 142 Mirage Board search items`,
   );
   check(
     index.filter((i) => i.targetAnchorId?.startsWith('int-')).length === 45,
@@ -233,6 +238,10 @@ for (const [query, expectedView, expectedTitlePart] of [
   ['Saronia Docks', 'chests', 'Saronia Docks'],
   ['Ghost Ship', 'chests', 'Saronia Docks'],
   ['Quacheon 7', 'chests', 'Sunken Temple'],
+  ['Occult Fan, Issue 1', 'chests', 'Cornelia'],
+  ['Curaga Mirajewel', 'chests', 'Sunken Temple'],
+  ['Arise Mirajewel', 'chests', 'EX Dungeon B'],
+  ['Sphinx Memento', 'chests', 'Phantom Sands'],
   ['Maduin', 'mirages', 'Maduin'],
   ['Syldra', 'mirages', 'Syldra'],
   ['Behemonster', 'mirages', 'Behemonster'],
@@ -266,5 +275,5 @@ for (const [query, expectedView, expectedTitlePart] of [
 }
 
 finish(
-  `safe=${safe.length} items (0 spoiler leaks, guarded terms intact), full=${full.length} items, 7 views & 22 relevance queries verified`,
+  `safe=${safe.length} items (0 spoiler leaks, guarded terms intact), full=${full.length} items, 7 views & 26 relevance queries verified`,
 );

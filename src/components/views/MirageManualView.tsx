@@ -2,15 +2,22 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ChevronDown,
+  Eye,
+  EyeOff,
   RotateCcw,
   Search,
   Sparkles,
   Star,
   X,
 } from 'lucide-react';
-import { LEGENDARY_CARETAKER_TIPS, MIRAGE_MANUAL } from '../../data/mirageManual';
+import {
+  LEGENDARY_CARETAKER_TIPS,
+  MIRAGE_BOARDS,
+  MIRAGE_MANUAL,
+} from '../../data/mirageManual';
+import { getProgressSummary } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
-import { cleanSpoilerText } from '../../lib/spoiler';
+import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
 import type { MirageRelease, MirageSize, SupportAbilityName } from '../../types/guide';
 import { PrismariumLineageSvg } from '../svg/PrismariumLineageSvg';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
@@ -20,6 +27,7 @@ import {
   scheduleAnchorFocus,
   type NavigationRequest,
 } from '../ui/tabListNav';
+import { WoffCheckbox } from '../ui/WoffCheckbox';
 import { MirageDossierBody } from './entryBodies';
 
 interface MirageManualViewProps {
@@ -58,8 +66,9 @@ function foldText(raw: string): string {
 }
 
 export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewProps) {
-  const { state } = useGuideProgress();
+  const { state, isChecked, toggleChecked, setHideCompleted } = useGuideProgress();
   const spoilerSafe = state.preferences.spoilerSafe;
+  const hideCompleted = state.preferences.hideCompleted;
 
   const [activeTab, setActiveTab] = useState<MirageTab>('directory');
   const [query, setQuery] = useState('');
@@ -69,7 +78,18 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
   const [suiGenerisOnly, setSuiGenerisOnly] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  // Handle incoming jumps to mir-* entries or caretaker-planner
+  // 100-Board Mastery Planner filters
+  const [boardQuery, setBoardQuery] = useState('');
+  const [boardReleaseFilter, setBoardReleaseFilter] = useState<'All' | MirageRelease>('All');
+  const [fastBoardsOnly, setFastBoardsOnly] = useState(false);
+  const [boardVisibleCount, setBoardVisibleCount] = useState(PAGE_SIZE);
+
+  const summary = useMemo(
+    () => getProgressSummary(state.checked, state.preferences.platform),
+    [state.checked, state.preferences.platform],
+  );
+
+  // Handle incoming jumps to mir-*, board-*, or caretaker-planner
   useEffect(() => {
     if (!pendingNav || pendingNav.view !== 'mirages') return;
     const anchor = pendingNav.anchorId;
@@ -79,6 +99,21 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
       return scheduleAnchorFocus('caretaker-planner', onConsumeNav);
     }
 
+    if (anchor && anchor.startsWith('board-')) {
+      setActiveTab('planner');
+      setBoardQuery('');
+      setBoardReleaseFilter('All');
+      setFastBoardsOnly(false);
+      if (hideCompleted) setHideCompleted(false);
+
+      const targetIdx = MIRAGE_BOARDS.findIndex((b) => b.id === anchor);
+      if (targetIdx >= 0) {
+        const needed = Math.ceil((targetIdx + 1) / PAGE_SIZE) * PAGE_SIZE;
+        setBoardVisibleCount((prev) => Math.max(prev, needed));
+      }
+      return scheduleAnchorFocus(anchor, onConsumeNav);
+    }
+
     if (anchor && anchor.startsWith('mir-')) {
       setActiveTab('directory');
       setQuery('');
@@ -86,6 +121,7 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
       setReleaseFilter('All');
       setSupportFilter('All');
       setSuiGenerisOnly(false);
+      if (hideCompleted) setHideCompleted(false);
 
       const targetIdx = MIRAGE_MANUAL.findIndex((m) => m.id === anchor);
       if (targetIdx >= 0) {
@@ -96,7 +132,7 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
     }
 
     onConsumeNav();
-  }, [pendingNav, onConsumeNav]);
+  }, [pendingNav, hideCompleted, setHideCompleted, onConsumeNav]);
 
   const resetFilters = () => {
     setQuery('');
@@ -105,6 +141,13 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
     setSupportFilter('All');
     setSuiGenerisOnly(false);
     setVisibleCount(PAGE_SIZE);
+  };
+
+  const resetBoardFilters = () => {
+    setBoardQuery('');
+    setBoardReleaseFilter('All');
+    setFastBoardsOnly(false);
+    setBoardVisibleCount(PAGE_SIZE);
   };
 
   const indexedMirages = useMemo(
@@ -116,7 +159,25 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
           mir,
           foldedHaystack: foldText(
             cleanSpoilerText(
-              `${displayName} #${mir.manualNumber} ${mir.family} ${mir.boardLine} ${mir.location} ${mir.prismtunity} ${mir.mementoRequired ?? ''} ${mir.weaknesses ?? ''} ${mir.supportAbilities?.join(' ') ?? ''} ${mir.notes}`,
+              `${displayName} #${mir.manualNumber} ${mir.family} ${mir.boardLine} ${mir.location} ${mir.prismtunity} ${mir.mementoRequired ?? ''} ${mir.weaknesses ?? ''} ${mir.supportAbilities?.join(' ') ?? ''} ${mir.drops?.join(' ') ?? ''} ${mir.notes}`,
+              spoilerSafe,
+            ),
+          ),
+        };
+      }),
+    [spoilerSafe],
+  );
+
+  const indexedBoards = useMemo(
+    () =>
+      MIRAGE_BOARDS.map((board) => {
+        const displayTitle =
+          spoilerSafe && board.spoilerSafeTitle ? board.spoilerSafeTitle : board.title;
+        return {
+          board,
+          foldedHaystack: foldText(
+            cleanSpoilerText(
+              `#${board.number} ${displayTitle} ${board.release} ${board.memberNames.join(' ')} lv ${board.masteryLevel} ${board.isSuiGeneris ? 'sui generis star fast' : ''} ${board.notes}`,
               spoilerSafe,
             ),
           ),
@@ -132,6 +193,7 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
 
     return indexedMirages
       .filter(({ mir, foldedHaystack }) => {
+        if (hideCompleted && isChecked(mir.id)) return false;
         if (sizeFilter !== 'All' && mir.size !== sizeFilter) return false;
         if (releaseFilter !== 'All' && mir.release !== releaseFilter) return false;
         if (suiGenerisOnly && !mir.isSuiGeneris) return false;
@@ -142,11 +204,50 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
         return tokens.every((t) => foldedHaystack.includes(t));
       })
       .map(({ mir }) => mir);
-  }, [activeTab, indexedMirages, query, sizeFilter, releaseFilter, suiGenerisOnly, supportFilter]);
+  }, [
+    activeTab,
+    indexedMirages,
+    hideCompleted,
+    isChecked,
+    query,
+    sizeFilter,
+    releaseFilter,
+    suiGenerisOnly,
+    supportFilter,
+  ]);
 
   const displayedMirages = useMemo(
     () => filteredMirages.slice(0, visibleCount),
     [filteredMirages, visibleCount],
+  );
+
+  const filteredBoards = useMemo(() => {
+    if (activeTab !== 'planner') return [];
+    const foldedQuery = foldText(boardQuery.trim());
+    const tokens = foldedQuery ? foldedQuery.split(/\s+/) : [];
+
+    return indexedBoards
+      .filter(({ board, foldedHaystack }) => {
+        if (hideCompleted && isChecked(board.id)) return false;
+        if (boardReleaseFilter !== 'All' && board.release !== boardReleaseFilter) return false;
+        if (fastBoardsOnly && !board.isSuiGeneris && board.masteryLevel > 60) return false;
+        if (tokens.length === 0) return true;
+        return tokens.every((t) => foldedHaystack.includes(t));
+      })
+      .map(({ board }) => board);
+  }, [
+    activeTab,
+    indexedBoards,
+    hideCompleted,
+    isChecked,
+    boardQuery,
+    boardReleaseFilter,
+    fastBoardsOnly,
+  ]);
+
+  const displayedBoards = useMemo(
+    () => filteredBoards.slice(0, boardVisibleCount),
+    [filteredBoards, boardVisibleCount],
   );
 
   const hasActiveFilter =
@@ -155,6 +256,9 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
     releaseFilter !== 'All' ||
     supportFilter !== 'All' ||
     suiGenerisOnly;
+
+  const hasActiveBoardFilter =
+    boardQuery.trim().length > 0 || boardReleaseFilter !== 'All' || fastBoardsOnly;
 
   return (
     <div className="space-y-6">
@@ -170,12 +274,24 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
               field support abilities, and the 100-Board Legendary Caretaker planner.
             </p>
           </div>
-          <div className="flex flex-wrap gap-1.5 text-xs font-bold">
-            <span className="woff-badge-royal rounded-md px-2.5 py-1">210 Base</span>
-            <span className="woff-badge-prism rounded-md px-2.5 py-1">19 DLC</span>
-            <span className="woff-badge-emerald rounded-md px-2.5 py-1">18 Maxima</span>
+          <div className="rounded-lg border border-[var(--border-gilt)] bg-[var(--accent-royal-soft)] px-4 py-2.5 text-right">
+            <p className="font-storybook text-base font-bold tabular-nums text-[var(--accent-royal-strong)] sm:text-lg">
+              Base Manual: {summary.baseMiragesDone}/{summary.baseMiragesTotal} · Total:{' '}
+              {summary.miragesDone}/{summary.miragesTotal}
+            </p>
+            <p className="text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
+              Mastered Boards: {summary.boardsMasteredDone}/{summary.boardsGoalTarget} Goal (
+              {summary.boardsTotal} Total)
+            </p>
           </div>
         </div>
+
+        <progress
+          value={summary.miragesDone}
+          max={summary.miragesTotal}
+          aria-label="Mirage Manual entries imprismed or highlighted"
+          className="woff-progress woff-progress-emerald mt-3"
+        />
 
         {/* Collapsible Lineage Diagram */}
         <details className="woff-details group mt-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3">
@@ -220,7 +336,7 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
                 : 'text-[var(--text-secondary)] hover:bg-[var(--bg-folio)] hover:text-[var(--text-primary)]'
             }`}
           >
-            Mirage Manual (247)
+            Mirage Manual ({summary.miragesDone}/{summary.miragesTotal})
           </button>
           <button
             id="mirages-tab-planner"
@@ -236,7 +352,7 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
                 : 'text-[var(--text-secondary)] hover:bg-[var(--bg-folio)] hover:text-[var(--text-primary)]'
             }`}
           >
-            100-Board Mastery Planner
+            100-Board Mastery Planner ({summary.boardsMasteredDone}/{summary.boardsGoalTarget})
           </button>
         </div>
       </section>
@@ -357,8 +473,8 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
                 </select>
               </div>
 
-              {/* Sui Generis Toggle */}
-              <div className="flex flex-col justify-end">
+              {/* Sui Generis + Hide Imprismed Toggles */}
+              <div className="flex flex-wrap items-end gap-1.5">
                 <button
                   type="button"
                   aria-pressed={suiGenerisOnly}
@@ -366,12 +482,27 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
                     setSuiGenerisOnly((prev) => !prev);
                     setVisibleCount(PAGE_SIZE);
                   }}
-                  className={`woff-touch inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-bold ${
+                  className={`woff-touch inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-bold ${
                     suiGenerisOnly ? 'woff-btn-active' : 'woff-btn-ghost'
                   }`}
                 >
                   <Star className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>★ Sui Generis Only</span>
+                  <span>★ Sui Generis</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={hideCompleted}
+                  onClick={() => setHideCompleted(!hideCompleted)}
+                  className={`woff-touch inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-bold ${
+                    hideCompleted ? 'woff-btn-active' : 'woff-btn-ghost'
+                  }`}
+                >
+                  {hideCompleted ? (
+                    <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  <span>{hideCompleted ? 'Hiding Imprismed' : 'Hide Imprismed'}</span>
                 </button>
               </div>
             </div>
@@ -402,18 +533,34 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
             </div>
           ) : (
             <div className="grid gap-3.5 md:grid-cols-2">
-              {displayedMirages.map((mir) => (
-                <article key={mir.id} id={mir.id} className="woff-folio p-4">
-                  <h3 className="mb-2 font-storybook text-lg font-bold text-[var(--text-primary)]">
-                    <SpoilerRevealTitle
-                      safeText={mir.spoilerSafeName ?? mir.name}
-                      realText={mir.name}
-                      itemLabel={`Mirage #${mir.manualNumber}`}
-                    />
-                  </h3>
-                  <MirageDossierBody mirage={mir} />
-                </article>
-              ))}
+              {displayedMirages.map((mir) => {
+                const done = isChecked(mir.id);
+                return (
+                  <article
+                    key={mir.id}
+                    id={mir.id}
+                    className={`woff-folio p-4 ${done ? 'opacity-85' : ''}`}
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <WoffCheckbox
+                        checked={done}
+                        onChange={() => toggleChecked(mir.id)}
+                        ariaLabel={`Mark Mirage imprismed / highlighted: #${mir.manualNumber} ${safeTitle(mir.name, mir.spoilerSafeName, spoilerSafe)}`}
+                      />
+                      <div className="min-w-0 flex-1">
+                        <h3 className="mb-2 font-storybook text-lg font-bold text-[var(--text-primary)]">
+                          <SpoilerRevealTitle
+                            safeText={mir.spoilerSafeName ?? mir.name}
+                            realText={mir.name}
+                            itemLabel={`Mirage #${mir.manualNumber}`}
+                          />
+                        </h3>
+                        <MirageDossierBody mirage={mir} />
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           )}
 
@@ -446,19 +593,33 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
           className="space-y-5"
         >
           <article id="caretaker-planner" className="woff-folio woff-gilt-rule space-y-4 p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="font-storybook text-xl font-bold text-[var(--text-primary)]">
                   Legendary Caretaker — {LEGENDARY_CARETAKER_TIPS.targetCount}-Board Mastery Planner
                 </h3>
                 <p className="text-xs text-[var(--text-secondary)]">
-                  Fastest path to mastering 100 Mirage Boards with zero wasted grind
+                  Interactive checklist of all {MIRAGE_BOARDS.length} unique Silver Star Mirage
+                  Boards — master any 100 to unlock Legendary Caretaker.
                 </p>
               </div>
-              <span className="woff-badge-prism rounded-full px-3 py-1 text-xs font-bold">
-                Target: 100 Mastered Boards
-              </span>
+              <div className="rounded-lg border border-[var(--border-gilt)] bg-[var(--accent-prism-soft)] px-4 py-2 text-right">
+                <p className="font-storybook text-lg font-bold tabular-nums text-[var(--accent-prism-strong)]">
+                  Mastered Boards: {summary.boardsMasteredDone} / {summary.boardsGoalTarget} (Total{' '}
+                  {summary.boardsTotal})
+                </p>
+                <p className="text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
+                  {summary.boardsPercent}% toward Legendary Caretaker
+                </p>
+              </div>
             </div>
+
+            <progress
+              value={Math.min(summary.boardsMasteredDone, summary.boardsGoalTarget)}
+              max={summary.boardsGoalTarget}
+              aria-label="Mastered Mirage Boards toward 100-board Legendary Caretaker goal"
+              className="woff-progress woff-progress-prism"
+            />
 
             <div className="grid gap-3.5 md:grid-cols-2">
               <div className="woff-callout-emerald p-4">
@@ -518,42 +679,186 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-1">
+          </article>
+
+          {/* Interactive 142-Board Mastery Filter Bar */}
+          <div className="woff-folio space-y-3 p-4">
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+              <div className="relative flex-1">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={boardQuery}
+                  maxLength={100}
+                  onChange={(e) => {
+                    setBoardQuery(e.target.value);
+                    setBoardVisibleCount(PAGE_SIZE);
+                  }}
+                  placeholder="Search Mirage Board line, Mirage member name, Memento, or mastery level…"
+                  aria-label="Filter Mirage Boards"
+                  className="woff-control w-full py-2.5 pl-9 pr-3 text-sm"
+                />
+              </div>
+              {hasActiveBoardFilter && (
+                <button
+                  type="button"
+                  onClick={resetBoardFilters}
+                  className="woff-btn-ghost woff-touch inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Reset Filters</span>
+                </button>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {(['All', 'Base', 'Pre-Maxima DLC', 'Maxima'] as const).map((rel) => (
+                <button
+                  key={rel}
+                  type="button"
+                  aria-pressed={boardReleaseFilter === rel}
+                  onClick={() => {
+                    setBoardReleaseFilter(rel);
+                    setBoardVisibleCount(PAGE_SIZE);
+                  }}
+                  className={`woff-touch rounded-lg border px-3 py-1.5 text-xs font-bold ${
+                    boardReleaseFilter === rel ? 'woff-btn-active' : 'woff-btn-ghost'
+                  }`}
+                >
+                  {rel === 'All'
+                    ? `All Boards (${MIRAGE_BOARDS.length})`
+                    : rel === 'Base'
+                      ? 'Base (109)'
+                      : rel === 'Pre-Maxima DLC'
+                        ? 'Pre-Maxima DLC (19)'
+                        : 'Maxima (14)'}
+                </button>
+              ))}
+
               <button
                 type="button"
+                aria-pressed={fastBoardsOnly}
                 onClick={() => {
-                  resetFilters();
-                  setSuiGenerisOnly(true);
-                  setActiveTab('directory');
+                  setFastBoardsOnly((prev) => !prev);
+                  setBoardVisibleCount(PAGE_SIZE);
                 }}
-                className="woff-btn-primary woff-touch px-4 py-2 text-xs"
+                className={`woff-touch inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold ${
+                  fastBoardsOnly ? 'woff-btn-active' : 'woff-btn-ghost'
+                }`}
               >
-                Browse Standalone ★ Sui Generis Boards
+                <Star className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>★ Sui Generis / Fast (Lv. ≤ 60)</span>
               </button>
+
               <button
                 type="button"
-                onClick={() => {
-                  resetFilters();
-                  setReleaseFilter('Maxima');
-                  setActiveTab('directory');
-                }}
-                className="woff-btn-ghost woff-touch px-4 py-2 text-xs font-bold"
+                aria-pressed={hideCompleted}
+                onClick={() => setHideCompleted(!hideCompleted)}
+                className={`woff-touch inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold ${
+                  hideCompleted ? 'woff-btn-active' : 'woff-btn-ghost'
+                }`}
               >
-                Browse Maxima Boards (18)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  resetFilters();
-                  setReleaseFilter('Pre-Maxima DLC');
-                  setActiveTab('directory');
-                }}
-                className="woff-btn-ghost woff-touch px-4 py-2 text-xs font-bold"
-              >
-                Browse Pre-Maxima DLC Boards (19)
+                {hideCompleted ? (
+                  <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                <span>{hideCompleted ? 'Hiding Mastered' : 'Hide Mastered'}</span>
               </button>
             </div>
-          </article>
+
+            <p className="border-t border-[var(--border-subtle)] pt-2 text-xs text-[var(--text-muted)]">
+              Showing <strong className="text-[var(--text-primary)]">{displayedBoards.length}</strong>{' '}
+              of <strong className="text-[var(--text-primary)]">{filteredBoards.length}</strong>{' '}
+              matching Mirage Boards ({summary.boardsMasteredDone} mastered so far)
+            </p>
+          </div>
+
+          {/* 142 Mirage Board Cards */}
+          {displayedBoards.length === 0 ? (
+            <div className="woff-folio p-8 text-center text-sm text-[var(--text-secondary)]">
+              No Mirage Boards match your active filters.
+            </div>
+          ) : (
+            <div className="grid gap-3 md:grid-cols-2">
+              {displayedBoards.map((board) => {
+                const done = isChecked(board.id);
+                return (
+                  <article
+                    key={board.id}
+                    id={board.id}
+                    className={`woff-folio p-4 ${done ? 'opacity-85' : ''}`}
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <WoffCheckbox
+                        checked={done}
+                        onChange={() => toggleChecked(board.id)}
+                        ariaLabel={`Mark Mirage Board mastered: #${board.number} ${safeTitle(board.title, board.spoilerSafeTitle, spoilerSafe)}`}
+                      />
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="woff-badge-royal rounded-md px-2 py-0.5 text-[11px] font-bold">
+                            Board #{String(board.number).padStart(3, '0')}
+                          </span>
+                          <span className="woff-badge-prism rounded-md px-2 py-0.5 text-[11px] font-semibold">
+                            {board.release}
+                          </span>
+                          <span className="woff-badge-emerald rounded-md px-2 py-0.5 text-[11px] font-semibold">
+                            Mastery ~Lv. {board.masteryLevel}
+                          </span>
+                          {board.isSuiGeneris && (
+                            <span className="woff-badge-rose rounded-md px-2 py-0.5 text-[11px] font-bold">
+                              ★ Sui Generis
+                            </span>
+                          )}
+                        </div>
+
+                        <h4 className="font-storybook text-base font-bold text-[var(--text-primary)]">
+                          <SpoilerRevealTitle
+                            safeText={board.spoilerSafeTitle ?? board.title}
+                            realText={board.title}
+                            itemLabel={`Mirage Board #${board.number}`}
+                          />
+                        </h4>
+
+                        <p className="text-xs text-[var(--text-secondary)]">
+                          <strong className="text-[var(--text-primary)]">Forms: </strong>
+                          <SpoilerText text={board.memberNames.join(' · ')} />
+                        </p>
+
+                        <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                          <SpoilerText text={board.notes} />
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+
+          {displayedBoards.length < filteredBoards.length && (
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setBoardVisibleCount((prev) => prev + PAGE_SIZE)}
+                className="woff-btn-primary woff-touch px-5 py-2.5 text-sm"
+              >
+                Load {Math.min(PAGE_SIZE, filteredBoards.length - displayedBoards.length)} More
+                Boards
+              </button>
+              <button
+                type="button"
+                onClick={() => setBoardVisibleCount(filteredBoards.length)}
+                className="woff-btn-ghost woff-touch px-4 py-2.5 text-sm font-semibold"
+              >
+                Show All ({filteredBoards.length})
+              </button>
+            </div>
+          )}
         </section>
       )}
 

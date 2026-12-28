@@ -92,14 +92,14 @@ service cloud.firestore {
       return c.values().hasOnly([true])
         && !('constructor' in c)
         && !('prototype' in c)
-        && joined.size() <= 14850
+        && joined.size() <= 33000
         && joined.split(',').size() == c.size()
         && joined.matches('^[a-z0-9][a-z0-9_-]{0,31}(,[a-z0-9][a-z0-9_-]{0,31})*$');
     }
 
     function validChecked(c) {
       return c is map
-        && c.size() <= 450
+        && c.size() <= 1000
         && (c.size() == 0 || validCheckedKeys(c));
     }
 

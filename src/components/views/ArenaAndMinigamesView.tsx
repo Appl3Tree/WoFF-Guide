@@ -16,7 +16,7 @@ import {
   DLC_MEDAL_NOTES,
   MINIGAMES,
 } from '../../data/arenaAndAchievements';
-import { ALL_CHAMPION_IDS } from '../../data/progressIds';
+import { ALL_CHAMPION_IDS, ALL_COLISEUM_IDS } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText } from '../../lib/spoiler';
 import type { ColiseumBoutEntry } from '../../types/guide';
@@ -73,6 +73,9 @@ export function ArenaAndMinigamesView({
         setActiveTab('champions');
         setChampFilter('All');
         setTwinFilter('All');
+      } else if (anchor === 'arena-tab-coliseum') {
+        setActiveTab('coliseum');
+        setColReleaseFilter('All');
       } else if (anchor.startsWith('col-')) {
         setActiveTab('coliseum');
         setColReleaseFilter('All');
@@ -94,6 +97,11 @@ export function ArenaAndMinigamesView({
 
   const championsDone = useMemo(
     () => ALL_CHAMPION_IDS.filter((id) => isChecked(id)).length,
+    [isChecked],
+  );
+
+  const coliseumDone = useMemo(
+    () => ALL_COLISEUM_IDS.filter((id) => isChecked(id)).length,
     [isChecked],
   );
 
@@ -162,12 +170,13 @@ export function ArenaAndMinigamesView({
     if (activeTab !== 'coliseum') return [];
     return indexedColiseum
       .filter(({ bout, foldedHaystack }) => {
+        if (hideCompleted && isChecked(bout.id)) return false;
         if (colReleaseFilter !== 'All' && bout.release !== colReleaseFilter) return false;
         if (tokens.length === 0) return true;
         return tokens.every((t) => foldedHaystack.includes(t));
       })
       .map(({ bout }) => bout);
-  }, [activeTab, indexedColiseum, colReleaseFilter, tokens]);
+  }, [activeTab, indexedColiseum, hideCompleted, isChecked, colReleaseFilter, tokens]);
 
   const displayedColiseum = useMemo(
     () => filteredColiseum.slice(0, colVisibleCount),
@@ -204,7 +213,7 @@ export function ArenaAndMinigamesView({
         >
           {[
             { id: 'champions' as const, label: `Champions (${championsDone}/20)` },
-            { id: 'coliseum' as const, label: `Coliseum & Time Attacks (110)` },
+            { id: 'coliseum' as const, label: `Coliseum & Time Attacks (${coliseumDone}/110)` },
             { id: 'minigames' as const, label: `Minigames (5)` },
           ].map((tab) => {
             const selected = activeTab === tab.id;
@@ -429,30 +438,63 @@ export function ArenaAndMinigamesView({
           aria-labelledby="arena-tab-coliseum"
           className="space-y-4"
         >
-          <div className="woff-folio flex flex-wrap items-center justify-between gap-2 p-3.5">
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter Coliseum bouts">
-              {(['All', 'Base', 'Pre-Maxima DLC', 'Maxima'] as const).map((rel) => (
+          <div className="woff-folio space-y-2.5 p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div
+                className="flex flex-wrap items-center gap-1.5"
+                role="group"
+                aria-label="Filter Coliseum bouts"
+              >
+                {(['All', 'Base', 'Pre-Maxima DLC', 'Maxima'] as const).map((rel) => (
+                  <button
+                    key={rel}
+                    type="button"
+                    aria-pressed={colReleaseFilter === rel}
+                    onClick={() => {
+                      setColReleaseFilter(rel);
+                      setColVisibleCount(COLISEUM_PAGE_SIZE);
+                    }}
+                    className={`woff-touch rounded-lg border px-3 py-1.5 text-xs font-bold ${
+                      colReleaseFilter === rel ? 'woff-btn-active' : 'woff-btn-ghost'
+                    }`}
+                  >
+                    {rel === 'All' ? 'All Bouts (110)' : rel}
+                  </button>
+                ))}
                 <button
-                  key={rel}
                   type="button"
-                  aria-pressed={colReleaseFilter === rel}
-                  onClick={() => {
-                    setColReleaseFilter(rel);
-                    setColVisibleCount(COLISEUM_PAGE_SIZE);
-                  }}
-                  className={`woff-touch rounded-lg border px-3 py-1.5 text-xs font-bold ${
-                    colReleaseFilter === rel ? 'woff-btn-active' : 'woff-btn-ghost'
+                  aria-pressed={hideCompleted}
+                  onClick={() => setHideCompleted(!hideCompleted)}
+                  className={`woff-touch inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold ${
+                    hideCompleted ? 'woff-btn-active' : 'woff-btn-ghost'
                   }`}
                 >
-                  {rel === 'All' ? 'All Bouts (110)' : rel}
+                  {hideCompleted ? (
+                    <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  <span>{hideCompleted ? 'Hiding Cleared' : 'Hide Cleared'}</span>
                 </button>
-              ))}
+              </div>
+              <span className="woff-badge-royal rounded-md px-2.5 py-1 text-xs font-bold tabular-nums">
+                Cleared: {coliseumDone} / {COLISEUM_BOUTS.length}
+              </span>
             </div>
-            <span className="text-xs text-[var(--text-muted)]">
-              Showing <strong className="text-[var(--text-primary)]">{displayedColiseum.length}</strong>{' '}
-              of <strong className="text-[var(--text-primary)]">{filteredColiseum.length}</strong>{' '}
-              bouts
-            </span>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-2">
+              <progress
+                value={coliseumDone}
+                max={COLISEUM_BOUTS.length}
+                aria-label="Coliseum bouts cleared"
+                className="woff-progress max-w-xs"
+              />
+              <span className="text-xs text-[var(--text-muted)]">
+                Showing{' '}
+                <strong className="text-[var(--text-primary)]">{displayedColiseum.length}</strong>{' '}
+                of <strong className="text-[var(--text-primary)]">{filteredColiseum.length}</strong>{' '}
+                bouts
+              </span>
+            </div>
           </div>
 
           {displayedColiseum.length === 0 ? (
@@ -461,61 +503,84 @@ export function ArenaAndMinigamesView({
             </div>
           ) : (
             <div className="grid gap-3 md:grid-cols-2">
-              {displayedColiseum.map((bout) => (
-                <article key={bout.id} id={bout.id} className="woff-folio space-y-2 p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-storybook text-base font-bold text-[var(--text-primary)]">
-                      #{bout.number} · <SpoilerText text={bout.boutName} />
-                    </h3>
-                    <span className="woff-badge-prism rounded-md px-2 py-0.5 text-[11px] font-bold">
-                      {bout.release}
-                    </span>
-                  </div>
-                  <dl className="space-y-1 text-xs text-[var(--text-secondary)]">
-                    <div>
-                      <dt className="inline font-semibold text-[var(--text-primary)]">
-                        Opponents:{' '}
-                      </dt>
-                      <dd className="inline">
-                        <SpoilerText text={bout.opponents} />
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="inline font-semibold text-[var(--text-primary)]">Unlock: </dt>
-                      <dd className="inline">
-                        <SpoilerText text={bout.unlockCondition} />
-                      </dd>
-                    </div>
-                    {bout.prismtunity && (
-                      <div>
-                        <dt className="inline font-semibold text-[var(--text-primary)]">
-                          Prismtunity:{' '}
-                        </dt>
-                        <dd className="inline font-medium text-[var(--accent-royal-strong)]">
-                          <SpoilerText text={bout.prismtunity} />
-                        </dd>
-                      </div>
-                    )}
-                    <div>
-                      <dt className="inline font-semibold text-[var(--text-primary)]">Rewards: </dt>
-                      <dd className="inline">
-                        <SpoilerText text={bout.rewards} />
-                      </dd>
-                    </div>
-                  </dl>
-                  {bout.tactics && (
-                    <div className="woff-inset flex items-start gap-2 p-2.5 text-xs text-[var(--text-primary)]">
-                      <Swords
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-royal-strong)]"
-                        aria-hidden="true"
+              {displayedColiseum.map((bout) => {
+                const done = isChecked(bout.id);
+                return (
+                  <article
+                    key={bout.id}
+                    id={bout.id}
+                    className={`woff-folio p-4 ${done ? 'opacity-85' : ''}`}
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <WoffCheckbox
+                        checked={done}
+                        onChange={() => toggleChecked(bout.id)}
+                        ariaLabel={cleanSpoilerText(
+                          `Mark Coliseum bout #${bout.number} cleared: ${bout.boutName}`,
+                          spoilerSafe,
+                        )}
                       />
-                      <p>
-                        <SpoilerText text={bout.tactics} />
-                      </p>
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <h3 className="font-storybook text-base font-bold text-[var(--text-primary)]">
+                            #{bout.number} · <SpoilerText text={bout.boutName} />
+                          </h3>
+                          <span className="woff-badge-prism rounded-md px-2 py-0.5 text-[11px] font-bold">
+                            {bout.release}
+                          </span>
+                        </div>
+                        <dl className="space-y-1 text-xs text-[var(--text-secondary)]">
+                          <div>
+                            <dt className="inline font-semibold text-[var(--text-primary)]">
+                              Opponents:{' '}
+                            </dt>
+                            <dd className="inline">
+                              <SpoilerText text={bout.opponents} />
+                            </dd>
+                          </div>
+                          <div>
+                            <dt className="inline font-semibold text-[var(--text-primary)]">
+                              Unlock:{' '}
+                            </dt>
+                            <dd className="inline">
+                              <SpoilerText text={bout.unlockCondition} />
+                            </dd>
+                          </div>
+                          {bout.prismtunity && (
+                            <div>
+                              <dt className="inline font-semibold text-[var(--text-primary)]">
+                                Prismtunity:{' '}
+                              </dt>
+                              <dd className="inline font-medium text-[var(--accent-royal-strong)]">
+                                <SpoilerText text={bout.prismtunity} />
+                              </dd>
+                            </div>
+                          )}
+                          <div>
+                            <dt className="inline font-semibold text-[var(--text-primary)]">
+                              Rewards:{' '}
+                            </dt>
+                            <dd className="inline">
+                              <SpoilerText text={bout.rewards} />
+                            </dd>
+                          </div>
+                        </dl>
+                        {bout.tactics && (
+                          <div className="woff-inset flex items-start gap-2 p-2.5 text-xs text-[var(--text-primary)]">
+                            <Swords
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-royal-strong)]"
+                              aria-hidden="true"
+                            />
+                            <p>
+                              <SpoilerText text={bout.tactics} />
+                            </p>
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  )}
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           )}
 

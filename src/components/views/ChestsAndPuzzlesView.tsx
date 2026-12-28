@@ -81,7 +81,7 @@ export function ChestsAndPuzzlesView({
     const anchor = pendingNav.anchorId;
 
     if (anchor) {
-      if (anchor.startsWith('sw-')) {
+      if (anchor === 'chests-tab-switches' || anchor.startsWith('sw-')) {
         setActiveTab('switches');
         setSwitchScope('All');
         setElementFilter('All');
@@ -111,7 +111,7 @@ export function ChestsAndPuzzlesView({
         area,
         foldedHaystack: fold(
           cleanSpoilerText(
-            `${area.area} ${area.chapterRange} ${area.subAreaBreakdown} ${area.notoriousChests ?? ''} ${area.revisitNote} ${area.supportRequired?.join(' ') ?? ''}`,
+            `${area.area} ${area.chapterRange} ${area.subAreaBreakdown} ${area.chestItems.join(' ')} ${area.notoriousChests ?? ''} ${area.revisitNote} ${area.supportRequired?.join(' ') ?? ''}`,
             spoilerSafe,
           ),
         ),
@@ -160,6 +160,7 @@ export function ChestsAndPuzzlesView({
     if (activeTab !== 'switches') return [];
     return indexedSwitches
       .filter(({ sw, foldedHaystack }) => {
+        if (hideCompleted && isChecked(sw.id)) return false;
         if (switchScope !== 'All' && sw.scope !== switchScope) return false;
         if (elementFilter !== 'All' && sw.element !== elementFilter) return false;
         if (minWeightFilter === '10+' && sw.minWeight < 10) return false;
@@ -168,7 +169,16 @@ export function ChestsAndPuzzlesView({
         return tokens.every((t) => foldedHaystack.includes(t));
       })
       .map(({ sw }) => sw);
-  }, [activeTab, indexedSwitches, switchScope, elementFilter, minWeightFilter, tokens]);
+  }, [
+    activeTab,
+    indexedSwitches,
+    hideCompleted,
+    isChecked,
+    switchScope,
+    elementFilter,
+    minWeightFilter,
+    tokens,
+  ]);
 
   return (
     <div className="space-y-6">
@@ -259,7 +269,7 @@ export function ChestsAndPuzzlesView({
                 : 'text-[var(--text-secondary)] hover:bg-[var(--bg-folio)] hover:text-[var(--text-primary)]'
             }`}
           >
-            Puzzle Switches &amp; Seals (20)
+            Puzzle Switches &amp; Seals ({summary.switchesDone}/{summary.switchesTotal})
           </button>
         </div>
 
@@ -416,46 +426,77 @@ export function ChestsAndPuzzlesView({
           aria-labelledby="chests-tab-switches"
           className="space-y-4"
         >
-          <div className="woff-folio flex flex-wrap items-center gap-2 p-3.5">
-            {(['All', 'Base', 'Maxima Airship Seal'] as const).map((sc) => (
-              <button
-                key={sc}
-                type="button"
-                aria-pressed={switchScope === sc}
-                onClick={() => setSwitchScope(sc)}
-                className={`woff-touch rounded-lg border px-3 py-1.5 text-xs font-bold ${
-                  switchScope === sc ? 'woff-btn-active' : 'woff-btn-ghost'
-                }`}
-              >
-                {sc === 'All' ? 'All Switches (20)' : sc}
-              </button>
-            ))}
+          <div className="woff-folio space-y-2.5 p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {(['All', 'Base', 'Maxima Airship Seal'] as const).map((sc) => (
+                  <button
+                    key={sc}
+                    type="button"
+                    aria-pressed={switchScope === sc}
+                    onClick={() => setSwitchScope(sc)}
+                    className={`woff-touch rounded-lg border px-3 py-1.5 text-xs font-bold ${
+                      switchScope === sc ? 'woff-btn-active' : 'woff-btn-ghost'
+                    }`}
+                  >
+                    {sc === 'All' ? 'All Switches (20)' : sc}
+                  </button>
+                ))}
 
-            <select
-              aria-label="Filter puzzle switches by Element"
-              value={elementFilter}
-              onChange={(e) =>
-                setElementFilter(e.target.value as 'All' | PuzzleSwitchEntry['element'])
-              }
-              className="woff-control woff-touch px-3 py-1.5 text-xs font-semibold"
-            >
-              {ELEMENTS.map((el) => (
-                <option key={el} value={el}>
-                  {el === 'All' ? 'Any Element' : `${el} Resistance`}
-                </option>
-              ))}
-            </select>
+                <select
+                  aria-label="Filter puzzle switches by Element"
+                  value={elementFilter}
+                  onChange={(e) =>
+                    setElementFilter(e.target.value as 'All' | PuzzleSwitchEntry['element'])
+                  }
+                  className="woff-control woff-touch px-3 py-1.5 text-xs font-semibold"
+                >
+                  {ELEMENTS.map((el) => (
+                    <option key={el} value={el}>
+                      {el === 'All' ? 'Any Element' : `${el} Resistance`}
+                    </option>
+                  ))}
+                </select>
 
-            <select
-              aria-label="Filter puzzle switches by minimum Weight"
-              value={minWeightFilter}
-              onChange={(e) => setMinWeightFilter(e.target.value as 'All' | '10+' | '14+')}
-              className="woff-control woff-touch px-3 py-1.5 text-xs font-semibold"
-            >
-              <option value="All">Any Weight</option>
-              <option value="10+">Weight 10+</option>
-              <option value="14+">Heavy Weight 14+</option>
-            </select>
+                <select
+                  aria-label="Filter puzzle switches by minimum Weight"
+                  value={minWeightFilter}
+                  onChange={(e) => setMinWeightFilter(e.target.value as 'All' | '10+' | '14+')}
+                  className="woff-control woff-touch px-3 py-1.5 text-xs font-semibold"
+                >
+                  <option value="All">Any Weight</option>
+                  <option value="10+">Weight 10+</option>
+                  <option value="14+">Heavy Weight 14+</option>
+                </select>
+
+                <button
+                  type="button"
+                  aria-pressed={hideCompleted}
+                  onClick={() => setHideCompleted(!hideCompleted)}
+                  className={`woff-touch inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold ${
+                    hideCompleted ? 'woff-btn-active' : 'woff-btn-ghost'
+                  }`}
+                >
+                  {hideCompleted ? (
+                    <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  <span>{hideCompleted ? 'Hiding Solved' : 'Hide Solved'}</span>
+                </button>
+              </div>
+
+              <span className="woff-badge-emerald rounded-md px-2.5 py-1 text-xs font-bold tabular-nums">
+                Solved: {summary.switchesDone} / {summary.switchesTotal} (Seals: {summary.sealsDone}{' '}
+                / {summary.sealsTotal})
+              </span>
+            </div>
+            <progress
+              value={summary.switchesDone}
+              max={summary.switchesTotal}
+              aria-label="Puzzle switches and Airship seals solved"
+              className="woff-progress woff-progress-emerald"
+            />
           </div>
 
           <div className="grid gap-3 md:grid-cols-2">
@@ -464,40 +505,61 @@ export function ChestsAndPuzzlesView({
                 No puzzle switches match your filter.
               </div>
             ) : (
-              filteredSwitches.map((sw) => (
-                <article key={sw.id} id={sw.id} className="woff-folio space-y-2 p-4">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span
-                      className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
-                        sw.scope === 'Maxima Airship Seal'
-                          ? 'woff-badge-royal'
-                          : 'woff-badge-prism'
-                      }`}
-                    >
-                      {sw.scope}
-                    </span>
-                    <span className="woff-badge-rose rounded-md px-2 py-0.5 text-[11px] font-bold">
-                      Weight {sw.minWeight}+
-                    </span>
-                    <span className="woff-badge-emerald rounded-md px-2 py-0.5 text-[11px] font-bold">
-                      {sw.element} {sw.minResistance}+
-                    </span>
-                  </div>
-                  <h3 className="font-storybook text-base font-bold text-[var(--text-primary)]">
-                    #{sw.number} · <SpoilerText text={sw.location} />
-                  </h3>
-                  <p className="text-xs text-[var(--text-secondary)]">
-                    <strong className="text-[var(--text-primary)]">Unlocks: </strong>
-                    <SpoilerText text={sw.unlocks} />
-                  </p>
-                  {sw.recommendedMirages && (
-                    <p className="text-xs text-[var(--accent-royal-strong)]">
-                      <strong className="text-[var(--text-primary)]">Suggested Stack: </strong>
-                      <SpoilerText text={sw.recommendedMirages} />
-                    </p>
-                  )}
-                </article>
-              ))
+              filteredSwitches.map((sw) => {
+                const done = isChecked(sw.id);
+                return (
+                  <article
+                    key={sw.id}
+                    id={sw.id}
+                    className={`woff-folio p-4 ${done ? 'opacity-85' : ''}`}
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <WoffCheckbox
+                        checked={done}
+                        onChange={() => toggleChecked(sw.id)}
+                        ariaLabel={cleanSpoilerText(
+                          `Mark ${sw.scope} #${sw.number} solved: ${sw.location}`,
+                          spoilerSafe,
+                        )}
+                      />
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
+                              sw.scope === 'Maxima Airship Seal'
+                                ? 'woff-badge-royal'
+                                : 'woff-badge-prism'
+                            }`}
+                          >
+                            {sw.scope}
+                          </span>
+                          <span className="woff-badge-rose rounded-md px-2 py-0.5 text-[11px] font-bold">
+                            Weight {sw.minWeight}+
+                          </span>
+                          <span className="woff-badge-emerald rounded-md px-2 py-0.5 text-[11px] font-bold">
+                            {sw.element} {sw.minResistance}+
+                          </span>
+                        </div>
+                        <h3 className="font-storybook text-base font-bold text-[var(--text-primary)]">
+                          #{sw.number} · <SpoilerText text={sw.location} />
+                        </h3>
+                        <p className="text-xs text-[var(--text-secondary)]">
+                          <strong className="text-[var(--text-primary)]">Unlocks: </strong>
+                          <SpoilerText text={sw.unlocks} />
+                        </p>
+                        {sw.recommendedMirages && (
+                          <p className="text-xs text-[var(--accent-royal-strong)]">
+                            <strong className="text-[var(--text-primary)]">
+                              Suggested Stack:{' '}
+                            </strong>
+                            <SpoilerText text={sw.recommendedMirages} />
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })
             )}
           </div>
         </section>

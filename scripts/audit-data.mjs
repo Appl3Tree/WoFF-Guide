@@ -96,6 +96,21 @@ for (const relPath of [
   );
 }
 
+for (const relPath of [
+  'components/views/ItemsAndShopsView.tsx',
+  'components/views/mirageBoardLookup.ts',
+]) {
+  const fullPath = fileURLToPath(new URL(`./${relPath}`, sourceRoot));
+  const src = await fs.readFile(fullPath, 'utf8');
+  const refs = collectImports(relPath, src).filter((r) => !r.typeOnly);
+  check(
+    !refs.some((r) =>
+      /arenaAndAchievements|questsAndExploration|storyWalkthrough|catalogMaps/.test(r.spec),
+    ),
+    `${relPath} MUST stay isolated from arena/quests/walkthrough catalogs: ${JSON.stringify(refs)}`,
+  );
+}
+
 // 2. 5 Volumes, 36 Steps & WALKTHROUGH_VOLUME_META 1:1 Parity
 const volumes = guide.STORY_WALKTHROUGH;
 check(volumes.length === 5, `Expected 5 story volumes, got ${volumes.length}`);
@@ -178,13 +193,33 @@ equal(
   'GRYMOIRE_PRIMER_GUIDE 4 tabs',
 );
 
-// 3. Mirage Manual (247 = 210 Base + 19 Pre-Maxima DLC + 18 Maxima)
+// 3. Mirage Manual (247 = 210 Base + 19 Pre-Maxima DLC + 18 Maxima) & Mirage Boards (142)
 const mirages = guide.MIRAGE_MANUAL;
 check(
   mirages.length === 247 && guide.MIRAGE_TOTAL_COUNT === 247,
   `Expected 247 Mirages, got ${mirages.length}`,
 );
 const mirageIds = uniqueIds('Mirage Manual', mirages);
+equal(
+  mirages.map((m) => m.id),
+  guide.ALL_MIRAGE_IDS,
+  'ALL_MIRAGE_IDS parity',
+);
+equal(
+  mirages.filter((m) => m.release === 'Base').map((m) => m.id),
+  guide.BASE_MIRAGE_IDS,
+  'BASE_MIRAGE_IDS exact 210 parity',
+);
+equal(
+  mirages.filter((m) => m.release === 'Pre-Maxima DLC').map((m) => m.id),
+  guide.DLC_MIRAGE_IDS,
+  'DLC_MIRAGE_IDS exact 19 parity',
+);
+equal(
+  mirages.filter((m) => m.release === 'Maxima').map((m) => m.id),
+  guide.MAXIMA_MIRAGE_IDS,
+  'MAXIMA_MIRAGE_IDS exact 18 parity',
+);
 equal(
   {
     Base: mirages.filter((m) => m.release === 'Base').length,
@@ -194,6 +229,113 @@ equal(
   { Base: 210, 'Pre-Maxima DLC': 19, Maxima: 18 },
   'MIRAGE_MANUAL release split (210+19+18=247)',
 );
+
+const mirageBoards = guide.MIRAGE_BOARDS;
+check(
+  mirageBoards.length === 142 && mirageBoards.length === guide.ALL_MIRAGE_BOARD_IDS.length,
+  `Expected 142 MIRAGE_BOARDS matching ALL_MIRAGE_BOARD_IDS, got ${mirageBoards.length}/${guide.ALL_MIRAGE_BOARD_IDS.length}`,
+);
+const boardIds = uniqueIds('Mirage Boards', mirageBoards);
+const boardById = new Map(mirageBoards.map((b) => [b.id, b]));
+equal(
+  mirageBoards.map((b) => b.id),
+  guide.ALL_MIRAGE_BOARD_IDS,
+  'ALL_MIRAGE_BOARD_IDS parity',
+);
+equal(
+  {
+    Base: mirageBoards.filter((b) => b.release === 'Base').length,
+    'Pre-Maxima DLC': mirageBoards.filter((b) => b.release === 'Pre-Maxima DLC').length,
+    Maxima: mirageBoards.filter((b) => b.release === 'Maxima').length,
+  },
+  { Base: 109, 'Pre-Maxima DLC': 19, Maxima: 14 },
+  'MIRAGE_BOARDS release split (109+19+14=142)',
+);
+const mirageById = new Map(mirages.map((m) => [m.id, m]));
+const boardMembershipByMirageId = new Map();
+for (const board of mirageBoards) {
+  check(
+    board.memberIds.length > 0 && board.memberIds.length === board.memberNames.length,
+    `Mirage Board ${board.id}: memberIds/memberNames mismatch`,
+  );
+  for (let mIdx = 0; mIdx < board.memberIds.length; mIdx += 1) {
+    const mid = board.memberIds[mIdx];
+    const mir = mirageById.get(mid);
+    check(Boolean(mir), `Mirage Board ${board.id}: invalid memberId "${mid}"`);
+    check(
+      mir?.name === board.memberNames[mIdx],
+      `Mirage Board ${board.id}: memberNames[${mIdx}] "${board.memberNames[mIdx]}" differs from Mirage "${mir?.name}"`,
+    );
+    check(
+      !boardMembershipByMirageId.has(mid),
+      `Mirage ${mid} (${mir?.name}) assigned to multiple boards: ${boardMembershipByMirageId.get(mid)} and ${board.id}`,
+    );
+    boardMembershipByMirageId.set(mid, board.id);
+  }
+}
+const playableMirages = mirages.filter((m) => !/No Mirage Board/i.test(m.boardLine));
+const unplayableMirages = mirages.filter((m) => /No Mirage Board/i.test(m.boardLine));
+check(playableMirages.length === 236, `Expected 236 playable Mirages, got ${playableMirages.length}`);
+check(
+  boardMembershipByMirageId.size === playableMirages.length,
+  `Expected exact 1-to-1 disjoint partition of 236 playable Mirages across MIRAGE_BOARDS, got ${boardMembershipByMirageId.size}`,
+);
+for (const mir of playableMirages) {
+  const assignedBoardId = boardMembershipByMirageId.get(mir.id);
+  const board = assignedBoardId ? boardById.get(assignedBoardId) : undefined;
+  check(
+    Boolean(mir.boardId && assignedBoardId && mir.boardId === assignedBoardId && board),
+    `Playable Mirage ${mir.id} (${mir.name}): boardId="${mir.boardId}" mismatches board membership="${assignedBoardId}"`,
+  );
+  check(
+    board && mir.boardLine === board.title && mir.masteryLevel === board.masteryLevel,
+    `Playable Mirage ${mir.id} (${mir.name}): boardLine/masteryLevel out of sync with ${assignedBoardId}`,
+  );
+}
+for (const boss of unplayableMirages) {
+  check(
+    !boss.boardId && !boardMembershipByMirageId.has(boss.id),
+    `Unplayable Mirage ${boss.id} (${boss.name}) must not belong to any Mirage Board`,
+  );
+}
+// Spot-check canonical in-game Mirage Board groupings (GameFAQs 75694 + FF Wiki)
+for (const [label, expectedMemberIds] of [
+  ['Fritt 4-form family', ['mir-044', 'mir-045', 'mir-046', 'mir-047']],
+  ['Bablizz 4-form family', ['mir-051', 'mir-052', 'mir-053', 'mir-054']],
+  ['Zapt 4-form family', ['mir-058', 'mir-059', 'mir-060', 'mir-061']],
+  ['Mindflayer/Kraken/Ultros 3-form family', ['mir-177', 'mir-178', 'mir-179']],
+  ['Mini Golem standalone', ['mir-037']],
+  ['Water Golem standalone', ['mir-038']],
+  ['Golem Head standalone', ['mir-039']],
+  ['Mordskull standalone', ['mir-082']],
+  ['Metalliskull standalone', ['mir-083']],
+  ['Right Claw standalone', ['mir-084']],
+  ['Left Claw standalone', ['mir-085']],
+  ['Sand Worm standalone', ['mir-155']],
+  ['Sea Worm standalone', ['mir-156']],
+  ['Magna Roader (Purple) standalone', ['mir-185']],
+  ['Magna Roader (Yellow) standalone', ['mir-186']],
+  ['Magna Roader (Red) standalone', ['mir-187']],
+]) {
+  const bId = boardMembershipByMirageId.get(expectedMemberIds[0]);
+  equal(
+    boardById.get(bId)?.memberIds,
+    expectedMemberIds,
+    `Canonical Mirage Board family: ${label}`,
+  );
+}
+const miragesWithDrops = mirages.filter((m) => Array.isArray(m.drops) && m.drops.length > 0);
+check(
+  miragesWithDrops.length >= 140,
+  `Expected >=140 Mirages with reverse item drops, got ${miragesWithDrops.length}`,
+);
+for (const roaderId of ['mir-185', 'mir-186', 'mir-187']) {
+  const roader = mirages.find((m) => m.id === roaderId);
+  check(
+    Boolean(roader?.drops?.includes('Haste Stone')),
+    `${roaderId} (${roader?.name}) must include Haste Stone from Magna Roader (all)`,
+  );
+}
 check(
   mirages[243]?.name === 'Syldra★' && mirages[243]?.release === 'Maxima',
   'Mirage #244 must be Maxima Syldra★',
@@ -291,16 +433,28 @@ equal(
   'ALL_CHEST_AREA_IDS parity',
 );
 let chestSum = 0;
+let chestItemsSum = 0;
 for (const area of chestAreas) {
   check(
     area.chestCount === guide.CHEST_AREA_COUNTS[area.id],
     `Chest area ${area.id} (${area.area}): chestCount=${area.chestCount} differs from CHEST_AREA_COUNTS=${guide.CHEST_AREA_COUNTS[area.id]}`,
   );
+  check(
+    Array.isArray(area.chestItems) && area.chestItems.length === area.chestCount,
+    `Chest area ${area.id} (${area.area}): expected ${area.chestCount} chestItems entries, got ${area.chestItems?.length}`,
+  );
+  for (const itemLine of area.chestItems) {
+    check(
+      typeof itemLine === 'string' && itemLine.includes(':') && itemLine.trim().length >= 8,
+      `Chest area ${area.id} (${area.area}): invalid chestItems line "${itemLine}"`,
+    );
+  }
   chestSum += area.chestCount;
+  chestItemsSum += area.chestItems.length;
 }
 check(
-  chestSum === 253 && guide.TOTAL_CHEST_COUNT === 253,
-  `Expected exact 253 total chests, got ${chestSum}`,
+  chestSum === 253 && chestItemsSum === 253 && guide.TOTAL_CHEST_COUNT === 253,
+  `Expected exact 253 total chests & chestItems, got ${chestSum}/${chestItemsSum}`,
 );
 const saronia = chestAreas.find((c) => c.id === 'chest-11');
 check(
@@ -338,6 +492,11 @@ const switches = guide.PUZZLE_SWITCHES;
 check(switches.length === 20, `Expected 20 Puzzle Switches, got ${switches.length}`);
 const switchIds = uniqueIds('Puzzle Switches', switches);
 equal(
+  switches.map((s) => s.id),
+  guide.ALL_PUZZLE_SWITCH_IDS,
+  'ALL_PUZZLE_SWITCH_IDS parity',
+);
+equal(
   {
     Base: switches.filter((s) => s.scope === 'Base').length,
     'Maxima Airship Seal': switches.filter((s) => s.scope === 'Maxima Airship Seal').length,
@@ -369,6 +528,11 @@ check(guide.DLC_MEDAL_NOTES.length === 3, `Expected 3 DLC_MEDAL_NOTES, got ${gui
 const coliseum = guide.COLISEUM_BOUTS;
 check(coliseum.length === 110, `Expected 110 Coliseum bouts, got ${coliseum.length}`);
 const coliseumIds = uniqueIds('Coliseum Bouts', coliseum);
+equal(
+  coliseum.map((b) => b.id),
+  guide.ALL_COLISEUM_IDS,
+  'ALL_COLISEUM_IDS parity',
+);
 
 const minigames = guide.MINIGAMES;
 check(minigames.length === 5, `Expected 5 Minigames, got ${minigames.length}`);
@@ -451,6 +615,7 @@ const seenMinis = new Set();
 const seenChests = new Set();
 const seenMurks = new Set();
 const seenSecs = new Set();
+const seenSwitches = new Set();
 const seenChamps = new Set();
 const seenAchs = new Set();
 
@@ -466,11 +631,15 @@ for (const step of allSteps) {
   for (const id of step.linkedMirageIds ?? []) {
     check(mirageIds.has(id), `Step ${step.id}: invalid linkedMirageId "${id}"`);
   }
+  for (const id of step.linkedColiseumIds ?? []) {
+    check(coliseumIds.has(id), `Step ${step.id}: invalid linkedColiseumId "${id}"`);
+  }
   trackLinks(step.id, 'linkedInterventionId', step.linkedInterventionIds, interventionIds, seenInts);
   trackLinks(step.id, 'linkedMiniventureId', step.linkedMiniventureIds, miniventureIds, seenMinis);
   trackLinks(step.id, 'linkedChestAreaId', step.linkedChestAreaIds, chestAreaIds, seenChests);
   trackLinks(step.id, 'linkedMurkriftId', step.linkedMurkriftIds, murkriftIds, seenMurks);
   trackLinks(step.id, 'linkedSecretAreaId', step.linkedSecretAreaIds, secretAreaIds, seenSecs);
+  trackLinks(step.id, 'linkedSwitchId', step.linkedSwitchIds, switchIds, seenSwitches);
   trackLinks(step.id, 'linkedChampionId', step.linkedChampionIds, championIds, seenChamps);
   trackLinks(step.id, 'linkedAchievementId', step.linkedAchievementIds, achievementIds, seenAchs);
 }
@@ -481,6 +650,7 @@ for (const [label, validSet, seenSet] of [
   ['Chest Areas', chestAreaIds, seenChests],
   ['Murkrifts', murkriftIds, seenMurks],
   ['Secret Areas', secretAreaIds, seenSecs],
+  ['Puzzle Switches', switchIds, seenSwitches],
   ['Champions', championIds, seenChamps],
   ['Achievements', achievementIds, seenAchs],
 ]) {
@@ -489,11 +659,12 @@ for (const [label, validSet, seenSet] of [
   }
 }
 
-// 8. Global ID Uniqueness, Trackable Ceiling (268 <= 450), Labels, Progress Summary & Firestore Rules Lockstep
+// 8. Global ID Uniqueness, Trackable Ceiling (787 <= 1000), Labels, Progress Summary & Firestore Rules Lockstep
 const globalIds = new Set();
 for (const [label, set] of [
   ['Story Steps', stepIds],
   ['Mirages', mirageIds],
+  ['Mirage Boards', boardIds],
   ['Interventions', interventionIds],
   ['Miniventures', miniventureIds],
   ['Chest Areas', chestAreaIds],
@@ -517,9 +688,10 @@ for (const [label, set] of [
 }
 
 check(
-  guide.ALL_TRACKABLE_IDS.length === 268 &&
+  guide.MAX_CHECKED_KEYS === 1000 &&
+    guide.ALL_TRACKABLE_IDS.length === 787 &&
     guide.ALL_TRACKABLE_IDS.length <= guide.MAX_CHECKED_KEYS,
-  `Expected 268 <= ${guide.MAX_CHECKED_KEYS} ALL_TRACKABLE_IDS, got ${guide.ALL_TRACKABLE_IDS.length}`,
+  `Expected 787 <= ${guide.MAX_CHECKED_KEYS} (1000) ALL_TRACKABLE_IDS, got ${guide.ALL_TRACKABLE_IDS.length}`,
 );
 
 for (const id of guide.ALL_TRACKABLE_IDS) {
@@ -536,13 +708,22 @@ const allChecked = { ...allExceptPlat, [guide.PLATINUM_ACHIEVEMENT_ID]: true };
 for (const plat of ['ps4', 'steam', 'xbox']) {
   const sum = guide.getProgressSummary(allExceptPlat, plat);
   check(
-    sum.overallPercent === 100 && sum.chestsOpened === 253,
+    sum.overallPercent === 100 &&
+      sum.chestsOpened === 253 &&
+      sum.miragesDone === 247 &&
+      sum.baseMiragesDone === 210 &&
+      sum.boardsMasteredDone === 142 &&
+      sum.coliseumDone === 110 &&
+      sum.switchesDone === 20,
     `100% progress summary mismatch on ${plat}: ${JSON.stringify(sum)}`,
   );
 }
 const swSum = guide.getProgressSummary(allChecked, 'switch');
 check(
-  swSum.overallDone === 268 && swSum.overallPercent === 100 && swSum.chestsOpened === 253,
+  swSum.overallDone === 745 &&
+    swSum.overallTotal === 745 &&
+    swSum.overallPercent === 100 &&
+    swSum.chestsOpened === 253,
   `100% progress summary mismatch on switch: ${JSON.stringify(swSum)}`,
 );
 
@@ -551,9 +732,11 @@ const firestoreRulesRaw = await fs.readFile(
   'utf8',
 );
 const keyAtom = guide.SAFE_STORAGE_KEY_PATTERN.source.slice(1, -1);
+const expectedJoinedMax = guide.MAX_CHECKED_KEYS * (guide.MAX_KEY_LENGTH + 1);
 check(
   firestoreRulesRaw.includes(`joined.matches('^${keyAtom}(,${keyAtom})*$')`) &&
-    firestoreRulesRaw.includes(`c.size() <= ${guide.MAX_CHECKED_KEYS}`),
+    firestoreRulesRaw.includes(`c.size() <= ${guide.MAX_CHECKED_KEYS}`) &&
+    firestoreRulesRaw.includes(`joined.size() <= ${expectedJoinedMax}`),
   'firestore.rules validChecked contract drifted from src/lib/storage.ts',
 );
 
@@ -608,5 +791,5 @@ for (const fullPath of componentFiles) {
 }
 
 finish(
-  `${volumes.length} volumes, ${allSteps.length} steps, ${mirages.length} mirages (210/19/18), ${interventions.length} interventions (41/1/3), ${miniventures.length} miniventures, ${chestAreas.length} chest areas (${chestSum} chests; Saronia=20), ${murkrifts.length} murkrifts, ${secretAreas.length} secret areas, ${switches.length} switches (14/6), ${champions.length} champions (14/6), ${coliseum.length} coliseum bouts, ${minigames.length} minigames, ${items.length} items, ${mirajewels.length} mirajewels (105+20), ${seeds.length} seeds, ${shops.length} shops (${totalShopRows} rows), ${achievements.length} achievements (${xboxGamerscoreSum}G), ${guide.ALL_TRACKABLE_IDS.length}/${guide.MAX_CHECKED_KEYS} trackables (100% linked)`,
+  `${volumes.length} volumes, ${allSteps.length} steps, ${mirages.length} mirages (210/19/18; ${miragesWithDrops.length} with drops), ${mirageBoards.length} boards (109/19/14; 236/236 disjoint), ${interventions.length} interventions (41/1/3), ${miniventures.length} miniventures, ${chestAreas.length} chest areas (${chestSum} exact chest items; Saronia=20), ${murkrifts.length} murkrifts, ${secretAreas.length} secret areas, ${switches.length} switches (14/6), ${champions.length} champions (14/6), ${coliseum.length} coliseum bouts, ${minigames.length} minigames, ${items.length} items, ${mirajewels.length} mirajewels (105+20), ${seeds.length} seeds, ${shops.length} shops (${totalShopRows} rows), ${achievements.length} achievements (${xboxGamerscoreSum}G), ${guide.ALL_TRACKABLE_IDS.length}/${guide.MAX_CHECKED_KEYS} trackables (100% linked)`,
 );

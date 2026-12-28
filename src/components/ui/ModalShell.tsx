@@ -81,7 +81,9 @@ export function ModalShell({
     if (!open) return;
 
     const previouslyFocused =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+        ? document.activeElement
+        : null;
     const releaseScrollLock = lockBodyScroll();
 
     const dialogEl = dialogRef.current;
@@ -152,7 +154,12 @@ export function ModalShell({
       window.removeEventListener('keydown', handleKeyDown);
       releaseScrollLock();
       const restore = shouldRestoreFocusRef.current ? shouldRestoreFocusRef.current() : true;
-      if (restore && previouslyFocused && previouslyFocused.isConnected) {
+      if (
+        restore &&
+        previouslyFocused &&
+        previouslyFocused.isConnected &&
+        !previouslyFocused.closest('[inert]')
+      ) {
         previouslyFocused.focus();
       }
     };

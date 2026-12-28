@@ -882,15 +882,16 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
         }
       }
     }
-    if (persistUid !== null && engine?.isCleanlySynced()) {
+    const cleanlySynced = Boolean(engine?.isCleanlySynced());
+    if (persistUid !== null && cleanlySynced) {
       clearScopedLocalState(persistUid);
     }
     try {
       if (typeof window !== 'undefined') {
-        if (activeUid !== null) {
+        if (activeUid !== null && activeUid !== persistUid) {
           window.localStorage.removeItem(getSyncMetaStorageKey(activeUid));
         }
-        if (persistUid !== null && persistUid !== activeUid) {
+        if (persistUid !== null && cleanlySynced) {
           window.localStorage.removeItem(getSyncMetaStorageKey(persistUid));
         }
       }
