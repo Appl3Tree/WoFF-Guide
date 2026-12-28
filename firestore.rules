@@ -1,0 +1,128 @@
+rules_version = '2';
+
+// STANDALONE RULES FOR WoFF-Guide (slug: woff) ONLY.
+// WARNING: NEVER deploy or paste this standalone file over a shared Firebase project's live rules!
+// Shared Firebase projects (such as `ff-guides`) host multiple guide apps with distinct schemas.
+// If integrating validWoffDoc() into shared live rules, back up existing rules first and remember
+// overlapping Firestore match blocks are OR-combined: guard wildcard rules with
+// `(guideSlug != 'woff' || validWoffDoc())` so other guides and collections stay untouched.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validNote(n, k) {
+      return !(k in n) || (n[k] is string && n[k].size() <= 4000);
+    }
+
+    function validNotes(n) {
+      return n is map
+        && n.size() <= 12
+        && n.keys().hasOnly([
+          'hub-notes',
+          'walkthrough-notes',
+          'mirages-notes',
+          'quests-notes',
+          'chests-notes',
+          'arena-notes',
+          'items-notes',
+          'vol-1',
+          'vol-2',
+          'vol-3',
+          'vol-4',
+          'postgame-notes'
+        ])
+        && validNote(n, 'hub-notes')
+        && validNote(n, 'walkthrough-notes')
+        && validNote(n, 'mirages-notes')
+        && validNote(n, 'quests-notes')
+        && validNote(n, 'chests-notes')
+        && validNote(n, 'arena-notes')
+        && validNote(n, 'items-notes')
+        && validNote(n, 'vol-1')
+        && validNote(n, 'vol-2')
+        && validNote(n, 'vol-3')
+        && validNote(n, 'vol-4')
+        && validNote(n, 'postgame-notes');
+    }
+
+    function validPreferences(p) {
+      return p is map
+        && p.size() <= 8
+        && p.keys().hasOnly([
+          'spoilerSafe',
+          'theme',
+          'platform',
+          'reviewedWatchpoints',
+          'activeVolume',
+          'routeBookmark',
+          'hideCompleted',
+          'activeScopes'
+        ])
+        && (!('spoilerSafe' in p) || p.spoilerSafe is bool)
+        && (!('hideCompleted' in p) || p.hideCompleted is bool)
+        && (!('theme' in p) || p.theme in ['light', 'dark'])
+        && (!('platform' in p) || p.platform in ['ps4', 'steam', 'xbox', 'switch'])
+        && (!('activeVolume' in p) || (p.activeVolume is int && p.activeVolume >= 1 && p.activeVolume <= 5))
+        && (!('routeBookmark' in p) || (p.routeBookmark is string && p.routeBookmark.size() <= 86 && p.routeBookmark.matches('^vol-[1-5]:[a-z0-9-]{1,80}$')))
+        && (!('reviewedWatchpoints' in p) || (p.reviewedWatchpoints is list && p.reviewedWatchpoints.size() <= 8 && p.reviewedWatchpoints.hasOnly([
+          'wp-sunken-temple-3-chests',
+          'wp-41-interventions-before-true-boss',
+          'wp-99-mirajewel-cap',
+          'wp-sandstalker-maduin',
+          'wp-unstacked-lann-quacho',
+          'wp-jiant-form-town-chests',
+          'wp-temporary-cogna-lockout',
+          'wp-silver-star-100-boards'
+        ])))
+        && (!('activeScopes' in p) || (p.activeScopes is list && p.activeScopes.size() >= 1 && p.activeScopes.size() <= 6 && p.activeScopes.hasOnly([
+          'base',
+          'maxima',
+          'dlc',
+          'postgame',
+          'watchpoint',
+          'platform-specific'
+        ])));
+    }
+
+    function validCheckedKeys(c) {
+      let joined = c.keys().join(',');
+      return c.values().hasOnly([true])
+        && !('constructor' in c)
+        && !('prototype' in c)
+        && joined.size() <= 14850
+        && joined.split(',').size() == c.size()
+        && joined.matches('^[a-z0-9][a-z0-9_-]{0,31}(,[a-z0-9][a-z0-9_-]{0,31})*$');
+    }
+
+    function validChecked(c) {
+      return c is map
+        && c.size() <= 450
+        && (c.size() == 0 || validCheckedKeys(c));
+    }
+
+    function validWoffDoc() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['checked', 'guideSlug', 'schemaVersion', 'updatedAt'])
+        && data.keys().hasOnly(['checked', 'notes', 'preferences', 'guideSlug', 'schemaVersion', 'updatedAt'])
+        && data.guideSlug == 'woff'
+        && data.schemaVersion is int
+        && data.schemaVersion == 2
+        && validChecked(data.checked)
+        && data.updatedAt == request.time
+        && (!('notes' in data) || validNotes(data.notes))
+        && (!('preferences' in data) || validPreferences(data.preferences));
+    }
+
+    match /users/{userId}/guides/woff {
+      allow get, delete: if owns(userId);
+      allow create, update: if owns(userId) && validWoffDoc();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

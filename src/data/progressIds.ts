@@ -1,0 +1,296 @@
+// Pure ID arrays & progress summary calculator — ZERO imports for optimal bundle splitting.
+
+export type ProgressPlatform = 'ps4' | 'steam' | 'xbox' | 'switch';
+
+function numberedIds(prefix: string, total: number, width: number): string[] {
+  return Array.from({ length: total }, (_, i) => `${prefix}-${String(i + 1).padStart(width, '0')}`);
+}
+
+export const ALL_STORY_STEP_IDS: string[] = [
+  // Volume I: Prologue – Ch. 9 (Nine Wood Hills → Cornelia → Icicle Ridge → Saronia → Rainbow Shore)
+  'vol1-01',
+  'vol1-02',
+  'vol1-03',
+  'vol1-04',
+  'vol1-05',
+  'vol1-06',
+  'vol1-07',
+  // Volume II: Ch. 10 – Ch. 15 (Dragon Scars → Valley Seven → Windswept Mire → Phantom Sands → Figaro → Mako Reactor 0)
+  'vol2-01',
+  'vol2-02',
+  'vol2-03',
+  'vol2-04',
+  'vol2-05',
+  'vol2-06',
+  'vol2-07',
+  // Volume III: Ch. 16 – Ch. 20 (Big Bridge → Tometown & Train Graveyard → Besaid & Sunken Temple → Crystal Tower → Ultima Gate)
+  'vol3-01',
+  'vol3-02',
+  'vol3-03',
+  'vol3-04',
+  'vol3-05',
+  'vol3-06',
+  // Volume IV: Ch. 21 & Postscript (Five Cogna Lords → Castle Exnine → Seven Pleiades → Vestiges of Life → 41-Quest Gate → True Ending)
+  'vol4-01',
+  'vol4-02',
+  'vol4-03',
+  'vol4-04',
+  'vol4-05',
+  'vol4-06',
+  'vol4-07',
+  'vol4-08',
+  // Volume V: Postgame EX Dungeons & Maxima Superbosses (EX A/B/C/Z → Avatar Change & Noctis → Hidden Dungeon → Immortal Dark Dragon → Enna Kros → Secret Ending)
+  'vol5-01',
+  'vol5-02',
+  'vol5-03',
+  'vol5-04',
+  'vol5-05',
+  'vol5-06',
+  'vol5-07',
+  'vol5-08',
+];
+
+export const ALL_INTERVENTION_IDS: string[] = numberedIds('int', 45, 2);
+export const BASE_INTERVENTION_IDS: string[] = ALL_INTERVENTION_IDS.slice(0, 41);
+export const DLC_INTERVENTION_IDS: string[] = ALL_INTERVENTION_IDS.slice(41, 42);
+export const MAXIMA_INTERVENTION_IDS: string[] = ALL_INTERVENTION_IDS.slice(42, 45);
+
+export const ALL_MINIVENTURE_IDS: string[] = numberedIds('mini', 35, 2);
+
+export const ALL_CHEST_AREA_IDS: string[] = numberedIds('chest', 38, 2);
+export const TOTAL_CHEST_COUNT = 253 as const;
+
+// Verified area-by-area chest counts (Base & Maxima identical, Mimics included; sum === 253).
+export const CHEST_AREA_COUNTS: Readonly<Record<string, number>> = {
+  'chest-01': 2, // Wellspring Woods
+  'chest-02': 1, // Cornelia (Town, Jiant)
+  'chest-03': 1, // Cornelia Region
+  'chest-04': 9, // The Nether Nebula
+  'chest-05': 9, // The Watchplains
+  'chest-06': 8, // Pyreglow Forest
+  'chest-07': 1, // Forest Lake
+  'chest-08': 1, // Ice Region (Sherlotta's Solace Inn, Jiant)
+  'chest-09': 8, // Icicle Ridge
+  'chest-10': 2, // Saronia Harbor (Jiant)
+  'chest-11': 20, // Saronia Docks (incl. Ghost Ship 11 & 3 Mimics)
+  'chest-12': 1, // The Rainbow Shore
+  'chest-13': 16, // The Dragon Scars
+  'chest-14': 1, // Agarthir (Jiant)
+  'chest-15': 1, // Nibelheim (Jiant)
+  'chest-16': 8, // Valley Seven
+  'chest-17': 4, // The Windswept Mire
+  'chest-18': 1, // Caravan
+  'chest-19': 7, // The Phantom Sands
+  'chest-20': 17, // Underground Prison
+  'chest-21': 9, // Mako Reactor 0 (incl. 2 Mimics)
+  'chest-22': 8, // Big Bridge
+  'chest-23': 1, // Tometown of the Ancients (Jiant)
+  'chest-24': 19, // The Train Graveyard
+  'chest-25': 1, // Eclipsed Region: Train Station
+  'chest-26': 1, // Besaid Region
+  'chest-27': 1, // Port Besaid (Jiant)
+  'chest-28': 14, // The Sunken Temple (incl. 3 in Secret Quacheon)
+  'chest-29': 1, // Nonary Region
+  'chest-30': 10, // The Crystal Tower
+  'chest-31': 5, // The Chainroad
+  'chest-32': 27, // Castle Exnine
+  'chest-33': 1, // Balamb Garden
+  'chest-34': 1, // Airship Interior (Jiant)
+  'chest-35': 10, // EX Dungeon A (incl. 1 Mimic)
+  'chest-36': 11, // EX Dungeon B (incl. 1 Mimic Jackpot)
+  'chest-37': 14, // EX Dungeon C
+  'chest-38': 1, // EX Dungeon Z
+};
+
+export const ALL_MURKRIFT_IDS: string[] = numberedIds('murk', 19, 2);
+export const ALL_SECRET_AREA_IDS: string[] = numberedIds('sec', 17, 2);
+
+export const ALL_CHAMPION_IDS: string[] = numberedIds('champ', 20, 2);
+export const BASE_CHAMPION_IDS: string[] = ALL_CHAMPION_IDS.slice(0, 14);
+export const MAXIMA_CHAMPION_IDS: string[] = ALL_CHAMPION_IDS.slice(14, 20);
+
+export const PLATINUM_ACHIEVEMENT_ID = 'ach-01';
+export const ALL_ACHIEVEMENT_IDS: string[] = numberedIds('ach', 58, 2);
+export const BASE_ACHIEVEMENT_IDS: string[] = ALL_ACHIEVEMENT_IDS.slice(0, 49);
+export const MAXIMA_EXTRA_ACHIEVEMENT_IDS: string[] = ALL_ACHIEVEMENT_IDS.slice(49, 58);
+export const CORE_BASE_ACHIEVEMENT_IDS: string[] = BASE_ACHIEVEMENT_IDS.filter(
+  (id) => id !== PLATINUM_ACHIEVEMENT_ID,
+);
+export const CORE_XBOX_ACHIEVEMENT_IDS: string[] = ALL_ACHIEVEMENT_IDS.filter(
+  (id) => id !== PLATINUM_ACHIEVEMENT_ID,
+);
+
+// 36 + 45 + 35 + 38 + 19 + 17 + 20 + 58 = 268 (<= 450 Firestore checked limit)
+export const ALL_TRACKABLE_IDS: string[] = [
+  ...ALL_STORY_STEP_IDS,
+  ...ALL_INTERVENTION_IDS,
+  ...ALL_MINIVENTURE_IDS,
+  ...ALL_CHEST_AREA_IDS,
+  ...ALL_MURKRIFT_IDS,
+  ...ALL_SECRET_AREA_IDS,
+  ...ALL_CHAMPION_IDS,
+  ...ALL_ACHIEVEMENT_IDS,
+];
+
+export interface ProgressSummary {
+  platform: ProgressPlatform;
+  storyDone: number;
+  storyTotal: number;
+  storyPercent: number;
+  interventionsDone: number;
+  interventionsTotal: number;
+  interventionsPercent: number;
+  baseInterventionsDone: number;
+  baseInterventionsTotal: number;
+  miniventuresDone: number;
+  miniventuresTotal: number;
+  miniventuresPercent: number;
+  chestAreasDone: number;
+  chestAreasTotal: number;
+  chestAreasPercent: number;
+  chestsOpened: number;
+  chestsTotal: number;
+  chestsPercent: number;
+  murkriftsDone: number;
+  murkriftsTotal: number;
+  murkriftsPercent: number;
+  secretAreasDone: number;
+  secretAreasTotal: number;
+  secretAreasPercent: number;
+  championsDone: number;
+  championsTotal: number;
+  championsPercent: number;
+  baseChampionsDone: number;
+  baseChampionsTotal: number;
+  achievementsDone: number;
+  achievementsTotal: number;
+  achievementsPercent: number;
+  platinumDone: boolean;
+  allAchievementsDone: number;
+  allAchievementsTotal: number;
+  overallDone: number;
+  overallTotal: number;
+  overallPercent: number;
+}
+
+function countChecked(ids: string[], checked: Record<string, true>): number {
+  let count = 0;
+  for (const id of ids) {
+    if (Object.prototype.hasOwnProperty.call(checked, id)) count += 1;
+  }
+  return count;
+}
+
+function countOpenedChests(checked: Record<string, true>): number {
+  let total = 0;
+  for (const id of ALL_CHEST_AREA_IDS) {
+    if (Object.prototype.hasOwnProperty.call(checked, id)) {
+      total += CHEST_AREA_COUNTS[id] ?? 0;
+    }
+  }
+  return total;
+}
+
+function toPercent(done: number, total: number): number {
+  if (total <= 0) return 0;
+  return Math.floor((done * 100) / total);
+}
+
+export function getProgressSummary(
+  checked: Record<string, true>,
+  platform: ProgressPlatform = 'ps4',
+): ProgressSummary {
+  const storyDone = countChecked(ALL_STORY_STEP_IDS, checked);
+  const interventionsDone = countChecked(ALL_INTERVENTION_IDS, checked);
+  const baseInterventionsDone = countChecked(BASE_INTERVENTION_IDS, checked);
+  const miniventuresDone = countChecked(ALL_MINIVENTURE_IDS, checked);
+  const chestAreasDone = countChecked(ALL_CHEST_AREA_IDS, checked);
+  const chestsOpened = countOpenedChests(checked);
+  const murkriftsDone = countChecked(ALL_MURKRIFT_IDS, checked);
+  const secretAreasDone = countChecked(ALL_SECRET_AREA_IDS, checked);
+  const championsDone = countChecked(ALL_CHAMPION_IDS, checked);
+  const baseChampionsDone = countChecked(BASE_CHAMPION_IDS, checked);
+  const platinumDone = Object.prototype.hasOwnProperty.call(checked, PLATINUM_ACHIEVEMENT_ID);
+
+  // Platform-aware achievement denominators:
+  // - PS4/Vita & Steam: 49 total, 48 core (excluding Platinum ach-01)
+  // - Xbox One (Maxima built-in): 58 total, 57 core (excluding ach-01 True Grymoirian)
+  // - Switch (no platform trophy system): full 58-item in-guide completion checklist
+  const coreAchievementIds =
+    platform === 'xbox'
+      ? CORE_XBOX_ACHIEVEMENT_IDS
+      : platform === 'switch'
+        ? ALL_ACHIEVEMENT_IDS
+        : CORE_BASE_ACHIEVEMENT_IDS;
+
+  const allPlatformAchievementIds =
+    platform === 'xbox' || platform === 'switch'
+      ? ALL_ACHIEVEMENT_IDS
+      : BASE_ACHIEVEMENT_IDS;
+
+  const achievementsDone = countChecked(coreAchievementIds, checked);
+  const achievementsTotal = coreAchievementIds.length;
+  const allAchievementsDone = countChecked(allPlatformAchievementIds, checked);
+  const allAchievementsTotal = allPlatformAchievementIds.length;
+
+  const overallDone =
+    storyDone +
+    interventionsDone +
+    miniventuresDone +
+    chestAreasDone +
+    murkriftsDone +
+    secretAreasDone +
+    championsDone +
+    achievementsDone;
+
+  const overallTotal =
+    ALL_STORY_STEP_IDS.length +
+    ALL_INTERVENTION_IDS.length +
+    ALL_MINIVENTURE_IDS.length +
+    ALL_CHEST_AREA_IDS.length +
+    ALL_MURKRIFT_IDS.length +
+    ALL_SECRET_AREA_IDS.length +
+    ALL_CHAMPION_IDS.length +
+    achievementsTotal;
+
+  return {
+    platform,
+    storyDone,
+    storyTotal: ALL_STORY_STEP_IDS.length,
+    storyPercent: toPercent(storyDone, ALL_STORY_STEP_IDS.length),
+    interventionsDone,
+    interventionsTotal: ALL_INTERVENTION_IDS.length,
+    interventionsPercent: toPercent(interventionsDone, ALL_INTERVENTION_IDS.length),
+    baseInterventionsDone,
+    baseInterventionsTotal: BASE_INTERVENTION_IDS.length,
+    miniventuresDone,
+    miniventuresTotal: ALL_MINIVENTURE_IDS.length,
+    miniventuresPercent: toPercent(miniventuresDone, ALL_MINIVENTURE_IDS.length),
+    chestAreasDone,
+    chestAreasTotal: ALL_CHEST_AREA_IDS.length,
+    chestAreasPercent: toPercent(chestAreasDone, ALL_CHEST_AREA_IDS.length),
+    chestsOpened,
+    chestsTotal: TOTAL_CHEST_COUNT,
+    chestsPercent: toPercent(chestsOpened, TOTAL_CHEST_COUNT),
+    murkriftsDone,
+    murkriftsTotal: ALL_MURKRIFT_IDS.length,
+    murkriftsPercent: toPercent(murkriftsDone, ALL_MURKRIFT_IDS.length),
+    secretAreasDone,
+    secretAreasTotal: ALL_SECRET_AREA_IDS.length,
+    secretAreasPercent: toPercent(secretAreasDone, ALL_SECRET_AREA_IDS.length),
+    championsDone,
+    championsTotal: ALL_CHAMPION_IDS.length,
+    championsPercent: toPercent(championsDone, ALL_CHAMPION_IDS.length),
+    baseChampionsDone,
+    baseChampionsTotal: BASE_CHAMPION_IDS.length,
+    achievementsDone,
+    achievementsTotal,
+    achievementsPercent: toPercent(achievementsDone, achievementsTotal),
+    platinumDone,
+    allAchievementsDone,
+    allAchievementsTotal,
+    overallDone,
+    overallTotal,
+    overallPercent: toPercent(overallDone, overallTotal),
+  };
+}

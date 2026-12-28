@@ -1,0 +1,17 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*.swp
+*.un~
+*~
+.DS_Store
+*.pem
+*.key
+*service-account*.json
+*firebase-adminsdk*.json
+*.p12
+*.pfx
+firebase-debug*.log
+firestore-debug*.log
