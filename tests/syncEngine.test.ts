@@ -386,8 +386,9 @@ describe('WoFF GuideSyncEngine conflict safety, cross-tab alignment, and human e
     expect(h.cloudStore.get('u-tabs')?.checked).toEqual({ 'chest-11': true });
   });
 
-  it('keeps guest edits in :guest on conflict, clears :guest on resolution, returns to local-only on sign-out, and avoids auth-switch deadlocks', async () => {
+  it('keeps guest edits in :guest on conflict, never persists cloud SyncMeta before consent, clears :guest on resolution, returns to local-only on sign-out, and avoids auth-switch deadlocks', async () => {
     let clearedGuest = false;
+    let syncMetaWrites = 0;
     const cloudStore = new Map<string, GuidePersistedState>([
       ['u-mig', parsePersistedState({ checked: { 'champ-18': true } })],
     ]);
@@ -418,6 +419,9 @@ describe('WoFF GuideSyncEngine conflict safety, cross-tab alignment, and human e
           if (uid === null) clearedGuest = true;
           localStore.delete(uid ?? '__guest__');
         },
+        writeSyncMeta: () => {
+          syncMetaWrites += 1;
+        },
       },
       {
         onStateChange: () => {},
@@ -434,10 +438,12 @@ describe('WoFF GuideSyncEngine conflict safety, cross-tab alignment, and human e
     expect(status).toBe('conflict');
     expect(clearedGuest).toBe(false);
     expect(engine.getPersistUid()).toBeNull();
+    expect(syncMetaWrites).toBe(0);
 
     await engine.resolveConflict('merge');
     expect(status).toBe('saved');
     expect(clearedGuest).toBe(true);
+    expect(syncMetaWrites).toBeGreaterThan(0);
     expect(localStore.has('__guest__')).toBe(false);
 
     await engine.handleAuthChange(null);

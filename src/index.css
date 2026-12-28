@@ -1,0 +1,379 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --woff-header-height: 116px;
+
+  /* Grymoire Sunlit Storybook (Light Default) */
+  --bg-ground: #f7f1e3;
+  --bg-folio: #fffdf7;
+  --bg-elevated: #fcf7eb;
+  --bg-inset: #efe7d3;
+
+  --text-primary: #1a2033;
+  --text-secondary: #39425a;
+  --text-muted: #5a637a;
+
+  --accent-royal: #254b9e;
+  --accent-royal-strong: #1b3a80;
+  --accent-royal-soft: #e6eefb;
+  --accent-royal-ink: #ffffff;
+
+  --accent-prism: #a66208;
+  --accent-prism-strong: #854d04;
+  --accent-prism-soft: #faefd7;
+  --accent-prism-ink: #ffffff;
+
+  --accent-rose: #b22a49;
+  --accent-rose-strong: #8e1e38;
+  --accent-rose-soft: #fbe8ed;
+  --accent-rose-ink: #ffffff;
+
+  --accent-emerald: #176e50;
+  --accent-emerald-strong: #10543c;
+  --accent-emerald-soft: #e2f5ed;
+  --accent-emerald-ink: #ffffff;
+
+  --border-subtle: #dcd1b8;
+  --border-control: #86775a;
+  --border-gilt: #b88a3a;
+
+  --folio-shadow: 0 2px 10px rgba(26, 32, 51, 0.06), 0 1px 2px rgba(184, 138, 58, 0.14);
+  --scrim: rgba(17, 21, 36, 0.56);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Nine Wood Hills Twilight (Dark Mode) */
+  --bg-ground: #111524;
+  --bg-folio: #181e33;
+  --bg-elevated: #1f2742;
+  --bg-inset: #13182a;
+
+  --text-primary: #f5efe2;
+  --text-secondary: #d5dceb;
+  --text-muted: #a6b1ca;
+
+  --accent-royal: #6e9dff;
+  --accent-royal-strong: #93b7ff;
+  --accent-royal-soft: rgba(110, 157, 255, 0.16);
+  --accent-royal-ink: #0d1428;
+
+  --accent-prism: #eab349;
+  --accent-prism-strong: #f4c86c;
+  --accent-prism-soft: rgba(234, 179, 73, 0.16);
+  --accent-prism-ink: #1d1404;
+
+  --accent-rose: #f06584;
+  --accent-rose-strong: #f68ba3;
+  --accent-rose-soft: rgba(240, 101, 132, 0.17);
+  --accent-rose-ink: #240911;
+
+  --accent-emerald: #44c496;
+  --accent-emerald-strong: #6fd8b2;
+  --accent-emerald-soft: rgba(68, 196, 150, 0.16);
+  --accent-emerald-ink: #072319;
+
+  --border-subtle: #2a3454;
+  --border-control: #6d7ba3;
+  --border-gilt: #b88a3a;
+
+  --folio-shadow: 0 4px 16px rgba(4, 7, 15, 0.45), 0 1px 0 rgba(184, 138, 58, 0.22);
+  --scrim: rgba(7, 10, 18, 0.78);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --woff-header-height: 106px;
+  }
+}
+
+html {
+  background-color: var(--bg-ground);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  scroll-padding-top: calc(var(--woff-header-height, 116px) + 18px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-ground);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(184, 138, 58, 0.08), transparent 42%),
+    radial-gradient(circle at 88% 8%, rgba(37, 75, 158, 0.06), transparent 38%);
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(circle at 14% 0%, rgba(110, 157, 255, 0.09), transparent 42%),
+    radial-gradient(circle at 86% 6%, rgba(234, 179, 73, 0.07), transparent 36%);
+}
+
+/* Keep hidden auth helper iframes completely off-screen */
+iframe[src*='/__/auth/iframe'] {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hide native browser clear icon so custom accessible Clear buttons stay crisp */
+input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-royal);
+  outline-offset: 2px;
+}
+
+/* Storybook Folio Surfaces */
+.woff-folio {
+  background-color: var(--bg-folio);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: var(--folio-shadow);
+}
+
+.woff-gilt-rule {
+  border-top: 3px double var(--border-gilt);
+}
+
+.woff-inset {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.woff-marginalia {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--border-gilt);
+  border-radius: 8px;
+}
+
+/* Interactive Controls & Buttons */
+.woff-touch {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.woff-control {
+  background-color: var(--bg-folio);
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+  color: var(--text-primary);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+input.woff-control,
+select.woff-control {
+  min-height: 44px;
+}
+
+.woff-control:hover:not(:disabled) {
+  border-color: var(--border-gilt);
+}
+
+.woff-control:focus {
+  border-color: var(--accent-royal);
+}
+
+.woff-btn-primary {
+  background-color: var(--accent-royal);
+  border: 1px solid var(--accent-royal-strong);
+  border-radius: 8px;
+  color: var(--accent-royal-ink);
+  font-weight: 700;
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+
+.woff-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-royal-strong);
+}
+
+.woff-btn-gold {
+  background-color: var(--accent-prism);
+  border: 1px solid var(--accent-prism-strong);
+  border-radius: 8px;
+  color: var(--accent-prism-ink);
+  font-weight: 700;
+  transition: background-color 140ms ease;
+}
+
+.woff-btn-gold:hover:not(:disabled) {
+  background-color: var(--accent-prism-strong);
+}
+
+.woff-btn-ghost {
+  background-color: var(--bg-folio);
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+  color: var(--text-primary);
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.woff-btn-ghost:hover:not(:disabled) {
+  background-color: var(--bg-inset);
+  border-color: var(--border-gilt);
+}
+
+.woff-btn-active {
+  background-color: var(--accent-royal-soft);
+  border: 1px solid var(--accent-royal);
+  border-radius: 8px;
+  color: var(--accent-royal-strong);
+  font-weight: 700;
+}
+
+/* Bookmark Ribbon Navigation */
+.woff-ribbon-tab {
+  position: relative;
+  border-bottom: 3px solid transparent;
+  color: var(--text-secondary);
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.woff-ribbon-tab:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-inset);
+}
+
+.woff-ribbon-tab[aria-current='page'] {
+  color: var(--accent-royal-strong);
+  border-bottom-color: var(--accent-royal);
+  background-color: var(--accent-royal-soft);
+}
+
+/* Badges */
+.woff-badge-royal {
+  background-color: var(--accent-royal-soft);
+  border: 1px solid var(--accent-royal);
+  color: var(--accent-royal-strong);
+}
+
+.woff-badge-prism {
+  background-color: var(--accent-prism-soft);
+  border: 1px solid var(--border-gilt);
+  color: var(--accent-prism-strong);
+}
+
+.woff-badge-rose {
+  background-color: var(--accent-rose-soft);
+  border: 1px solid var(--accent-rose);
+  color: var(--accent-rose-strong);
+}
+
+.woff-badge-emerald {
+  background-color: var(--accent-emerald-soft);
+  border: 1px solid var(--accent-emerald);
+  color: var(--accent-emerald-strong);
+}
+
+.woff-badge-muted {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+/* Illustrated Callouts */
+.woff-callout-royal {
+  background-color: var(--accent-royal-soft);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-royal);
+  border-radius: 8px;
+}
+
+.woff-callout-prism {
+  background-color: var(--accent-prism-soft);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-prism);
+  border-radius: 8px;
+}
+
+.woff-callout-rose {
+  background-color: var(--accent-rose-soft);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-rose);
+  border-radius: 8px;
+}
+
+.woff-callout-emerald {
+  background-color: var(--accent-emerald-soft);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-emerald);
+  border-radius: 8px;
+}
+
+/* Native <progress> Bar — Zero Inline Style Attributes */
+.woff-progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--bg-inset);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.woff-progress::-webkit-progress-bar {
+  background-color: var(--bg-inset);
+  border-radius: 999px;
+}
+
+.woff-progress::-webkit-progress-value {
+  background-color: var(--accent-royal);
+  border-radius: 999px;
+}
+
+.woff-progress::-moz-progress-bar {
+  background-color: var(--accent-royal);
+  border-radius: 999px;
+}
+
+.woff-progress-prism::-webkit-progress-value {
+  background-color: var(--accent-prism);
+}
+
+.woff-progress-prism::-moz-progress-bar {
+  background-color: var(--accent-prism);
+}
+
+.woff-progress-emerald::-webkit-progress-value {
+  background-color: var(--accent-emerald);
+}
+
+.woff-progress-emerald::-moz-progress-bar {
+  background-color: var(--accent-emerald);
+}
+
+/* Collapsible Inline Dossier Summaries */
+.woff-details > summary {
+  list-style: none;
+}
+
+.woff-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

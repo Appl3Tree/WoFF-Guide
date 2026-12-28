@@ -52,7 +52,6 @@ export const ALL_STORY_STEP_IDS: string[] = [
 
 export const ALL_INTERVENTION_IDS: string[] = numberedIds('int', 45, 2);
 export const BASE_INTERVENTION_IDS: string[] = ALL_INTERVENTION_IDS.slice(0, 41);
-export const DLC_INTERVENTION_IDS: string[] = ALL_INTERVENTION_IDS.slice(41, 42);
 export const MAXIMA_INTERVENTION_IDS: string[] = ALL_INTERVENTION_IDS.slice(42, 45);
 
 export const ALL_MINIVENTURE_IDS: string[] = numberedIds('mini', 35, 2);

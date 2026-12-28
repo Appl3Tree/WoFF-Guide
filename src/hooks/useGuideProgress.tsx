@@ -24,6 +24,7 @@ import {
   isValidActiveVolume,
   isValidNoteKey,
   isValidPlatform,
+  isValidTrackableId,
   isValidWatchpointId,
   LOCAL_STORAGE_KEY,
   MAX_CHECKED_KEYS,
@@ -544,7 +545,7 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
 
   const toggleChecked = useCallback(
     (id: string) => {
-      if (!isSafeStorageKey(id)) return;
+      if (!isSafeStorageKey(id) || !isValidTrackableId(id)) return;
       applyUserMutation((prev) => {
         const nextChecked = { ...prev.checked };
         if (Object.prototype.hasOwnProperty.call(nextChecked, id)) {
@@ -779,6 +780,9 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
   const signInEmail = useCallback(
     async (email: string, password: string) => {
       setSyncError(null);
+      if (password.length < 6 || password.trim().length === 0) {
+        throw new Error('Please enter your password (at least 6 characters).');
+      }
       try {
         const svc = await ensureServices();
         if (!svc) throw new UserFacingAuthError('Cloud sign-in is not available right now.');
@@ -794,6 +798,11 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
   const signUpEmail = useCallback(
     async (email: string, password: string) => {
       setSyncError(null);
+      if (password.length < 10 || password.trim().length === 0) {
+        throw new Error(
+          'Please choose a password of at least 10 characters (cannot be spaces only).',
+        );
+      }
       try {
         const svc = await ensureServices();
         if (!svc) throw new UserFacingAuthError('Cloud sign-in is not available right now.');
@@ -853,6 +862,7 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
       debounceTimerRef.current = null;
     }
     const engine = engineRef.current;
+    const activeUid = engine?.getActiveUid() ?? null;
     const persistUid = engine?.getPersistUid() ?? null;
     if (!engine?.isCleanlySynced()) {
       writeScopedLocalState(persistUid, latestStateRef.current);
@@ -874,13 +884,18 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
     }
     if (persistUid !== null && engine?.isCleanlySynced()) {
       clearScopedLocalState(persistUid);
-      try {
-        if (typeof window !== 'undefined') {
+    }
+    try {
+      if (typeof window !== 'undefined') {
+        if (activeUid !== null) {
+          window.localStorage.removeItem(getSyncMetaStorageKey(activeUid));
+        }
+        if (persistUid !== null && persistUid !== activeUid) {
           window.localStorage.removeItem(getSyncMetaStorageKey(persistUid));
         }
-      } catch {
-        // Ignore storage removal errors
       }
+    } catch {
+      // Ignore storage removal errors
     }
     try {
       await svc.signOut(svc.auth);

@@ -74,3 +74,10 @@ Confirmed across PSNProfiles, TrueAchievements, Steam 100% guides, and GameFAQs:
 4. **Spellstones Debunked:** Fire and Wind Spellstones are **farmable** (Buer/Nightmare Bombs/Ifreeta for Fire; Tiamat/Coliseum Time Attacks/Hidden Dungeon for Wind) — *Taking Care of Bizzy-izzyness V* and *The Spellstone Scholar* are not missable. Note that *Her Jiggly Highness* in Caravan requires a **Flan** in your active party to appear.
 5. **Unstacked Lann Finishing Blow (`Accursed Man-thing!`):** Lann must be **unstacked** when landing the killing blow on Quacho Queen (refightable anytime in Sunken Temple throne room by speaking to her as Reynn).
 6. **Who's Who 100% (Non-Trophy):** Always completable postgame — remember to manually open & read all 15 Girl's Diaries, 2 Herald Reports, and 4 Occult Fans in Key Items, read all Tometown Library & Agarthir books, and exhaust town Champion & Cid/Celes dialogue loops.
+
+### 10. Encyclopedia Catalogs (`src/data/itemsAndShops.ts` & `src/data/arenaAndAchievements.ts`)
+- **Items (`67`):** `26` Recovery + `19` Attack + `5` Status & Support + `8` Elemental + `4` Field/Utility + `4` Special + `1` Maxima Misc (`Transfig Fruit`), with in-game tooltip descriptions merged into their parent entries.
+- **Mirajewels (`125`):** `105` standard Mirajewels (`48` Active, `19` Stat Boost, `38` Passive — preserving Mirage Board sources) + `20` Maxima Champion Jewels (`14` Base Champions + `6` Maxima-exclusive Champions).
+- **Ability Seeds (`94`):** Complete deduplicated catalog of Magic, Physical, Support, Resistance, and Stat Seeds.
+- **Shops (`8` Sections / `300` Stock Rows):** Chocolatte Mart (4 unlock tiers), Girl's Tearoom (Champion Medals/Jewels, Post-Intervention Ability Seeds, Arma Gem Gil Exchange), and Underground Prison Shop.
+- **Coliseum (`110` Bouts):** `74` Base + `19` Pre-Maxima DLC Coliseum Ticket bouts + `17` Maxima bouts (`109` with Time Attack level caps & goal times; `#41 The Nebula Nitwits` has no Time Attack).

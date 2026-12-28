@@ -1,3 +1,4 @@
+import { ALL_TRACKABLE_IDS } from '../data/progressIds';
 import type {
   GuidePersistedState,
   GuidePlatform,
@@ -85,6 +86,18 @@ for (const watchpointId of VALID_WATCHPOINT_IDS) {
 const VALID_NOTE_KEY_SET: Record<string, true> = Object.create(null);
 for (const noteKey of VALID_NOTE_KEYS) {
   VALID_NOTE_KEY_SET[noteKey] = true;
+}
+
+const VALID_TRACKABLE_ID_SET: Record<string, true> = Object.create(null);
+for (const trackableId of ALL_TRACKABLE_IDS) {
+  VALID_TRACKABLE_ID_SET[trackableId] = true;
+}
+
+export function isValidTrackableId(value: unknown): value is string {
+  return (
+    typeof value === 'string' &&
+    Object.prototype.hasOwnProperty.call(VALID_TRACKABLE_ID_SET, value)
+  );
 }
 
 export const ALL_SCOPES: readonly ScopeTag[] = [
@@ -211,7 +224,7 @@ export function sanitizeCheckedMap(input: unknown): Record<string, true> {
   let count = 0;
   if (Array.isArray(input)) {
     for (const item of input) {
-      if (typeof item === 'string' && isSafeStorageKey(item)) {
+      if (typeof item === 'string' && isSafeStorageKey(item) && isValidTrackableId(item)) {
         if (!Object.prototype.hasOwnProperty.call(result, item)) {
           if (count >= MAX_CHECKED_KEYS) break;
           result[item] = true;
@@ -223,7 +236,7 @@ export function sanitizeCheckedMap(input: unknown): Record<string, true> {
   }
   if (!isPlainRecord(input)) return result;
   for (const [key, val] of Object.entries(input)) {
-    if (!isSafeStorageKey(key) || val !== true) continue;
+    if (!isSafeStorageKey(key) || !isValidTrackableId(key) || val !== true) continue;
     if (!Object.prototype.hasOwnProperty.call(result, key)) {
       if (count >= MAX_CHECKED_KEYS) break;
       result[key] = true;

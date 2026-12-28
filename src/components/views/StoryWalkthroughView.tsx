@@ -1,0 +1,1030 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AlertTriangle,
+  Award,
+  BookOpen,
+  Bookmark,
+  ChevronDown,
+  Compass,
+  Eye,
+  EyeOff,
+  PackageOpen,
+  Sparkles,
+  Swords,
+} from 'lucide-react';
+import { STORY_WALKTHROUGH } from '../../data/storyWalkthrough';
+import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
+import { ALL_SCOPES, parseRouteBookmark } from '../../lib/storage';
+import type { GuidePlatform, ScopeTag, WalkthroughStep } from '../../types/guide';
+import { ScopeFilterBar } from '../ui/scopeFilter';
+import { matchesScope } from '../ui/scopeUtils';
+import { ScratchpadBox } from '../ui/ScratchpadBox';
+import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
+import { scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
+import { WoffCheckbox } from '../ui/WoffCheckbox';
+import {
+  ACHIEVEMENT_BY_ID,
+  CHAMPION_BY_ID,
+  CHEST_AREA_BY_ID,
+  INTERVENTION_BY_ID,
+  MINIVENTURE_BY_ID,
+  MIRAGE_BY_ID,
+  MURKRIFT_BY_ID,
+  SECRET_AREA_BY_ID,
+} from './catalogMaps';
+import {
+  AchievementDossierBody,
+  ChampionDossierBody,
+  ChestAreaDossierBody,
+  InterventionDossierBody,
+  MiniventureDossierBody,
+  MirageDossierBody,
+  MurkriftDossierBody,
+  SecretAreaDossierBody,
+} from './entryBodies';
+
+interface StoryWalkthroughViewProps {
+  pendingNav: NavigationRequest | null;
+  onConsumeNav: () => void;
+}
+
+const STEP_KIND_LABEL: Record<WalkthroughStep['kind'], { text: string; badge: string }> = {
+  story: { text: 'Story', badge: 'woff-badge-royal' },
+  boss: { text: 'Boss Battle', badge: 'woff-badge-prism' },
+  watchpoint: { text: 'Watchpoint', badge: 'woff-badge-rose' },
+  postscript: { text: 'Postscript', badge: 'woff-badge-prism' },
+  'ex-dungeon': { text: 'EX Dungeon', badge: 'woff-badge-emerald' },
+  maxima: { text: 'Maxima Endgame', badge: 'woff-badge-royal' },
+};
+
+function getLinkedTrackableIds(step: WalkthroughStep, platform: GuidePlatform): string[] {
+  const platformAchievementIds = (step.linkedAchievementIds ?? []).filter((id) =>
+    ACHIEVEMENT_BY_ID.get(id)?.platforms.includes(platform),
+  );
+  return [
+    ...(step.linkedChestAreaIds ?? []),
+    ...(step.linkedInterventionIds ?? []),
+    ...(step.linkedMiniventureIds ?? []),
+    ...(step.linkedMurkriftIds ?? []),
+    ...(step.linkedSecretAreaIds ?? []),
+    ...(step.linkedChampionIds ?? []),
+    ...platformAchievementIds,
+  ];
+}
+
+export function StoryWalkthroughView({
+  pendingNav,
+  onConsumeNav,
+}: StoryWalkthroughViewProps) {
+  const {
+    state,
+    isChecked,
+    toggleChecked,
+    setActiveVolume,
+    setRouteBookmark,
+    setHideCompleted,
+    toggleScope,
+    updatePreferences,
+  } = useGuideProgress();
+
+  const [showFilteredSteps, setShowFilteredSteps] = useState(false);
+  const [expandedStepFilteredItems, setExpandedStepFilteredItems] = useState<
+    Record<string, boolean>
+  >({});
+  const cancelJumpRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    return () => {
+      cancelJumpRef.current?.();
+      cancelJumpRef.current = null;
+    };
+  }, []);
+
+  const activeVolumeNum = state.preferences.activeVolume;
+  const activeVolume = useMemo(
+    () =>
+      STORY_WALKTHROUGH.find((v) => v.volume === activeVolumeNum) ?? STORY_WALKTHROUGH[0]!,
+    [activeVolumeNum],
+  );
+
+  const manualBookmark = useMemo(
+    () => parseRouteBookmark(state.preferences.routeBookmark),
+    [state.preferences.routeBookmark],
+  );
+
+  // Sync incoming navigation requests (volume jumps, watchpoint jumps, CommandPalette step jumps)
+  useEffect(() => {
+    if (!pendingNav || pendingNav.view !== 'walkthrough') return;
+
+    let targetVol = pendingNav.volume;
+    if (!targetVol && pendingNav.anchorId) {
+      if (pendingNav.anchorId.startsWith('vol-')) {
+        const parsed = Number(pendingNav.anchorId.slice(4));
+        if (parsed >= 1 && parsed <= STORY_WALKTHROUGH.length) targetVol = parsed;
+      } else {
+        const foundVol = STORY_WALKTHROUGH.find((v) =>
+          v.steps.some((s) => s.id === pendingNav.anchorId),
+        );
+        if (foundVol) targetVol = foundVol.volume;
+      }
+    }
+
+    if (targetVol && targetVol !== activeVolumeNum) {
+      setActiveVolume(targetVol);
+    }
+
+    if (pendingNav.anchorId) {
+      if (state.preferences.hideCompleted) {
+        setHideCompleted(false);
+      }
+      setShowFilteredSteps(true);
+      return scheduleAnchorFocus(pendingNav.anchorId, onConsumeNav, {
+        fallbackId: `vol-${targetVol ?? activeVolumeNum}`,
+      });
+    }
+
+    onConsumeNav();
+  }, [
+    pendingNav,
+    activeVolumeNum,
+    setActiveVolume,
+    state.preferences.hideCompleted,
+    setHideCompleted,
+    onConsumeNav,
+  ]);
+
+  const activeScopes = state.preferences.activeScopes;
+  const hideCompleted = state.preferences.hideCompleted;
+  const platform = state.preferences.platform;
+  const spoilerSafe = state.preferences.spoilerSafe;
+
+  const { visibleSteps, scopeFoldedSteps, hiddenByCompletedCount } = useMemo(() => {
+    const shown: WalkthroughStep[] = [];
+    const foldedOutOfScope: WalkthroughStep[] = [];
+    let completedHidden = 0;
+
+    for (const step of activeVolume.steps) {
+      const linkedTrackables = getLinkedTrackableIds(step, platform);
+      const stepDone = isChecked(step.id);
+      const hasUncheckedLinked = linkedTrackables.some((id) => !isChecked(id));
+      const fullyComplete = stepDone && !hasUncheckedLinked;
+
+      // Filter Safety 1: hideCompleted NEVER hides a step if the step or ANY linked trackable ID is unchecked.
+      if (hideCompleted && fullyComplete) {
+        completedHidden += 1;
+        continue;
+      }
+
+      const inScope = matchesScope(step.tags, activeScopes);
+      const hasInPlaceChestsOrMirages =
+        (step.linkedChestAreaIds?.length ?? 0) > 0 || (step.linkedMirageIds?.length ?? 0) > 0;
+
+      // Filter Safety 2: scope filter NEVER drops unchecked tasks or in-place chests/mirages.
+      if (!inScope && fullyComplete && !hasInPlaceChestsOrMirages) {
+        foldedOutOfScope.push(step);
+      } else {
+        shown.push(step);
+      }
+    }
+
+    return {
+      visibleSteps: shown,
+      scopeFoldedSteps: foldedOutOfScope,
+      hiddenByCompletedCount: completedHidden,
+    };
+  }, [activeVolume.steps, activeScopes, hideCompleted, isChecked, platform]);
+
+  const handleJumpToStep = useCallback(
+    (stepId: string) => {
+      const isVisible = visibleSteps.some((s) => s.id === stepId);
+      const isFolded = scopeFoldedSteps.some((s) => s.id === stepId);
+      if (!isVisible && !isFolded && hideCompleted) {
+        setHideCompleted(false);
+      }
+      if (isFolded && !showFilteredSteps) {
+        setShowFilteredSteps(true);
+      }
+      cancelJumpRef.current?.();
+      cancelJumpRef.current = scheduleAnchorFocus(stepId, () => {
+        cancelJumpRef.current = null;
+      });
+    },
+    [visibleSteps, scopeFoldedSteps, hideCompleted, setHideCompleted, showFilteredSteps],
+  );
+
+  const volumeDoneCount = useMemo(
+    () => activeVolume.steps.filter((s) => isChecked(s.id)).length,
+    [activeVolume.steps, isChecked],
+  );
+
+  const renderStepCard = (step: WalkthroughStep) => {
+    const checked = isChecked(step.id);
+    const isBookmarked =
+      manualBookmark?.volume === activeVolume.volume && manualBookmark?.stepId === step.id;
+    const kindMeta = STEP_KIND_LABEL[step.kind];
+
+    const linkedChests = (step.linkedChestAreaIds ?? [])
+      .map((id) => CHEST_AREA_BY_ID.get(id))
+      .filter((x): x is NonNullable<typeof x> => Boolean(x));
+    const linkedInterventions = (step.linkedInterventionIds ?? [])
+      .map((id) => INTERVENTION_BY_ID.get(id))
+      .filter((x): x is NonNullable<typeof x> => Boolean(x));
+    const linkedMiniventures = (step.linkedMiniventureIds ?? [])
+      .map((id) => MINIVENTURE_BY_ID.get(id))
+      .filter((x): x is NonNullable<typeof x> => Boolean(x));
+    const linkedMurkrifts = (step.linkedMurkriftIds ?? [])
+      .map((id) => MURKRIFT_BY_ID.get(id))
+      .filter((x): x is NonNullable<typeof x> => Boolean(x));
+    const linkedSecrets = (step.linkedSecretAreaIds ?? [])
+      .map((id) => SECRET_AREA_BY_ID.get(id))
+      .filter((x): x is NonNullable<typeof x> => Boolean(x));
+    const linkedChampions = (step.linkedChampionIds ?? [])
+      .map((id) => CHAMPION_BY_ID.get(id))
+      .filter((x): x is NonNullable<typeof x> => Boolean(x));
+    const linkedAchievements = (step.linkedAchievementIds ?? [])
+      .map((id) => ACHIEVEMENT_BY_ID.get(id))
+      .filter(
+        (x): x is NonNullable<typeof x> => x !== undefined && x.platforms.includes(platform),
+      );
+    const linkedMirages = (step.linkedMirageIds ?? [])
+      .map((id) => MIRAGE_BY_ID.get(id))
+      .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+    // Partition ONLY checked out-of-scope trackable dossiers behind inline toggle;
+    // NEVER drop unchecked tasks OR in-place chests/mirages!
+    const partitionTrackables = <T extends { id: string; tags: ScopeTag[] }>(items: T[]) => {
+      const keep: T[] = [];
+      const folded: T[] = [];
+      for (const item of items) {
+        const done = isChecked(item.id);
+        if (done && !matchesScope(item.tags, activeScopes)) {
+          folded.push(item);
+        } else {
+          keep.push(item);
+        }
+      }
+      return { keep, folded };
+    };
+
+    const ints = partitionTrackables(linkedInterventions);
+    const minis = partitionTrackables(linkedMiniventures);
+    const murks = partitionTrackables(linkedMurkrifts);
+    const secs = partitionTrackables(linkedSecrets);
+    const champs = partitionTrackables(linkedChampions);
+    const achs = partitionTrackables(linkedAchievements);
+
+    const foldedItemCount =
+      ints.folded.length +
+      minis.folded.length +
+      murks.folded.length +
+      secs.folded.length +
+      champs.folded.length +
+      achs.folded.length;
+
+    const showFoldedForStep = Boolean(expandedStepFilteredItems[step.id]);
+
+    const visibleInts = showFoldedForStep ? linkedInterventions : ints.keep;
+    const visibleMinis = showFoldedForStep ? linkedMiniventures : minis.keep;
+    const visibleMurks = showFoldedForStep ? linkedMurkrifts : murks.keep;
+    const visibleSecs = showFoldedForStep ? linkedSecrets : secs.keep;
+    const visibleChamps = showFoldedForStep ? linkedChampions : champs.keep;
+    const visibleAchs = showFoldedForStep ? linkedAchievements : achs.keep;
+
+    const hasInlineDossiers =
+      linkedChests.length > 0 ||
+      visibleInts.length > 0 ||
+      visibleMinis.length > 0 ||
+      visibleMurks.length > 0 ||
+      visibleSecs.length > 0 ||
+      visibleChamps.length > 0 ||
+      visibleAchs.length > 0 ||
+      linkedMirages.length > 0 ||
+      foldedItemCount > 0;
+
+    return (
+      <article
+        key={step.id}
+        id={step.id}
+        className={`woff-folio p-4 sm:p-5 ${checked ? 'opacity-90' : ''}`}
+      >
+        <div className="flex items-start gap-2.5 sm:gap-3">
+          {/* Step checkbox NEVER clobbers manual routeBookmark */}
+          <WoffCheckbox
+            checked={checked}
+            onChange={() => toggleChecked(step.id)}
+            ariaLabel={`Mark walkthrough step complete: ${safeTitle(step.title, step.safeTitle, spoilerSafe)}`}
+          />
+
+          <div className="min-w-0 flex-1 space-y-3">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span
+                    className={`${kindMeta.badge} rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider`}
+                  >
+                    {kindMeta.text}
+                  </span>
+                  <span className="woff-badge-muted rounded-md px-2 py-0.5 text-[11px] font-semibold">
+                    {step.chapterLabel}
+                  </span>
+                  <span className="text-xs font-medium text-[var(--text-muted)]">
+                    {step.region}
+                  </span>
+                  {step.chestCount !== undefined && step.chestCount > 0 && (
+                    <span className="woff-badge-prism rounded-md px-2 py-0.5 text-[11px] font-bold">
+                      {step.chestCount} {step.chestCount === 1 ? 'Chest' : 'Chests'}
+                    </span>
+                  )}
+                </div>
+                <h3 className="font-storybook text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+                  <SpoilerRevealTitle
+                    safeText={step.safeTitle ?? step.title}
+                    realText={step.title}
+                    itemLabel={step.chapterLabel}
+                  />
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                aria-pressed={isBookmarked}
+                aria-label={`Bookmark step: ${safeTitle(step.title, step.safeTitle, spoilerSafe)}`}
+                onClick={() =>
+                  setRouteBookmark(
+                    isBookmarked ? '' : `vol-${activeVolume.volume}:${step.id}`,
+                  )
+                }
+                className={`woff-touch inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
+                  isBookmarked
+                    ? 'woff-btn-active'
+                    : 'woff-btn-ghost text-[var(--text-secondary)]'
+                }`}
+              >
+                <Bookmark className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span aria-hidden="true">{isBookmarked ? 'Pinned' : 'Bookmark'}</span>
+              </button>
+            </div>
+
+            {step.watchpointNote && (
+              <div className="woff-callout-rose flex items-start gap-2.5 p-3 text-xs text-[var(--text-primary)] sm:text-sm">
+                <AlertTriangle
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-rose-strong)]"
+                  aria-hidden="true"
+                />
+                <p className="font-medium">
+                  <SpoilerText text={step.watchpointNote} />
+                </p>
+              </div>
+            )}
+
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+              <SpoilerText text={step.details} />
+            </p>
+
+            {step.supportAbilities && step.supportAbilities.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-xs font-bold text-[var(--text-primary)]">
+                  Field Support Abilities:
+                </span>
+                {step.supportAbilities.map((ab) => (
+                  <span
+                    key={ab}
+                    className="woff-badge-emerald rounded-md px-2 py-0.5 text-xs font-semibold"
+                  >
+                    {ab}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {step.tactics && step.tactics.length > 0 && (
+              <div className="woff-inset space-y-1.5 p-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-prism-strong)]">
+                  Route Tips &amp; Tactics
+                </p>
+                <ul className="space-y-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                  {step.tactics.map((tip, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-royal)]"
+                      />
+                      <span>
+                        <SpoilerText text={tip} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* ZERO-REDIRECT INLINE COLLAPSIBLE DOSSIERS */}
+            {hasInlineDossiers && (
+              <div className="space-y-2.5 border-t border-[var(--border-subtle)] pt-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                  In-Place Milestones &amp; Dossiers (Expand Inline — Zero Redirects)
+                </p>
+
+                {/* Chest Areas */}
+                {linkedChests.map((area) => (
+                  <div
+                    key={area.id}
+                    className="flex items-start gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2"
+                  >
+                    <WoffCheckbox
+                      checked={isChecked(area.id)}
+                      onChange={() => toggleChecked(area.id)}
+                      ariaLabel={cleanSpoilerText(
+                        `Mark all ${area.chestCount} chests cleared in ${area.area}`,
+                        spoilerSafe,
+                      )}
+                    />
+                    <details className="woff-details group min-w-0 flex-1">
+                      <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 px-1.5 py-2 text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+                        <span className="inline-flex flex-wrap items-center gap-1.5">
+                          <PackageOpen
+                            className="h-4 w-4 shrink-0 text-[var(--accent-prism-strong)]"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            Treasure Chests: {area.area} ({area.chestCount})
+                          </span>
+                          {area.jiantRequired && (
+                            <span className="woff-badge-royal rounded px-1.5 py-0.5 text-[10px]">
+                              Jiant
+                            </span>
+                          )}
+                          {area.mimicCount > 0 && (
+                            <span className="woff-badge-rose rounded px-1.5 py-0.5 text-[10px]">
+                              {area.mimicCount} Mimic{area.mimicCount > 1 ? 's' : ''}
+                            </span>
+                          )}
+                        </span>
+                        <ChevronDown
+                          className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div className="border-t border-[var(--border-subtle)] px-2 pb-2 pt-2.5">
+                        <ChestAreaDossierBody area={area} />
+                      </div>
+                    </details>
+                  </div>
+                ))}
+
+                {/* Intervention Quests */}
+                {visibleInts.map((quest) => (
+                  <div
+                    key={quest.id}
+                    className="flex items-start gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2"
+                  >
+                    <WoffCheckbox
+                      checked={isChecked(quest.id)}
+                      onChange={() => toggleChecked(quest.id)}
+                      ariaLabel={cleanSpoilerText(
+                        `Mark Intervention Quest #${quest.number} cleared: ${quest.title}`,
+                        spoilerSafe,
+                      )}
+                    />
+                    <details className="woff-details group min-w-0 flex-1">
+                      <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 px-1.5 py-2 text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+                        <span className="inline-flex flex-wrap items-center gap-1.5">
+                          <Compass
+                            className="h-4 w-4 shrink-0 text-[var(--accent-royal-strong)]"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            Intervention #{quest.number}: <SpoilerText text={quest.title} />
+                          </span>
+                          {!quest.repeatable && (
+                            <span className="woff-badge-rose rounded px-1.5 py-0.5 text-[10px]">
+                              Non-Repeatable
+                            </span>
+                          )}
+                        </span>
+                        <ChevronDown
+                          className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div className="border-t border-[var(--border-subtle)] px-2 pb-2 pt-2.5">
+                        <InterventionDossierBody quest={quest} />
+                      </div>
+                    </details>
+                  </div>
+                ))}
+
+                {/* Miniventures */}
+                {visibleMinis.map((mini) => (
+                  <div
+                    key={mini.id}
+                    className="flex items-start gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2"
+                  >
+                    <WoffCheckbox
+                      checked={isChecked(mini.id)}
+                      onChange={() => toggleChecked(mini.id)}
+                      ariaLabel={cleanSpoilerText(
+                        `Mark Miniventure #${mini.number} cleared: ${mini.title}`,
+                        spoilerSafe,
+                      )}
+                    />
+                    <details className="woff-details group min-w-0 flex-1">
+                      <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 px-1.5 py-2 text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+                        <span className="inline-flex flex-wrap items-center gap-1.5">
+                          <Sparkles
+                            className="h-4 w-4 shrink-0 text-[var(--accent-prism-strong)]"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            Miniventure #{mini.number}: <SpoilerText text={mini.title} /> (
+                            {mini.town})
+                          </span>
+                        </span>
+                        <ChevronDown
+                          className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div className="border-t border-[var(--border-subtle)] px-2 pb-2 pt-2.5">
+                        <MiniventureDossierBody mini={mini} />
+                      </div>
+                    </details>
+                  </div>
+                ))}
+
+                {/* Murkrifts */}
+                {visibleMurks.map((murk) => (
+                  <div
+                    key={murk.id}
+                    className="flex items-start gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2"
+                  >
+                    <WoffCheckbox
+                      checked={isChecked(murk.id)}
+                      onChange={() => toggleChecked(murk.id)}
+                      ariaLabel={`Mark Murkrift #${murk.number} cleared: ${safeTitle(murk.name, murk.spoilerSafeName, spoilerSafe)}`}
+                    />
+                    <details className="woff-details group min-w-0 flex-1">
+                      <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 px-1.5 py-2 text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+                        <span className="inline-flex flex-wrap items-center gap-1.5">
+                          <Swords
+                            className="h-4 w-4 shrink-0 text-[var(--accent-rose-strong)]"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            Murkrift:{' '}
+                            <SpoilerText
+                              safeText={murk.spoilerSafeName ?? murk.name}
+                              realText={murk.name}
+                            />{' '}
+                            (Lv. {murk.recommendedLevel})
+                          </span>
+                        </span>
+                        <ChevronDown
+                          className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div className="border-t border-[var(--border-subtle)] px-2 pb-2 pt-2.5">
+                        <MurkriftDossierBody murk={murk} />
+                      </div>
+                    </details>
+                  </div>
+                ))}
+
+                {/* Secret Areas */}
+                {visibleSecs.map((sec) => (
+                  <div
+                    key={sec.id}
+                    className="flex items-start gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2"
+                  >
+                    <WoffCheckbox
+                      checked={isChecked(sec.id)}
+                      onChange={() => toggleChecked(sec.id)}
+                      ariaLabel={cleanSpoilerText(
+                        `Mark Secret Area discovered: ${sec.dungeon} — ${sec.secretAreaName}`,
+                        spoilerSafe,
+                      )}
+                    />
+                    <details className="woff-details group min-w-0 flex-1">
+                      <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 px-1.5 py-2 text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+                        <span className="inline-flex flex-wrap items-center gap-1.5">
+                          <Compass
+                            className="h-4 w-4 shrink-0 text-[var(--accent-emerald-strong)]"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            Secret Area: {sec.dungeon} — <SpoilerText text={sec.secretAreaName} />
+                          </span>
+                        </span>
+                        <ChevronDown
+                          className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div className="border-t border-[var(--border-subtle)] px-2 pb-2 pt-2.5">
+                        <SecretAreaDossierBody secret={sec} />
+                      </div>
+                    </details>
+                  </div>
+                ))}
+
+                {/* Champions */}
+                {visibleChamps.map((champ) => (
+                  <div
+                    key={champ.id}
+                    className="flex items-start gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2"
+                  >
+                    <WoffCheckbox
+                      checked={isChecked(champ.id)}
+                      onChange={() => toggleChecked(champ.id)}
+                      ariaLabel={cleanSpoilerText(
+                        `Mark Champion obtained: ${champ.name}`,
+                        spoilerSafe,
+                      )}
+                    />
+                    <details className="woff-details group min-w-0 flex-1">
+                      <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 px-1.5 py-2 text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+                        <span className="inline-flex flex-wrap items-center gap-1.5">
+                          <Award
+                            className="h-4 w-4 shrink-0 text-[var(--accent-prism-strong)]"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            Champion: {champ.name} ({champ.gameOrigin})
+                          </span>
+                        </span>
+                        <ChevronDown
+                          className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div className="border-t border-[var(--border-subtle)] px-2 pb-2 pt-2.5">
+                        <ChampionDossierBody champion={champ} />
+                      </div>
+                    </details>
+                  </div>
+                ))}
+
+                {/* Achievements */}
+                {visibleAchs.map((ach) => (
+                  <div
+                    key={ach.id}
+                    className="flex items-start gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2"
+                  >
+                    <WoffCheckbox
+                      checked={isChecked(ach.id)}
+                      onChange={() => toggleChecked(ach.id)}
+                      ariaLabel={cleanSpoilerText(
+                        `Mark achievement earned: ${ach.name}`,
+                        spoilerSafe,
+                      )}
+                    />
+                    <details className="woff-details group min-w-0 flex-1">
+                      <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 px-1.5 py-2 text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+                        <span className="inline-flex flex-wrap items-center gap-1.5">
+                          <Award
+                            className="h-4 w-4 shrink-0 text-[var(--accent-royal-strong)]"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            Trophy: {ach.name} ({ach.psGrade ?? 'Maxima'} · {ach.xboxGamerscore}G)
+                          </span>
+                        </span>
+                        <ChevronDown
+                          className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div className="border-t border-[var(--border-subtle)] px-2 pb-2 pt-2.5">
+                        <AchievementDossierBody achievement={ach} />
+                      </div>
+                    </details>
+                  </div>
+                ))}
+
+                {/* Linked Mirage Encounters (Always kept in place — never dropped by scope filter) */}
+                {linkedMirages.length > 0 && (
+                  <details className="woff-details group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-2.5">
+                    <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 px-1 text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Sparkles
+                          className="h-4 w-4 shrink-0 text-[var(--accent-emerald-strong)]"
+                          aria-hidden="true"
+                        />
+                        <span>
+                          Notable Mirage Encounters &amp; Prismtunities ({linkedMirages.length})
+                        </span>
+                      </span>
+                      <ChevronDown
+                        className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+                        aria-hidden="true"
+                      />
+                    </summary>
+                    <div className="mt-2.5 grid gap-2.5 border-t border-[var(--border-subtle)] pt-2.5">
+                      {linkedMirages.map((mir) => (
+                        <div
+                          key={mir.id}
+                          className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-folio)] p-3"
+                        >
+                          <h4 className="mb-1.5 font-storybook text-sm font-bold text-[var(--text-primary)]">
+                            <SpoilerRevealTitle
+                              safeText={mir.spoilerSafeName ?? mir.name}
+                              realText={mir.name}
+                              itemLabel={`Mirage #${mir.manualNumber}`}
+                            />
+                          </h4>
+                          <MirageDossierBody mirage={mir} />
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                )}
+
+                {foldedItemCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExpandedStepFilteredItems((prev) => ({
+                        ...prev,
+                        [step.id]: !prev[step.id],
+                      }))
+                    }
+                    className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)]"
+                  >
+                    {showFoldedForStep ? (
+                      <>
+                        <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Hide {foldedItemCount} scope-filtered items</span>
+                      </>
+                    ) : (
+                      <>
+                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>
+                          Show {foldedItemCount} scope-filtered{' '}
+                          {foldedItemCount === 1 ? 'item' : 'items'}
+                        </span>
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </article>
+    );
+  };
+
+  return (
+    <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+      {/* Desktop Sticky Left Volume & Chapter Index */}
+      <aside
+        aria-label="Volume and chapter index"
+        className="hidden lg:sticky lg:top-[calc(var(--woff-header-height)+14px)] lg:block lg:w-64 lg:shrink-0"
+      >
+        <div className="woff-folio woff-gilt-rule p-4">
+          <div className="mb-3 flex items-center gap-2">
+            <BookOpen className="h-4 w-4 text-[var(--accent-royal-strong)]" aria-hidden="true" />
+            <h2 className="font-storybook text-base font-bold text-[var(--text-primary)]">
+              Storybook Volumes
+            </h2>
+          </div>
+
+          <nav className="space-y-1.5" aria-label="Storybook volumes">
+            {STORY_WALKTHROUGH.map((vol) => {
+              const done = vol.steps.filter((s) => isChecked(s.id)).length;
+              const selected = vol.volume === activeVolume.volume;
+              return (
+                <button
+                  key={vol.volume}
+                  type="button"
+                  aria-current={selected ? 'true' : undefined}
+                  onClick={() => setActiveVolume(vol.volume)}
+                  className={`woff-touch block w-full rounded-lg border px-3 py-2 text-left transition-colors ${
+                    selected
+                      ? 'woff-btn-active'
+                      : 'border-transparent bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-control)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                    <span>{vol.shortLabel}</span>
+                    <span className="tabular-nums">
+                      {done}/{vol.steps.length}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-[var(--text-muted)]">
+                    {vol.chapterSpan}
+                  </p>
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="mt-4 border-t border-[var(--border-subtle)] pt-3">
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+              Steps in {activeVolume.shortLabel}
+            </p>
+            <ul className="max-h-[38vh] space-y-1 overflow-y-auto pr-1 text-xs">
+              {activeVolume.steps.map((step) => (
+                <li key={step.id}>
+                  <button
+                    type="button"
+                    onClick={() => handleJumpToStep(step.id)}
+                    className={`woff-touch flex w-full items-center rounded-md px-2.5 py-1.5 text-left transition-colors hover:bg-[var(--bg-inset)] ${
+                      isChecked(step.id)
+                        ? 'text-[var(--text-muted)] line-through'
+                        : 'font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    <span>
+                      <span className="font-semibold">{step.chapterLabel}:</span>{' '}
+                      <SpoilerText
+                        safeText={step.safeTitle ?? step.title}
+                        realText={step.title}
+                      />
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Walkthrough Column */}
+      <div className="min-w-0 flex-1 space-y-5">
+        {/* Mobile Volume <select> */}
+        <div className="woff-folio p-3.5 lg:hidden">
+          <label
+            htmlFor="woff-mobile-volume-select"
+            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--accent-prism-strong)]"
+          >
+            Select Storybook Volume
+          </label>
+          <select
+            id="woff-mobile-volume-select"
+            value={activeVolume.volume}
+            onChange={(e) => setActiveVolume(Number(e.target.value))}
+            className="woff-control woff-touch w-full px-3 py-2 text-sm font-semibold"
+          >
+            {STORY_WALKTHROUGH.map((vol) => {
+              const done = vol.steps.filter((s) => isChecked(s.id)).length;
+              return (
+                <option key={vol.volume} value={vol.volume}>
+                  {vol.shortLabel} ({vol.chapterSpan}) — {done}/{vol.steps.length} done
+                </option>
+              );
+            })}
+          </select>
+        </div>
+
+        {/* Active Volume Folio Header */}
+        <section id={`vol-${activeVolume.volume}`} className="woff-folio woff-gilt-rule p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="woff-badge-prism rounded-md px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider">
+                  {activeVolume.volumeCode}
+                </span>
+                <span className="text-xs font-semibold text-[var(--text-muted)]">
+                  {activeVolume.chapterSpan} · {activeVolume.regions}
+                </span>
+              </div>
+              <h2 className="font-storybook text-2xl font-bold text-[var(--text-primary)]">
+                <SpoilerRevealTitle
+                  safeText={activeVolume.safeTitle}
+                  realText={activeVolume.realTitle}
+                  itemLabel={activeVolume.shortLabel}
+                />
+              </h2>
+              <p className="text-sm text-[var(--text-secondary)]">
+                <SpoilerText text={activeVolume.summary} />
+              </p>
+            </div>
+
+            <div className="text-right">
+              <p className="font-storybook text-xl font-bold tabular-nums text-[var(--accent-royal-strong)]">
+                {volumeDoneCount} / {activeVolume.steps.length}
+              </p>
+              <p className="text-xs text-[var(--text-muted)]">steps done</p>
+            </div>
+          </div>
+
+          <progress
+            value={volumeDoneCount}
+            max={activeVolume.steps.length}
+            aria-label={`${activeVolume.shortLabel} walkthrough progress`}
+            className="woff-progress mt-3"
+          />
+
+          {activeVolume.watchpointBanner && (
+            <div className="woff-callout-rose mt-4 flex items-start gap-2.5 p-3 text-xs text-[var(--text-primary)] sm:text-sm">
+              <AlertTriangle
+                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-rose-strong)]"
+                aria-hidden="true"
+              />
+              <p className="font-medium">
+                <SpoilerText text={activeVolume.watchpointBanner} />
+              </p>
+            </div>
+          )}
+
+          {/* Filter Bar */}
+          <div className="mt-4 space-y-3 border-t border-[var(--border-subtle)] pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                aria-pressed={hideCompleted}
+                onClick={() => setHideCompleted(!hideCompleted)}
+                className={`woff-touch inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-bold ${
+                  hideCompleted ? 'woff-btn-active' : 'woff-btn-ghost'
+                }`}
+              >
+                {hideCompleted ? (
+                  <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                <span>
+                  {hideCompleted
+                    ? `Hiding Fully Cleared (${hiddenByCompletedCount} hidden)`
+                    : 'Hide Fully Cleared Steps'}
+                </span>
+              </button>
+              <span className="text-xs text-[var(--text-muted)]">
+                Unchecked steps &amp; linked items stay visible even when filtering.
+              </span>
+            </div>
+
+            <ScopeFilterBar
+              compact
+              activeScopes={activeScopes}
+              onToggleScope={toggleScope}
+              onResetScopes={() => updatePreferences({ activeScopes: [...ALL_SCOPES] })}
+            />
+          </div>
+        </section>
+
+        {/* Steps List */}
+        {visibleSteps.length === 0 ? (
+          <div className="woff-folio p-6 text-center">
+            <p className="font-storybook text-lg font-bold text-[var(--text-primary)]">
+              All steps in {activeVolume.shortLabel} are cleared!
+            </p>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              Toggle “Hide Fully Cleared Steps” off to review completed milestones, or move to the
+              next volume.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-4">{visibleSteps.map(renderStepCard)}</div>
+        )}
+
+        {scopeFoldedSteps.length > 0 && (
+          <div className="space-y-3">
+            <button
+              type="button"
+              onClick={() => setShowFilteredSteps((prev) => !prev)}
+              className="woff-btn-ghost woff-touch inline-flex items-center gap-2 px-4 py-2 text-xs font-bold"
+            >
+              {showFilteredSteps ? (
+                <>
+                  <EyeOff className="h-4 w-4" aria-hidden="true" />
+                  <span>Hide {scopeFoldedSteps.length} scope-filtered steps</span>
+                </>
+              ) : (
+                <>
+                  <Eye className="h-4 w-4" aria-hidden="true" />
+                  <span>
+                    Show {scopeFoldedSteps.length} scope-filtered{' '}
+                    {scopeFoldedSteps.length === 1 ? 'step' : 'steps'}
+                  </span>
+                </>
+              )}
+            </button>
+            {showFilteredSteps && (
+              <div className="space-y-4">{scopeFoldedSteps.map(renderStepCard)}</div>
+            )}
+          </div>
+        )}
+
+        {/* Per-Volume & General Walkthrough Scratchpads */}
+        <div className="grid gap-4 md:grid-cols-2">
+          <ScratchpadBox
+            noteKey={activeVolume.noteKey}
+            label={`${activeVolume.shortLabel} Notes`}
+            placeholder={`Notes for ${activeVolume.shortLabel} (${activeVolume.chapterSpan})…`}
+          />
+          <ScratchpadBox
+            noteKey="walkthrough-notes"
+            label="General Walkthrough Notes"
+            placeholder="Cross-volume route reminders, favorite stack builds, or revisit checklists…"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default StoryWalkthroughView;

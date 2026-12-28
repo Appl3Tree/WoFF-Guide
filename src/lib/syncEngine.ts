@@ -130,7 +130,7 @@ export class GuideSyncEngine {
   }
 
   private persistSyncMeta(uid: string): void {
-    if (this.lastSyncedCloudHash === undefined) return;
+    if (this.persistUid !== uid || this.lastSyncedCloudHash === undefined) return;
     this.adapter.writeSyncMeta?.(uid, {
       lastSyncedCloudHash: this.lastSyncedCloudHash,
       lastSyncedBase: this.lastSyncedBase,
@@ -365,6 +365,7 @@ export class GuideSyncEngine {
         this.persistUid = uid;
         this.finishGuestMigration();
         this.persistLocal(uid, localNow);
+        this.persistSyncMeta(uid);
         this.cloudReady = true;
         await this.drainCloudWrites(uid, gen);
         return;

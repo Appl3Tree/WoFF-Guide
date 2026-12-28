@@ -1,0 +1,774 @@
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import {
+  Archive,
+  Award,
+  BookOpen,
+  Cloud,
+  Compass,
+  Eye,
+  EyeOff,
+  Gem,
+  Home,
+  Menu,
+  Moon,
+  PackageOpen,
+  Search,
+  Sparkles,
+  Sun,
+  Swords,
+  Trophy,
+  X,
+} from 'lucide-react';
+import { PrismStackCrest } from './components/svg/PrismStackCrest';
+import { lockBodyScroll, ModalShell } from './components/ui/ModalShell';
+import type { NavigationRequest } from './components/ui/tabListNav';
+import { ModalErrorBoundary, ViewBoundary } from './components/ui/ViewBoundary';
+import { StorybookHubView } from './components/views/StorybookHubView';
+import { getProgressSummary } from './data/progressIds';
+import { WALKTHROUGH_VOLUME_META } from './data/volumeMeta';
+import { useGuideProgress } from './hooks/useGuideProgress';
+import type { ActiveView, SearchResultItem } from './types/guide';
+
+const StoryWalkthroughView = lazy(() => import('./components/views/StoryWalkthroughView'));
+const MirageManualView = lazy(() => import('./components/views/MirageManualView'));
+const QuestsAndExplorationView = lazy(() => import('./components/views/QuestsAndExplorationView'));
+const ChestsAndPuzzlesView = lazy(() => import('./components/views/ChestsAndPuzzlesView'));
+const ArenaAndMinigamesView = lazy(() => import('./components/views/ArenaAndMinigamesView'));
+const ItemsAndShopsView = lazy(() => import('./components/views/ItemsAndShopsView'));
+const TrophiesView = lazy(() => import('./components/views/TrophiesView'));
+
+const CommandPalette = lazy(() => import('./components/ui/CommandPalette'));
+const AuthSyncModal = lazy(() => import('./components/ui/AuthSyncModal'));
+const BackupModal = lazy(() => import('./components/ui/BackupModal'));
+const SyncConflictModal = lazy(() => import('./components/ui/SyncConflictModal'));
+
+type OverlayKind = 'none' | 'search' | 'auth' | 'backup' | 'drawer';
+
+const NAV_TABS: readonly {
+  id: ActiveView;
+  label: string;
+  ribbonLabel: string;
+  icon: typeof Home;
+}[] = [
+  { id: 'hub', label: 'Storybook Hub', ribbonLabel: 'Hub', icon: Home },
+  { id: 'walkthrough', label: 'Walkthrough', ribbonLabel: 'Walkthrough', icon: BookOpen },
+  { id: 'mirages', label: 'Mirage Manual', ribbonLabel: 'Mirages', icon: Sparkles },
+  { id: 'quests', label: 'Quests & Rifts', ribbonLabel: 'Quests & Rifts', icon: Compass },
+  { id: 'chests', label: 'Chests & Seals', ribbonLabel: 'Chests & Seals', icon: PackageOpen },
+  { id: 'arena', label: 'Champions & Arena', ribbonLabel: 'Arena', icon: Swords },
+  { id: 'items', label: 'Items & Shops', ribbonLabel: 'Items & Shops', icon: Gem },
+  { id: 'trophies', label: 'Trophies', ribbonLabel: 'Trophies', icon: Trophy },
+];
+
+const DRAWER_FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled])',
+  'select:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ');
+
+function ViewLoadingFallback({ label }: { label: string }) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="woff-folio flex min-h-[240px] flex-col items-center justify-center gap-2 p-8 text-center"
+    >
+      <PrismStackCrest size={38} />
+      <p className="font-storybook text-lg font-bold text-[var(--text-primary)]">
+        Opening {label}…
+      </p>
+      <p className="text-xs text-[var(--text-muted)]">Turning pages in the Grymoire Codex</p>
+    </div>
+  );
+}
+
+function ModalLoadingFallback({
+  title,
+  onClose,
+  closeDisabled = false,
+}: {
+  title: string;
+  onClose: () => void;
+  closeDisabled?: boolean;
+}) {
+  return (
+    <ModalShell
+      open={true}
+      onClose={onClose}
+      closeDisabled={closeDisabled}
+      title={title}
+      maxWidthClass="max-w-md"
+    >
+      <p role="status" className="py-6 text-center text-sm text-[var(--text-secondary)]">
+        Loading…
+      </p>
+    </ModalShell>
+  );
+}
+
+function getSyncPillLabel(status: string, signedIn: boolean): string {
+  if (!signedIn) return 'Save & Sync';
+  switch (status) {
+    case 'saving':
+      return 'Saving…';
+    case 'loading-cloud':
+      return 'Checking…';
+    case 'error':
+      return 'Sync Paused';
+    case 'conflict':
+      return 'Resolve Sync';
+    case 'saved':
+      return 'Synced';
+    default:
+      return 'Save & Sync';
+  }
+}
+
+export function App() {
+  const {
+    state,
+    user,
+    syncStatus,
+    conflict,
+    setSpoilerSafe,
+    setTheme,
+    setActiveVolume,
+    signOut,
+  } = useGuideProgress();
+
+  const [activeView, setActiveView] = useState<ActiveView>('hub');
+  const [activeOverlay, setActiveOverlay] = useState<OverlayKind>('none');
+  const [pendingNav, setPendingNav] = useState<NavigationRequest | null>(null);
+
+  const navNonceRef = useRef(0);
+  const mainRef = useRef<HTMLElement | null>(null);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
+  const drawerTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const skipDrawerFocusRestoreRef = useRef(false);
+
+  const summary = useMemo(
+    () => getProgressSummary(state.checked, state.preferences.platform),
+    [state.checked, state.preferences.platform],
+  );
+
+  // Strict single active overlay: cloud conflict always preempts every other modal or drawer.
+  const effectiveOverlay: OverlayKind | 'conflict' = conflict ? 'conflict' : activeOverlay;
+
+  // Global Ctrl+K / Cmd+K search shortcut
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.isComposing || conflict) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setActiveOverlay((prev) => (prev === 'search' ? 'none' : 'search'));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [conflict]);
+
+  // Auto-close mobile Chapters drawer if viewport resizes to lg+ (>= 1024px)
+  useEffect(() => {
+    if (effectiveOverlay !== 'drawer' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    if (mq.matches) {
+      setActiveOverlay('none');
+      return;
+    }
+    const handleChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setActiveOverlay('none');
+    };
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, [effectiveOverlay]);
+
+  // Focus trap + ref-counted body scroll lock + focus restore for Chapters slide-over drawer
+  useEffect(() => {
+    if (effectiveOverlay !== 'drawer') return;
+
+    skipDrawerFocusRestoreRef.current = false;
+    const mainEl = mainRef.current;
+    const prevFocused =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : drawerTriggerRef.current;
+    const releaseLock = lockBodyScroll();
+
+    const drawerEl = drawerRef.current;
+    if (drawerEl) {
+      const first = drawerEl.querySelector<HTMLElement>(DRAWER_FOCUSABLE_SELECTOR);
+      if (first) first.focus();
+      else drawerEl.focus();
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.isComposing) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setActiveOverlay('none');
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const el = drawerRef.current;
+      if (!el) return;
+      const items = Array.from(el.querySelectorAll<HTMLElement>(DRAWER_FOCUSABLE_SELECTOR)).filter(
+        (node) => node.getClientRects().length > 0,
+      );
+      if (items.length === 0) {
+        e.preventDefault();
+        el.focus();
+        return;
+      }
+      const first = items[0]!;
+      const last = items[items.length - 1]!;
+      const active = document.activeElement;
+      if (!(active instanceof HTMLElement) || !el.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      releaseLock();
+      if (!skipDrawerFocusRestoreRef.current) {
+        if (prevFocused && prevFocused.isConnected && prevFocused.getClientRects().length > 0) {
+          prevFocused.focus();
+        } else {
+          const activeDesktopTab = document.querySelector<HTMLElement>(
+            '.woff-ribbon-tab[aria-current="page"]',
+          );
+          if (activeDesktopTab && activeDesktopTab.getClientRects().length > 0) {
+            activeDesktopTab.focus();
+          } else {
+            mainEl?.focus({ preventScroll: true });
+          }
+        }
+      }
+    };
+  }, [effectiveOverlay]);
+
+  const focusMainContent = useCallback(() => {
+    window.requestAnimationFrame(() => {
+      mainRef.current?.focus({ preventScroll: true });
+    });
+  }, []);
+
+  const navigateTo = useCallback(
+    (view: ActiveView, volume?: number, anchorId?: string) => {
+      if (view === 'walkthrough' && volume !== undefined) {
+        setActiveVolume(volume);
+      }
+
+      setActiveView(view);
+
+      if (anchorId || volume !== undefined) {
+        navNonceRef.current += 1;
+        setPendingNav({
+          view,
+          anchorId,
+          volume,
+          nonce: navNonceRef.current,
+        });
+      } else {
+        setPendingNav(null);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    },
+    [setActiveVolume],
+  );
+
+  const handleNavigateTarget = useCallback(
+    (view: ActiveView, anchorId?: string) => {
+      navigateTo(view, undefined, anchorId);
+    },
+    [navigateTo],
+  );
+
+  const handleSearchSelect = useCallback(
+    (item: SearchResultItem) => {
+      navigateTo(item.targetView, item.targetVolume, item.targetAnchorId);
+    },
+    [navigateTo],
+  );
+
+  const consumeNav = useCallback(() => {
+    setPendingNav(null);
+  }, []);
+
+  const isDark = state.preferences.theme === 'dark';
+  const spoilerSafe = state.preferences.spoilerSafe;
+
+  return (
+    <div className="min-h-screen bg-[var(--bg-ground)] text-[var(--text-primary)]">
+      <a
+        href="#woff-main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-[var(--accent-royal)] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[var(--accent-royal-ink)]"
+      >
+        Skip to main content
+      </a>
+
+      {/* Sticky Storybook Masthead + Bookmark-Ribbon Navigation */}
+      <header
+        inert={effectiveOverlay !== 'none'}
+        className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-folio)] shadow-sm"
+      >
+        {/* Narrow 60px Masthead */}
+        <div className="mx-auto flex h-[60px] max-w-7xl items-center justify-between gap-2 px-3 sm:px-5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <h1 className="min-w-0 font-storybook text-base font-bold tracking-tight text-[var(--text-primary)] sm:text-lg">
+              <button
+                type="button"
+                onClick={() => navigateTo('hub')}
+                title="Return to Storybook Hub"
+                className="woff-touch inline-flex max-w-full items-center gap-2.5 rounded-lg text-left"
+              >
+                <PrismStackCrest size={34} className="shrink-0" />
+                <span className="truncate sm:hidden">WoFF</span>
+                <span className="hidden truncate sm:inline">
+                  World of Final Fantasy · Storybook Codex
+                </span>
+              </button>
+            </h1>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <span className="woff-badge-prism hidden rounded-full px-2.5 py-1 text-xs font-bold tabular-nums md:inline-flex">
+              {summary.overallPercent}% Complete
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setActiveOverlay('search')}
+              aria-label="Search Grymoire Codex (Ctrl+K)"
+              className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-bold sm:px-3"
+            >
+              <Search className="h-4 w-4 text-[var(--accent-royal-strong)]" aria-hidden="true" />
+              <span className="hidden sm:inline">Search</span>
+              <kbd className="hidden rounded border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-muted)] xl:inline">
+                Ctrl+K
+              </kbd>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveOverlay('auth')}
+              aria-label={getSyncPillLabel(syncStatus, Boolean(user))}
+              className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-bold sm:px-3"
+            >
+              <Cloud
+                className={`h-4 w-4 ${
+                  user ? 'text-[var(--accent-emerald-strong)]' : 'text-[var(--accent-royal-strong)]'
+                }`}
+                aria-hidden="true"
+              />
+              <span className="hidden md:inline">
+                {getSyncPillLabel(syncStatus, Boolean(user))}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setTheme(isDark ? 'light' : 'dark')}
+              aria-label={
+                isDark ? 'Switch to Sunlit Storybook Light theme' : 'Switch to Nine Wood Hills Twilight Dark theme'
+              }
+              title={isDark ? 'Sunlit Storybook (Light)' : 'Nine Wood Hills Twilight (Dark)'}
+              className="woff-btn-ghost woff-touch inline-flex h-11 w-11 items-center justify-center"
+            >
+              {isDark ? (
+                <Sun className="h-4 w-4 text-[var(--accent-prism-strong)]" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4 text-[var(--accent-royal-strong)]" aria-hidden="true" />
+              )}
+            </button>
+
+            <button
+              ref={drawerTriggerRef}
+              type="button"
+              onClick={() => setActiveOverlay('drawer')}
+              aria-expanded={effectiveOverlay === 'drawer'}
+              aria-controls="woff-chapters-drawer"
+              className="woff-btn-primary woff-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs lg:hidden"
+            >
+              <Menu className="h-4 w-4" aria-hidden="true" />
+              <span>Chapters</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop lg+ Single Horizontal Ruled Bookmark-Ribbon Nav Rail */}
+        <div className="hidden border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] lg:block">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-5">
+            <nav aria-label="Storybook sections" className="flex items-center gap-0.5 overflow-x-auto">
+              {NAV_TABS.map((tab) => {
+                const Icon = tab.icon;
+                const current = activeView === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    aria-current={current ? 'page' : undefined}
+                    onClick={() => navigateTo(tab.id)}
+                    className="woff-ribbon-tab woff-touch inline-flex shrink-0 items-center gap-1 px-2 py-2.5 text-xs font-bold xl:gap-1.5 xl:px-3.5"
+                  >
+                    <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{tab.ribbonLabel}</span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div className="flex shrink-0 items-center gap-2 py-1">
+              <button
+                type="button"
+                aria-pressed={spoilerSafe}
+                onClick={() => setSpoilerSafe(!spoilerSafe)}
+                className={`woff-touch inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-bold ${
+                  spoilerSafe ? 'woff-btn-active' : 'woff-btn-ghost'
+                }`}
+              >
+                {spoilerSafe ? (
+                  <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                <span>Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveOverlay('backup')}
+                className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold"
+              >
+                <Archive className="h-3.5 w-3.5 text-[var(--accent-prism-strong)]" aria-hidden="true" />
+                <span>Backup</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Compact <lg Utility Strip */}
+        <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] lg:hidden">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 sm:px-5">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-pressed={spoilerSafe}
+                onClick={() => setSpoilerSafe(!spoilerSafe)}
+                className={`woff-touch inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-bold ${
+                  spoilerSafe ? 'woff-btn-active' : 'woff-btn-ghost'
+                }`}
+              >
+                {spoilerSafe ? (
+                  <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                <span>Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveOverlay('backup')}
+                className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold"
+              >
+                <Archive className="h-3.5 w-3.5 text-[var(--accent-prism-strong)]" aria-hidden="true" />
+                <span>Backup</span>
+              </button>
+            </div>
+            <span className="text-xs font-bold tabular-nums text-[var(--text-secondary)]">
+              {summary.chestsOpened}/253 Chests · {summary.overallPercent}%
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main
+        ref={mainRef}
+        id="woff-main-content"
+        tabIndex={-1}
+        inert={effectiveOverlay !== 'none'}
+        className="mx-auto max-w-7xl px-3 py-6 focus:outline-none sm:px-5 sm:py-7"
+      >
+        {activeView === 'hub' && (
+          <ViewBoundary sectionName="Storybook Hub">
+            <StorybookHubView onNavigateView={navigateTo} />
+          </ViewBoundary>
+        )}
+
+        {activeView === 'walkthrough' && (
+          <ViewBoundary sectionName="Story Walkthrough">
+            <Suspense fallback={<ViewLoadingFallback label="Story Walkthrough" />}>
+              <StoryWalkthroughView pendingNav={pendingNav} onConsumeNav={consumeNav} />
+            </Suspense>
+          </ViewBoundary>
+        )}
+
+        {activeView === 'mirages' && (
+          <ViewBoundary sectionName="Mirage Manual">
+            <Suspense fallback={<ViewLoadingFallback label="Mirage Manual" />}>
+              <MirageManualView pendingNav={pendingNav} onConsumeNav={consumeNav} />
+            </Suspense>
+          </ViewBoundary>
+        )}
+
+        {activeView === 'quests' && (
+          <ViewBoundary sectionName="Quests & Exploration">
+            <Suspense fallback={<ViewLoadingFallback label="Quests & Exploration" />}>
+              <QuestsAndExplorationView pendingNav={pendingNav} onConsumeNav={consumeNav} />
+            </Suspense>
+          </ViewBoundary>
+        )}
+
+        {activeView === 'chests' && (
+          <ViewBoundary sectionName="Chests & Puzzle Switches">
+            <Suspense fallback={<ViewLoadingFallback label="Chests & Puzzle Switches" />}>
+              <ChestsAndPuzzlesView
+                pendingNav={pendingNav}
+                onConsumeNav={consumeNav}
+                onNavigateToTarget={handleNavigateTarget}
+              />
+            </Suspense>
+          </ViewBoundary>
+        )}
+
+        {activeView === 'arena' && (
+          <ViewBoundary sectionName="Champions, Coliseum & Minigames">
+            <Suspense fallback={<ViewLoadingFallback label="Champions & Arena" />}>
+              <ArenaAndMinigamesView pendingNav={pendingNav} onConsumeNav={consumeNav} />
+            </Suspense>
+          </ViewBoundary>
+        )}
+
+        {activeView === 'items' && (
+          <ViewBoundary sectionName="Items, Mirajewels & Shops">
+            <Suspense fallback={<ViewLoadingFallback label="Items & Shops" />}>
+              <ItemsAndShopsView
+                pendingNav={pendingNav}
+                onConsumeNav={consumeNav}
+                onNavigateToTarget={handleNavigateTarget}
+              />
+            </Suspense>
+          </ViewBoundary>
+        )}
+
+        {activeView === 'trophies' && (
+          <ViewBoundary sectionName="Achievements & Trophies">
+            <Suspense fallback={<ViewLoadingFallback label="Achievements & Trophies" />}>
+              <TrophiesView
+                pendingNav={pendingNav}
+                onConsumeNav={consumeNav}
+                onNavigateView={navigateTo}
+              />
+            </Suspense>
+          </ViewBoundary>
+        )}
+      </main>
+
+      <footer
+        inert={effectiveOverlay !== 'none'}
+        className="mt-8 border-t border-[var(--border-subtle)] bg-[var(--bg-folio)] py-5 text-center text-xs text-[var(--text-muted)]"
+      >
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row">
+          <p>
+            World of Final Fantasy: Maxima · Illustrated Grymoire Storybook &amp; Prismarium Codex
+          </p>
+          <p className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-secondary)]">
+            <Award className="h-3.5 w-3.5 text-[var(--accent-prism-strong)]" aria-hidden="true" />
+            <span>
+              {summary.overallDone} / {summary.overallTotal} Tracked Milestones ({summary.overallPercent}%)
+            </span>
+          </p>
+        </div>
+      </footer>
+
+      {/* <lg Focus-Trapped Chapters Slide-Over Drawer */}
+      {effectiveOverlay === 'drawer' && (
+        <div
+          className="fixed inset-0 z-50 flex justify-end bg-[var(--scrim)] lg:hidden"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setActiveOverlay('none');
+          }}
+        >
+          <div
+            ref={drawerRef}
+            id="woff-chapters-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Chapters and Storybook Navigation"
+            tabIndex={-1}
+            className="flex h-full w-full max-w-xs flex-col border-l border-[var(--border-gilt)] bg-[var(--bg-folio)] shadow-xl"
+          >
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3.5">
+              <div className="flex items-center gap-2">
+                <PrismStackCrest size={28} />
+                <span className="font-storybook text-base font-bold text-[var(--text-primary)]">
+                  Chapters &amp; Sections
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveOverlay('none')}
+                aria-label="Close chapters drawer"
+                className="woff-btn-ghost woff-touch inline-flex h-11 w-11 items-center justify-center"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="flex-1 space-y-5 overflow-y-auto p-4">
+              <nav aria-label="Primary sections" className="space-y-1.5">
+                {NAV_TABS.map((tab) => {
+                  const Icon = tab.icon;
+                  const current = activeView === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      aria-current={current ? 'page' : undefined}
+                      onClick={() => {
+                        skipDrawerFocusRestoreRef.current = true;
+                        setActiveOverlay('none');
+                        navigateTo(tab.id);
+                        focusMainContent();
+                      }}
+                      className={`woff-touch flex w-full items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-sm font-bold ${
+                        current ? 'woff-btn-active' : 'woff-btn-ghost'
+                      }`}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+
+              <div className="border-t border-[var(--border-subtle)] pt-4">
+                <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--accent-prism-strong)]">
+                  Jump to Walkthrough Volume
+                </p>
+                <div className="space-y-1.5">
+                  {WALKTHROUGH_VOLUME_META.map((vol) => (
+                    <button
+                      key={vol.volume}
+                      type="button"
+                      onClick={() => {
+                        skipDrawerFocusRestoreRef.current = true;
+                        setActiveOverlay('none');
+                        navigateTo('walkthrough', vol.volume);
+                        focusMainContent();
+                      }}
+                      className="woff-btn-ghost woff-touch block w-full px-3 py-2 text-left text-xs font-semibold"
+                    >
+                      <span className="font-bold text-[var(--text-primary)]">{vol.shortLabel}</span>
+                      <span className="block text-[11px] text-[var(--text-muted)]">
+                        {vol.chapterSpan}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Lazy Modals — Strict Single Active Overlay */}
+      {effectiveOverlay === 'search' && (
+        <ModalErrorBoundary
+          title="Search Grymoire Codex"
+          onClose={() => setActiveOverlay('none')}
+        >
+          <Suspense
+            fallback={
+              <ModalLoadingFallback
+                title="Search Grymoire Codex"
+                onClose={() => setActiveOverlay('none')}
+              />
+            }
+          >
+            <CommandPalette
+              open={true}
+              onClose={() => setActiveOverlay('none')}
+              onSelect={handleSearchSelect}
+            />
+          </Suspense>
+        </ModalErrorBoundary>
+      )}
+
+      {effectiveOverlay === 'auth' && (
+        <ModalErrorBoundary title="Save & Cloud Sync" onClose={() => setActiveOverlay('none')}>
+          <Suspense
+            fallback={
+              <ModalLoadingFallback
+                title="Save & Cloud Sync"
+                onClose={() => setActiveOverlay('none')}
+              />
+            }
+          >
+            <AuthSyncModal open={true} onClose={() => setActiveOverlay('none')} />
+          </Suspense>
+        </ModalErrorBoundary>
+      )}
+
+      {effectiveOverlay === 'backup' && (
+        <ModalErrorBoundary
+          title="Backup & Restore Progress"
+          onClose={() => setActiveOverlay('none')}
+        >
+          <Suspense
+            fallback={
+              <ModalLoadingFallback
+                title="Backup & Restore Progress"
+                onClose={() => setActiveOverlay('none')}
+              />
+            }
+          >
+            <BackupModal open={true} onClose={() => setActiveOverlay('none')} />
+          </Suspense>
+        </ModalErrorBoundary>
+      )}
+
+      {effectiveOverlay === 'conflict' && (
+        <ModalErrorBoundary
+          title="Choose How to Combine Your Progress"
+          onClose={() => {}}
+          closeDisabled={true}
+          onEmergencySignOut={() => void signOut()}
+        >
+          <Suspense
+            fallback={
+              <ModalLoadingFallback
+                title="Choose How to Combine Your Progress"
+                onClose={() => {}}
+                closeDisabled={true}
+              />
+            }
+          >
+            <SyncConflictModal />
+          </Suspense>
+        </ModalErrorBoundary>
+      )}
+    </div>
+  );
+}
+
+export default App;

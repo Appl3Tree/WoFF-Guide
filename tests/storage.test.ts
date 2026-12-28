@@ -42,6 +42,7 @@ import {
   isSafeStorageKey,
   isSameProgress,
   isValidNoteKey,
+  isValidTrackableId,
   LOCAL_STORAGE_KEY,
   MAX_CHECKED_KEYS,
   MAX_IMPORT_BYTES,
@@ -494,6 +495,8 @@ describe('WoFF storage, progressIds, sync conflict merge, backup validation, and
 
     const key32 = 'k'.repeat(32);
     const key33 = 'k'.repeat(33);
+    expect(isValidTrackableId('int-01')).toBe(true);
+    expect(isValidTrackableId(key32)).toBe(false);
     expect(
       sanitizeCheckedMap({
         'int-01': true,
@@ -501,18 +504,23 @@ describe('WoFF storage, progressIds, sync conflict merge, backup validation, and
         'Int-01': true,
         [key33]: true,
       }),
-    ).toEqual({ 'int-01': true, [key32]: true });
+    ).toEqual({ 'int-01': true });
 
-    const validBoundaryBackup = parseAndValidateBackupJson(
+    // Crafted backup with 450 unknown syntax-valid IDs cannot poison or lock out the checklist
+    const craftedUnknownBackup = parseAndValidateBackupJson(
       JSON.stringify({
         format: EXPORT_FORMAT_ID,
         guideSlug: GUIDE_SLUG,
         schemaVersion: 2,
-        checked: ['int-01', key32],
+        checked: [
+          'int-01',
+          key32,
+          ...Array.from({ length: MAX_CHECKED_KEYS - 2 }, (_, i) => `bogus-${i + 1}`),
+        ],
       }),
       GUIDE_SLUG,
     );
-    expect(validBoundaryBackup.checked).toEqual({ 'int-01': true, [key32]: true });
+    expect(craftedUnknownBackup.checked).toEqual({ 'int-01': true });
 
     for (const badChecked of [['Int-01'], { 'Int-01': true }, [key33], { [key33]: true }]) {
       expect(() =>

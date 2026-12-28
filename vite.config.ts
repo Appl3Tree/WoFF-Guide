@@ -33,13 +33,14 @@ export default defineConfig(({ mode }) => {
           if (!html.includes('__CSP__')) {
             throw new Error('Missing __CSP__ placeholder in index.html');
           }
-          return html.replace(/__CSP__/g, csp);
+          return html.replace(/__CSP__/g, () => csp);
         },
       },
     ],
     base: '/WoFF-Guide/',
     build: {
       outDir: 'dist',
+      assetsInlineLimit: 0,
       rollupOptions: {
         output: {
           manualChunks(id) {
