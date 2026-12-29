@@ -3,18 +3,11 @@ import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
-  Award,
-  BookOpen,
   Bookmark,
   CheckCircle2,
   ChevronDown,
-  Compass,
-  Gem,
   MapPin,
   ShieldAlert,
-  PackageOpen,
-  Sparkles,
-  Swords,
 } from 'lucide-react';
 import {
   ALL_STORY_STEP_IDS,
@@ -35,6 +28,17 @@ import {
   type PrismProgressTone,
 } from '../svg/StarlightPrismProgress';
 import { TrueEndingAndExFlowSvg } from '../svg/TrueEndingAndExFlowSvg';
+import { GameEmblem } from '../ui/GameEmblem';
+import {
+  ChampionMedallionIcon,
+  ColiseumArenaIcon,
+  GrymoireStorybookIcon,
+  MiragePrismIcon,
+  MirageTotemIcon,
+  MirajewelEmporiumIcon,
+  SerafieScrollIcon,
+  TreasureChestIcon,
+} from '../ui/GameIcons';
 import { MirageSizePin } from '../ui/MirageSizePin';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
@@ -252,60 +256,118 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
 
   return (
     <div className="space-y-6">
-      {/* Primary Adventure CTA + 41-Intervention Pre-Boss Gate Banner */}
-      <section className="woff-folio woff-gilt-rule p-5 sm:p-6">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-2.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="woff-chapter-ribbon">
-                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Grymoire Illustrated Storybook</span>
-              </span>
-              <span className="woff-badge-emerald rounded-full px-2.5 py-0.5 text-xs font-bold">
-                Zero Permanent Missables
-              </span>
-              <span className="inline-flex items-center gap-1" aria-label="Mirage Stack tiers S, M, L">
-                <MirageSizePin size="S" />
-                <MirageSizePin size="M" />
-                <MirageSizePin size="L" />
-              </span>
-            </div>
-            <h2 className="font-storybook text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              Your 100% Play-Along Guide for Base &amp; Maxima
-            </h2>
-            <p className="max-w-2xl text-sm text-[var(--text-secondary)]">
-              Track all 36 chronological walkthrough milestones, 253 exact treasure chests across 38
-              areas, {MIRAGE_TOTAL_COUNT} Mirage Manual entries, 100-board Legendary Caretaker
-              mastery, 45 Interventions, 35 Miniventures, 20 Champions, and platform-specific
-              trophies with inline zero-redirect dossiers.
-            </p>
+      {/* Illustrated Two-Column Storybook Cover Spread */}
+      <section className="woff-storybook-plaque woff-cover-spread p-5 sm:p-6">
+        <div className="grid gap-5 xl:grid-cols-12 xl:items-center">
+          {/* Left Page of Cover Spread — Main-Menu Title Emblem (WORLD OF FINAL FANTASY overlaps the Crystal-Key & Mirage Totem) */}
+          <div className="woff-cover-emblem-stage flex flex-col items-center justify-center p-3 sm:p-4 xl:col-span-6">
+            <GameEmblem />
           </div>
 
-          <div className="flex shrink-0 flex-col items-stretch gap-2 sm:items-end">
-            <button
-              type="button"
-              onClick={() =>
-                onNavigateView('walkthrough', continueTarget.volume, continueTarget.stepId)
-              }
-              className="woff-btn-primary woff-touch inline-flex items-center justify-center gap-2.5 px-5 py-3 text-sm sm:text-base"
-            >
-              {continueTarget.isManual ? (
-                <Bookmark className="h-4 w-4 shrink-0" aria-hidden="true" />
-              ) : (
-                <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
-              )}
-              <span>{continueTarget.ctaLabel}</span>
-              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </button>
-            <p className="text-xs text-[var(--text-muted)] sm:text-right">
-              {continueTarget.caption}
-            </p>
+          {/* Right Page of Cover Spread — Adventure Summary & Live Progress Bookplate */}
+          <div className="woff-bookplate flex flex-col justify-between gap-4 p-4 sm:p-5 xl:col-span-6">
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="woff-chapter-ribbon">
+                  <GrymoireStorybookIcon className="h-4 w-4 shrink-0" />
+                  <span>Illustrated Storybook</span>
+                </span>
+                <span className="woff-badge-emerald rounded-full px-2.5 py-0.5 text-xs font-bold">
+                  Zero Permanent Missables
+                </span>
+                <span
+                  className="inline-flex items-center gap-1"
+                  aria-label="Mirage Stack tiers S, M, L"
+                >
+                  <MirageSizePin size="S" />
+                  <MirageSizePin size="M" />
+                  <MirageSizePin size="L" />
+                </span>
+              </div>
+
+              <h2 className="font-storybook text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+                Your 100% Play-Along Guide for Base &amp; Maxima
+              </h2>
+
+              <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                Track all 36 chronological walkthrough milestones, 253 exact treasure chests across
+                38 areas, {MIRAGE_TOTAL_COUNT} Mirage Manual entries, 100-board Legendary Caretaker
+                mastery, 45 Interventions, 35 Miniventures, 20 Champions, and platform-specific
+                trophies with inline zero-redirect dossiers.
+              </p>
+            </div>
+
+            {/* Live Adventure Bookplate Stamps */}
+            <div className="space-y-2.5 rounded-xl border-2 border-dashed border-[var(--border-gilt-soft)] bg-[var(--bg-folio)] p-3">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <span className="woff-codex-flourish">Adventure Bookplate</span>
+                <span className="whitespace-nowrap font-mono text-sm font-bold tabular-nums text-[var(--accent-royal-strong)]">
+                  {summary.overallPercent}% Complete
+                </span>
+              </div>
+
+              <StarlightPrismProgress
+                value={summary.overallDone}
+                max={summary.overallTotal}
+                ariaLabel="Overall Grymoire storybook completion"
+                tone="gold"
+              />
+
+              <div className="grid grid-cols-3 gap-2 pt-0.5 text-center">
+                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1.5">
+                  <p className="font-mono text-xs font-bold tabular-nums text-[var(--accent-royal-strong)]">
+                    {summary.storyDone}/{summary.storyTotal}
+                  </p>
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
+                    Story
+                  </p>
+                </div>
+                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1.5">
+                  <p className="font-mono text-xs font-bold tabular-nums text-[var(--accent-emerald-strong)]">
+                    {summary.miragesDone}/{summary.miragesTotal}
+                  </p>
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
+                    Mirages
+                  </p>
+                </div>
+                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1.5">
+                  <p className="font-mono text-xs font-bold tabular-nums text-[var(--accent-prism-strong)]">
+                    {summary.chestsOpened}/{summary.chestsTotal}
+                  </p>
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
+                    Chests
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Primary Walkthrough Ribbon CTA */}
+            <div className="space-y-1.5">
+              <button
+                type="button"
+                onClick={() =>
+                  onNavigateView('walkthrough', continueTarget.volume, continueTarget.stepId)
+                }
+                className="woff-btn-gold woff-touch inline-flex w-full items-center justify-center gap-2.5 px-5 py-3 text-sm sm:text-base"
+              >
+                {continueTarget.isManual ? (
+                  <Bookmark className="h-4 w-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <MirageTotemIcon className="h-5 w-5 shrink-0" />
+                )}
+                <span>{continueTarget.ctaLabel}</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </button>
+              <p className="text-center text-xs text-[var(--text-muted)]">
+                {continueTarget.caption}
+              </p>
+            </div>
           </div>
         </div>
 
         {/* Postscript 41-Intervention Pre-Boss Gate Banner */}
         <div
-          className={`mt-5 flex flex-col gap-3 rounded-lg p-4 sm:flex-row sm:items-center sm:justify-between ${
+          className={`mt-5 flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between ${
             gateCleared ? 'woff-callout-emerald' : 'woff-callout-rose'
           }`}
         >
@@ -354,6 +416,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
             onClick={() => onNavigateView('quests')}
             className="woff-btn-ghost woff-touch inline-flex shrink-0 items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-bold"
           >
+            <SerafieScrollIcon className="h-4 w-4 shrink-0" />
             <span>Open Interventions</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -361,19 +424,22 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       </section>
 
       {/* Two-Page Illustrated Spread */}
-      <div className="grid gap-6 lg:grid-cols-12">
-        {/* LEFT SPREAD — 5-Volume Storybook Index, Tabbed Primer & Flow Diagram */}
-        <div className="space-y-6 lg:col-span-7">
+      <div className="grid gap-6 xl:grid-cols-12">
+        {/* LEFT SPREAD — 5-Volume Storybook Index & Tabbed Primer */}
+        <div className="space-y-6 xl:col-span-7">
           {/* 5-Volume Storybook Index */}
           <section className="woff-folio p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="font-storybook text-xl font-bold text-[var(--text-primary)]">
-                  5-Volume Storybook Index
-                </h2>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  Chronological play-along volumes from Nine Wood Hills to Maxima Endgame
-                </p>
+              <div className="flex items-center gap-2.5">
+                <MirageTotemIcon className="h-6 w-6 shrink-0" />
+                <div>
+                  <h2 className="font-storybook text-xl font-bold text-[var(--text-primary)]">
+                    5-Volume Storybook Index
+                  </h2>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Chronological play-along volumes from Nine Wood Hills to Maxima Endgame
+                  </p>
+                </div>
               </div>
               <span className="woff-badge-royal rounded-full px-3 py-1 font-mono text-xs font-medium tabular-nums">
                 {summary.storyDone}/{summary.storyTotal} ({summary.storyPercent}%)
@@ -393,7 +459,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                 return (
                   <article
                     key={vol.volume}
-                    className={`rounded-xl border-2 p-4 transition-colors ${
+                    className={`rounded-2xl border-2 p-4 transition-colors ${
                       isActive
                         ? 'border-[var(--accent-royal)] bg-[var(--accent-royal-soft)]'
                         : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)]'
@@ -456,10 +522,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
           {/* Tabbed Grymoire Field Primer */}
           <section className="woff-folio p-5">
             <div className="mb-3 flex items-center gap-2">
-              <Sparkles
-                className="h-4 w-4 text-[var(--accent-prism-strong)]"
-                aria-hidden="true"
-              />
+              <MiragePrismIcon className="h-5 w-5 shrink-0" />
               <h2 className="font-storybook text-xl font-bold text-[var(--text-primary)]">
                 Grymoire Field Primer
               </h2>
@@ -471,7 +534,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
               onKeyDown={(e) =>
                 handleTabListKeyDown(e, PRIMER_TABS, primerTab, setPrimerTab, 'primer')
               }
-              className="mb-4 flex flex-wrap gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-1.5"
+              className="mb-4 flex flex-wrap gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-1.5"
             >
               {PRIMER_TABS.map((tabId) => {
                 const section = GRYMOIRE_PRIMER_GUIDE[tabId];
@@ -486,7 +549,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                     aria-controls={`primer-panel-${tabId}`}
                     tabIndex={selected ? 0 : -1}
                     onClick={() => setPrimerTab(tabId)}
-                    className={`woff-touch flex-1 rounded-md px-3 py-2 text-xs font-bold transition-colors ${
+                    className={`woff-touch flex-1 rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
                       selected
                         ? 'woff-btn-active'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--bg-folio)] hover:text-[var(--text-primary)]'
@@ -536,21 +599,23 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
               )}
             </div>
           </section>
-
         </div>
 
         {/* RIGHT SPREAD — Completion Ledger, Platform Edition, Watchpoints & Hub Notes */}
-        <div className="space-y-6 lg:col-span-5">
+        <div className="space-y-6 xl:col-span-5">
           {/* Grymoire Completion Ledger */}
           <section className="woff-folio p-5">
             <div className="mb-3 flex items-baseline justify-between gap-2">
-              <div>
-                <h2 className="font-storybook text-xl font-bold text-[var(--text-primary)]">
-                  Grymoire Completion Ledger
-                </h2>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  Click any ledger row to open its tracker
-                </p>
+              <div className="flex items-center gap-2">
+                <GrymoireStorybookIcon className="h-5 w-5 shrink-0" />
+                <div>
+                  <h2 className="font-storybook text-xl font-bold text-[var(--text-primary)]">
+                    Grymoire Completion Ledger
+                  </h2>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Click any ledger row to open its tracker
+                  </p>
+                </div>
               </div>
               <span className="font-mono text-2xl font-medium tabular-nums text-[var(--accent-royal-strong)]">
                 {summary.overallPercent}%
@@ -597,7 +662,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                 onClick={() => onNavigateView('mirages')}
                 className="woff-btn-ghost woff-touch inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold"
               >
-                <Sparkles className="h-3.5 w-3.5 text-[var(--accent-royal-strong)]" aria-hidden="true" />
+                <MiragePrismIcon className="h-4 w-4 shrink-0" />
                 <span>Mirages ({MIRAGE_TOTAL_COUNT})</span>
               </button>
               <button
@@ -605,7 +670,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                 onClick={() => onNavigateView('items')}
                 className="woff-btn-ghost woff-touch inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold"
               >
-                <Gem className="h-3.5 w-3.5 text-[var(--accent-prism-strong)]" aria-hidden="true" />
+                <MirajewelEmporiumIcon className="h-4 w-4 shrink-0" />
                 <span>Mirajewels &amp; Shops</span>
               </button>
               <button
@@ -613,7 +678,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                 onClick={() => onNavigateView('chests')}
                 className="woff-btn-ghost woff-touch inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold"
               >
-                <PackageOpen className="h-3.5 w-3.5 text-[var(--accent-emerald-strong)]" aria-hidden="true" />
+                <TreasureChestIcon className="h-4 w-4 shrink-0" />
                 <span>253 Chests &amp; Seals</span>
               </button>
               <button
@@ -621,7 +686,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                 onClick={() => onNavigateView('arena')}
                 className="woff-btn-ghost woff-touch inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold"
               >
-                <Swords className="h-3.5 w-3.5 text-[var(--accent-rose-strong)]" aria-hidden="true" />
+                <ColiseumArenaIcon className="h-4 w-4 shrink-0" />
                 <span>Coliseum &amp; Arena</span>
               </button>
             </div>
@@ -630,10 +695,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
           {/* Platform Edition Selector */}
           <section className="woff-folio p-5">
             <div className="mb-3 flex items-center gap-2">
-              <Award
-                className="h-4 w-4 text-[var(--accent-royal-strong)]"
-                aria-hidden="true"
-              />
+              <ChampionMedallionIcon className="h-5 w-5 shrink-0" />
               <h2 className="font-storybook text-lg font-bold text-[var(--text-primary)]">
                 Platform Edition
               </h2>
@@ -655,7 +717,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setPlatform(opt.id)}
-                    className={`woff-touch rounded-lg border px-3 py-2.5 text-left transition-colors ${
+                    className={`woff-touch rounded-xl border px-3 py-2.5 text-left transition-colors ${
                       active
                         ? 'woff-btn-active'
                         : 'border-[var(--border-control)] bg-[var(--bg-elevated)] hover:border-[var(--border-gilt)]'
@@ -698,7 +760,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                 return (
                   <div
                     key={wp.id}
-                    className={`rounded-lg border p-3 transition-colors ${
+                    className={`rounded-xl border p-3 transition-colors ${
                       reviewed
                         ? 'border-[var(--border-subtle)] bg-[var(--bg-inset)] opacity-85'
                         : 'border-[var(--border-control)] bg-[var(--bg-elevated)]'
@@ -756,14 +818,11 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       </div>
 
       {/* Full-Width Collapsible True Ending & EX Dungeon Flowchart */}
-      <section className="woff-folio woff-gilt-rule p-4 sm:p-5">
+      <section className="woff-storybook-plaque p-5 sm:p-6">
         <details open className="woff-details group">
           <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 font-storybook text-lg font-bold text-[var(--text-primary)]">
             <span className="inline-flex items-center gap-2">
-              <Compass
-                className="h-4 w-4 text-[var(--accent-royal-strong)]"
-                aria-hidden="true"
-              />
+              <SerafieScrollIcon className="h-5 w-5 shrink-0" />
               <span>True Ending, EX Dungeons &amp; Maxima Flowchart</span>
             </span>
             <ChevronDown

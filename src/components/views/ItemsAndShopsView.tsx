@@ -22,6 +22,7 @@ import type {
   ItemEntry,
   MirajewelEntry,
 } from '../../types/guide';
+import { MirajewelEmporiumIcon } from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import {
@@ -242,8 +243,11 @@ export function ItemsAndShopsView({
 
   return (
     <div className="space-y-6">
-      <section className="woff-folio woff-gilt-rule p-5">
-        <span className="woff-chapter-ribbon mb-1.5">Chocolatte’s Emporium &amp; Jewels</span>
+      <section className="woff-storybook-plaque p-5 sm:p-6">
+        <span className="woff-chapter-ribbon mb-1.5">
+          <MirajewelEmporiumIcon className="h-4 w-4 shrink-0" />
+          <span>Chocolatte’s Emporium &amp; Jewels</span>
+        </span>
         <h2 className="font-storybook text-2xl font-bold text-[var(--text-primary)]">
           Mirajewels, Items, Ability Seeds &amp; Shops
         </h2>

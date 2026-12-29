@@ -525,6 +525,21 @@ equal(
   guide.ALL_SECRET_AREA_IDS,
   'ALL_SECRET_AREA_IDS parity',
 );
+const puzzleDungeonIdSet = new Set(EXPECTED_PUZZLE_DUNGEON_IDS);
+const chestAreaByName = new Map(chestAreas.map((c) => [c.area, c]));
+for (const sec of secretAreas) {
+  const parentArea = chestAreaByName.get(sec.dungeon);
+  if (!parentArea || !puzzleDungeonIdSet.has(parentArea.id) || typeof sec.chestCount !== 'number') {
+    continue;
+  }
+  const secretChestLines = parentArea.chestItems.filter((line) =>
+    /^Secret\b/i.test(line.trim()),
+  );
+  check(
+    secretChestLines.length === sec.chestCount,
+    `Secret Area ${sec.id} (${sec.dungeon} — ${sec.secretAreaName}): chestCount=${sec.chestCount} differs from ${secretChestLines.length} Secret-prefixed chestItems in ${parentArea.id}`,
+  );
+}
 
 const switches = guide.PUZZLE_SWITCHES;
 check(switches.length === 20, `Expected 20 Puzzle Switches, got ${switches.length}`);

@@ -2,17 +2,20 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Award,
-  BookOpen,
   Bookmark,
   ChevronDown,
   Compass,
   Eye,
   EyeOff,
   Gamepad2,
-  PackageOpen,
   Sparkles,
   Swords,
 } from 'lucide-react';
+import {
+  GrymoireStorybookIcon,
+  MirageTotemIcon,
+  TreasureChestIcon,
+} from '../ui/GameIcons';
 import { STORY_WALKTHROUGH } from '../../data/storyWalkthrough';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
@@ -505,10 +508,7 @@ export function StoryWalkthroughView({
                     <details className="woff-details group min-w-0 flex-1">
                       <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 px-1.5 py-2 text-xs font-bold text-[var(--text-primary)] sm:text-sm">
                         <span className="inline-flex flex-wrap items-center gap-1.5">
-                          <PackageOpen
-                            className="h-4 w-4 shrink-0 text-[var(--accent-prism-strong)]"
-                            aria-hidden="true"
-                          />
+                          <TreasureChestIcon className="h-4 w-4 shrink-0" />
                           <span>
                             Treasure Chests: {area.area} ({area.chestCount})
                           </span>
@@ -959,15 +959,15 @@ export function StoryWalkthroughView({
   };
 
   return (
-    <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-      {/* Desktop Sticky Left Volume & Chapter Index */}
+    <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
+      {/* Wide-Desktop Sticky Left Volume & Chapter Index */}
       <aside
         aria-label="Volume and chapter index"
-        className="hidden lg:sticky lg:top-[calc(var(--woff-header-height)+14px)] lg:block lg:w-64 lg:shrink-0"
+        className="hidden xl:sticky xl:top-[calc(var(--woff-header-height)+14px)] xl:block xl:w-56 xl:shrink-0"
       >
-        <div className="woff-folio woff-gilt-rule p-4">
+        <div className="woff-storybook-plaque p-4">
           <div className="mb-3 flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-[var(--accent-royal-strong)]" aria-hidden="true" />
+            <GrymoireStorybookIcon className="h-5 w-5 shrink-0" />
             <h2 className="font-storybook text-base font-bold text-[var(--text-primary)]">
               Storybook Volumes
             </h2>
@@ -1036,8 +1036,8 @@ export function StoryWalkthroughView({
 
       {/* Main Walkthrough Column */}
       <div className="min-w-0 flex-1 space-y-5">
-        {/* Mobile Volume <select> */}
-        <div className="woff-folio p-3.5 lg:hidden">
+        {/* Compact Volume <select> below xl */}
+        <div className="woff-folio p-3.5 xl:hidden">
           <label
             htmlFor="woff-mobile-volume-select"
             className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--accent-prism-strong)]"
@@ -1062,11 +1062,14 @@ export function StoryWalkthroughView({
         </div>
 
         {/* Active Volume Folio Header */}
-        <section id={`vol-${activeVolume.volume}`} className="woff-folio woff-gilt-rule p-5">
+        <section id={`vol-${activeVolume.volume}`} className="woff-storybook-plaque p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="woff-chapter-ribbon">{activeVolume.volumeCode}</span>
+                <span className="woff-chapter-ribbon">
+                  <MirageTotemIcon className="h-4 w-4 shrink-0" />
+                  <span>{activeVolume.volumeCode}</span>
+                </span>
                 <span className="text-xs font-bold text-[var(--text-muted)]">
                   {activeVolume.chapterSpan} · {activeVolume.regions}
                 </span>

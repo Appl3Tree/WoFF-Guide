@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   ChevronDown,
-  Compass,
   Eye,
   EyeOff,
   PackageOpen,
@@ -10,6 +9,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { SerafieScrollIcon, TreasureChestIcon } from '../ui/GameIcons';
 import { getProgressSummary } from '../../data/progressIds';
 import { CHEST_AREAS, PUZZLE_SWITCHES } from '../../data/questsAndExploration';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
@@ -194,10 +194,13 @@ export function ChestsAndPuzzlesView({
   return (
     <div className="space-y-6">
       {/* Header + Live 253 Chest Meter + Collapsible Field Actions SVG */}
-      <section className="woff-folio woff-gilt-rule p-5">
+      <section className="woff-storybook-plaque p-5 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <span className="woff-chapter-ribbon">Treasure Tracker &amp; Elemental Seals</span>
+            <span className="woff-chapter-ribbon">
+              <TreasureChestIcon className="h-4 w-4 shrink-0" />
+              <span>Treasure Tracker &amp; Elemental Seals</span>
+            </span>
             <h2 className="font-storybook text-2xl font-bold text-[var(--text-primary)]">
               Treasure Chests &amp; Puzzle Switches
             </h2>
@@ -322,7 +325,7 @@ export function ChestsAndPuzzlesView({
             onClick={() => onNavigateToTarget('quests', 'murk-01')}
             className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[var(--accent-royal-strong)]"
           >
-            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+            <SerafieScrollIcon className="h-4 w-4 shrink-0" />
             <span>Murkrifts &amp; Secret Areas</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>

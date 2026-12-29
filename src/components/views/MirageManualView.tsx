@@ -6,10 +6,10 @@ import {
   EyeOff,
   RotateCcw,
   Search,
-  Sparkles,
   Star,
   X,
 } from 'lucide-react';
+import { MiragePrismIcon } from '../ui/GameIcons';
 import {
   LEGENDARY_CARETAKER_TIPS,
   MIRAGE_BOARDS,
@@ -265,11 +265,14 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
   return (
     <div className="space-y-6">
       {/* Header + Tabs */}
-      <section className="woff-folio woff-gilt-rule p-5">
+      <section className="woff-storybook-plaque p-5 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="woff-chapter-ribbon">Mirage Stack Compendium</span>
+              <span className="woff-chapter-ribbon">
+                <MiragePrismIcon className="h-4 w-4 shrink-0" />
+                <span>Mirage Stack Compendium</span>
+              </span>
               <span className="inline-flex items-center gap-1">
                 <MirageSizePin size="S" />
                 <MirageSizePin size="M" />
@@ -309,10 +312,7 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
         <details className="woff-details group mt-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3">
           <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 font-storybook text-sm font-bold text-[var(--text-primary)] sm:text-base">
             <span className="inline-flex items-center gap-2">
-              <Sparkles
-                className="h-4 w-4 text-[var(--accent-prism-strong)]"
-                aria-hidden="true"
-              />
+              <MiragePrismIcon className="h-5 w-5 shrink-0" />
               <span>Starter Trio Prismarium Lineages &amp; EX Dungeon Z Mastery Diagram</span>
             </span>
             <ChevronDown

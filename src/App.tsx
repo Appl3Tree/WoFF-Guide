@@ -10,25 +10,29 @@ import {
 import {
   Archive,
   ArrowLeft,
-  Award,
-  BookOpen,
   Cloud,
-  Compass,
   Eye,
   EyeOff,
-  Gem,
-  Home,
   Menu,
   Moon,
-  PackageOpen,
   Search,
-  Sparkles,
   Sun,
-  Swords,
-  Trophy,
   X,
 } from 'lucide-react';
 import { PrismStackCrest } from './components/svg/PrismStackCrest';
+import { StarlightPrismProgress } from './components/svg/StarlightPrismProgress';
+import {
+  ChampionMedallionIcon,
+  ColiseumArenaIcon,
+  GrymoireStorybookIcon,
+  MiragePrismIcon,
+  MirageTotemIcon,
+  MirajewelEmporiumIcon,
+  SerafieScrollIcon,
+  StarRibbonPointerIcon,
+  TreasureChestIcon,
+  type GameIconComponent,
+} from './components/ui/GameIcons';
 import { lockBodyScroll, ModalShell } from './components/ui/ModalShell';
 import type { NavigationRequest } from './components/ui/tabListNav';
 import { ModalErrorBoundary, ViewBoundary } from './components/ui/ViewBoundary';
@@ -53,20 +57,22 @@ const SyncConflictModal = lazy(() => import('./components/ui/SyncConflictModal')
 
 type OverlayKind = 'none' | 'search' | 'auth' | 'backup' | 'drawer';
 
+const VOLUME_ROMAN: readonly string[] = ['I', 'II', 'III', 'IV', 'V'];
+
 const NAV_TABS: readonly {
   id: ActiveView;
   label: string;
   ribbonLabel: string;
-  icon: typeof Home;
+  icon: GameIconComponent;
 }[] = [
-  { id: 'hub', label: 'Storybook Hub', ribbonLabel: 'Hub', icon: Home },
-  { id: 'walkthrough', label: 'Walkthrough', ribbonLabel: 'Walkthrough', icon: BookOpen },
-  { id: 'mirages', label: 'Mirage Manual', ribbonLabel: 'Mirages', icon: Sparkles },
-  { id: 'quests', label: 'Quests & Rifts', ribbonLabel: 'Quests & Rifts', icon: Compass },
-  { id: 'chests', label: 'Chests & Seals', ribbonLabel: 'Chests & Seals', icon: PackageOpen },
-  { id: 'arena', label: 'Champions & Arena', ribbonLabel: 'Arena', icon: Swords },
-  { id: 'items', label: 'Items & Shops', ribbonLabel: 'Items & Shops', icon: Gem },
-  { id: 'trophies', label: 'Trophies', ribbonLabel: 'Trophies', icon: Trophy },
+  { id: 'hub', label: 'Storybook Hub', ribbonLabel: 'Storybook Hub', icon: GrymoireStorybookIcon },
+  { id: 'walkthrough', label: 'Story Walkthrough', ribbonLabel: 'Walkthrough', icon: MirageTotemIcon },
+  { id: 'mirages', label: 'Mirage Manual', ribbonLabel: 'Mirages & Boards', icon: MiragePrismIcon },
+  { id: 'quests', label: 'Quests & Rifts', ribbonLabel: 'Interventions', icon: SerafieScrollIcon },
+  { id: 'chests', label: 'Chests & Puzzles', ribbonLabel: 'Chests & Seals', icon: TreasureChestIcon },
+  { id: 'arena', label: 'Arena & Minigames', ribbonLabel: 'Arena & Medals', icon: ColiseumArenaIcon },
+  { id: 'items', label: 'Items & Shops', ribbonLabel: 'Items & Shops', icon: MirajewelEmporiumIcon },
+  { id: 'trophies', label: 'Trophies & Maxima', ribbonLabel: 'Trophies', icon: ChampionMedallionIcon },
 ];
 
 const DRAWER_FOCUSABLE_SELECTOR = [
@@ -82,9 +88,9 @@ function ViewLoadingFallback({ label }: { label: string }) {
     <div
       role="status"
       aria-live="polite"
-      className="woff-folio flex min-h-[240px] flex-col items-center justify-center gap-2 p-8 text-center"
+      className="woff-storybook-plaque flex min-h-[240px] flex-col items-center justify-center gap-2.5 p-8 text-center"
     >
-      <PrismStackCrest size={38} />
+      <PrismStackCrest size={42} />
       <p className="font-storybook text-lg font-bold text-[var(--text-primary)]">
         Opening {label}…
       </p>
@@ -363,7 +369,7 @@ export function App() {
   const spoilerSafe = state.preferences.spoilerSafe;
 
   return (
-    <div className="min-h-screen bg-[var(--bg-ground)] text-[var(--text-primary)]">
+    <div className="min-h-screen overflow-x-clip bg-[var(--bg-ground)] text-[var(--text-primary)]">
       <a
         href="#woff-main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-xl focus:border-2 focus:border-[var(--book-outline)] focus:bg-[var(--accent-royal-btn)] focus:px-4 focus:py-2 focus:font-storybook focus:text-sm focus:font-bold focus:text-[var(--accent-royal-ink)]"
@@ -371,13 +377,9 @@ export function App() {
         Skip to main content
       </a>
 
-      {/* Sticky Hardcover Storybook Masthead + Bookmark-Ribbon Navigation */}
-      <header
-        inert={effectiveOverlay !== 'none'}
-        className="woff-masthead sticky top-0 z-40"
-      >
-        {/* Storybook Masthead Row */}
-        <div className="mx-auto flex min-h-[64px] max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:flex-nowrap sm:px-5">
+      {/* Slim Sticky Hardcover Storybook Masthead */}
+      <header inert={effectiveOverlay !== 'none'} className="woff-masthead sticky top-0 z-40">
+        <div className="mx-auto flex min-h-[64px] max-w-[1380px] flex-wrap items-center justify-between gap-2 px-3 py-2 sm:flex-nowrap sm:px-5">
           <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
             <a
               href="https://appl3tree.github.io/FF-Guides/"
@@ -401,8 +403,8 @@ export function App() {
               >
                 <PrismStackCrest size={34} className="shrink-0" />
                 <span className="truncate sm:hidden">WoFF</span>
-                <span className="hidden truncate sm:inline lg:hidden">WoFF Codex</span>
-                <span className="hidden truncate lg:inline">
+                <span className="hidden truncate sm:inline xl:hidden">WoFF Codex</span>
+                <span className="hidden truncate xl:inline">
                   World of Final Fantasy · Storybook Codex
                 </span>
               </button>
@@ -410,10 +412,6 @@ export function App() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <span className="woff-badge-prism hidden rounded-full px-3 py-1 font-mono text-xs font-medium tabular-nums md:inline-flex">
-              {summary.overallPercent}% Complete
-            </span>
-
             <button
               type="button"
               onClick={() => openOverlay('search')}
@@ -425,6 +423,34 @@ export function App() {
               <kbd className="hidden rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-muted)] xl:inline">
                 Ctrl+K
               </kbd>
+            </button>
+
+            <button
+              type="button"
+              aria-pressed={spoilerSafe}
+              onClick={() => setSpoilerSafe(!spoilerSafe)}
+              className={`woff-touch hidden items-center gap-1.5 px-2.5 py-2 text-xs font-bold lg:inline-flex ${
+                spoilerSafe ? 'woff-btn-active' : 'woff-btn-ghost'
+              }`}
+            >
+              {spoilerSafe ? (
+                <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span>Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => openOverlay('backup')}
+              className="woff-btn-ghost woff-touch hidden items-center gap-1.5 px-2.5 py-2 text-xs font-bold lg:inline-flex"
+            >
+              <Archive
+                className="h-3.5 w-3.5 text-[var(--accent-prism-strong)]"
+                aria-hidden="true"
+              />
+              <span>Backup</span>
             </button>
 
             <button
@@ -450,12 +476,12 @@ export function App() {
               aria-label={
                 isDark
                   ? 'Switch to Nine Wood Hills Sunlit Storybook Light theme'
-                  : 'Switch to Twilight Library of Grymoire Dark theme'
+                  : 'Switch to Cozy Starlit Grymoire Library Dark theme'
               }
               title={
                 isDark
                   ? 'Nine Wood Hills Sunlit Storybook (Light)'
-                  : 'Twilight Library of Grymoire (Dark)'
+                  : 'Cozy Starlit Grymoire Library (Dark)'
               }
               className="woff-btn-ghost woff-touch inline-flex h-11 w-11 items-center justify-center"
             >
@@ -480,60 +506,9 @@ export function App() {
           </div>
         </div>
 
-        {/* Desktop lg+ Single Horizontal Stitched Bookmark-Ribbon Nav Rail */}
-        <div className="woff-stitch-t hidden bg-[var(--bg-elevated)] lg:block">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-5 py-1">
-            <nav aria-label="Storybook sections" className="flex items-center gap-1 overflow-x-auto">
-              {NAV_TABS.map((tab) => {
-                const Icon = tab.icon;
-                const current = activeView === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    aria-current={current ? 'page' : undefined}
-                    onClick={() => navigateTo(tab.id)}
-                    className="woff-ribbon-tab woff-touch inline-flex shrink-0 items-center gap-1 px-2.5 py-2 text-xs xl:gap-1.5 xl:px-3.5"
-                  >
-                    <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>{tab.ribbonLabel}</span>
-                  </button>
-                );
-              })}
-            </nav>
-
-            <div className="flex shrink-0 items-center gap-2">
-              <button
-                type="button"
-                aria-pressed={spoilerSafe}
-                onClick={() => setSpoilerSafe(!spoilerSafe)}
-                className={`woff-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold ${
-                  spoilerSafe ? 'woff-btn-active' : 'woff-btn-ghost'
-                }`}
-              >
-                {spoilerSafe ? (
-                  <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                <span>Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => openOverlay('backup')}
-                className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold"
-              >
-                <Archive className="h-3.5 w-3.5 text-[var(--accent-prism-strong)]" aria-hidden="true" />
-                <span>Backup</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
         {/* Compact <lg Utility Strip */}
         <div className="woff-stitch-t bg-[var(--bg-elevated)] lg:hidden">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 sm:px-5">
+          <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-2 px-3 py-1.5 sm:px-5">
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -555,7 +530,10 @@ export function App() {
                 onClick={() => openOverlay('backup')}
                 className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold"
               >
-                <Archive className="h-3.5 w-3.5 text-[var(--accent-prism-strong)]" aria-hidden="true" />
+                <Archive
+                  className="h-3.5 w-3.5 text-[var(--accent-prism-strong)]"
+                  aria-hidden="true"
+                />
                 <span>Backup</span>
               </button>
             </div>
@@ -566,99 +544,206 @@ export function App() {
         </div>
       </header>
 
-      {/* Main Content */}
-      <main
-        ref={mainRef}
-        id="woff-main-content"
-        tabIndex={-1}
+      {/* Authentic WoFF Illustrated Storybook Shell:
+          Left-Docked Rounded Pill-Ribbon Bookmark Rail (lg+) + Main Storybook Spread */}
+      <div
         inert={effectiveOverlay !== 'none'}
-        className="mx-auto max-w-7xl px-3 py-6 focus:outline-none sm:px-5 sm:py-7"
+        className="mx-auto flex max-w-[1380px] flex-col gap-5 px-3 py-5 sm:px-5 sm:py-6 lg:flex-row lg:items-start lg:gap-6"
       >
-        {activeView === 'hub' && (
-          <ViewBoundary sectionName="Storybook Hub">
-            <StorybookHubView onNavigateView={navigateTo} />
-          </ViewBoundary>
-        )}
+        {/* Desktop lg+ Left-Docked Storybook Bookmark-Ribbon Rail */}
+        <aside
+          aria-label="Grymoire menu rail"
+          className="hidden lg:sticky lg:top-[calc(var(--woff-header-height)+14px)] lg:block lg:w-[238px] lg:shrink-0 xl:w-[254px]"
+        >
+          <div className="woff-storybook-plaque space-y-4 p-4">
+            <div className="flex flex-col items-center border-b-2 border-dashed border-[var(--border-subtle)] pb-2.5 text-center">
+              <span className="woff-codex-flourish">Grymoire Menu</span>
+              <p className="mt-0.5 text-[11px] font-semibold text-[var(--text-muted)]">
+                Select a Storybook Bookmark
+              </p>
+            </div>
 
-        {activeView === 'walkthrough' && (
-          <ViewBoundary sectionName="Story Walkthrough">
-            <Suspense fallback={<ViewLoadingFallback label="Story Walkthrough" />}>
-              <StoryWalkthroughView pendingNav={pendingNav} onConsumeNav={consumeNav} />
-            </Suspense>
-          </ViewBoundary>
-        )}
+            <nav aria-label="Storybook sections" className="space-y-1.5">
+              {NAV_TABS.map((tab) => {
+                const Icon = tab.icon;
+                const current = activeView === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    aria-current={current ? 'page' : undefined}
+                    onClick={() => navigateTo(tab.id)}
+                    className="woff-ribbon-tab woff-touch px-3 py-2 text-left text-[13px]"
+                  >
+                    {current && (
+                      <StarRibbonPointerIcon className="woff-star-pointer h-4 w-5 shrink-0" />
+                    )}
+                    <Icon className="h-5 w-5 shrink-0" />
+                    <span className="min-w-0 truncate">{tab.ribbonLabel}</span>
+                  </button>
+                );
+              })}
+            </nav>
 
-        {activeView === 'mirages' && (
-          <ViewBoundary sectionName="Mirage Manual">
-            <Suspense fallback={<ViewLoadingFallback label="Mirage Manual" />}>
-              <MirageManualView pendingNav={pendingNav} onConsumeNav={consumeNav} />
-            </Suspense>
-          </ViewBoundary>
-        )}
-
-        {activeView === 'quests' && (
-          <ViewBoundary sectionName="Quests & Exploration">
-            <Suspense fallback={<ViewLoadingFallback label="Quests & Exploration" />}>
-              <QuestsAndExplorationView pendingNav={pendingNav} onConsumeNav={consumeNav} />
-            </Suspense>
-          </ViewBoundary>
-        )}
-
-        {activeView === 'chests' && (
-          <ViewBoundary sectionName="Chests & Puzzle Switches">
-            <Suspense fallback={<ViewLoadingFallback label="Chests & Puzzle Switches" />}>
-              <ChestsAndPuzzlesView
-                pendingNav={pendingNav}
-                onConsumeNav={consumeNav}
-                onNavigateToTarget={handleNavigateTarget}
+            {/* WoFF-Inspired Status Plaque (echoing Funds / Play Time below the left menu) */}
+            <div className="woff-inset space-y-2 p-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="font-storybook text-xs font-bold uppercase tracking-wider text-[var(--accent-prism-strong)]">
+                  Codex Progress
+                </span>
+                <span className="font-mono text-sm font-medium tabular-nums text-[var(--accent-royal-strong)]">
+                  {summary.overallPercent}%
+                </span>
+              </div>
+              <StarlightPrismProgress
+                value={summary.overallDone}
+                max={summary.overallTotal}
+                ariaLabel="Overall Grymoire completion percentage"
+                tone="gold"
+                size="sm"
               />
-            </Suspense>
-          </ViewBoundary>
-        )}
+              <dl className="grid grid-cols-2 gap-1.5 pt-0.5 text-[11px]">
+                <div className="rounded-lg bg-[var(--bg-folio)] px-2 py-1">
+                  <dt className="font-semibold text-[var(--text-muted)]">Mirages</dt>
+                  <dd className="font-mono font-medium tabular-nums text-[var(--text-primary)]">
+                    {summary.miragesDone}/{summary.miragesTotal}
+                  </dd>
+                </div>
+                <div className="rounded-lg bg-[var(--bg-folio)] px-2 py-1">
+                  <dt className="font-semibold text-[var(--text-muted)]">Chests</dt>
+                  <dd className="font-mono font-medium tabular-nums text-[var(--text-primary)]">
+                    {summary.chestsOpened}/{summary.chestsTotal}
+                  </dd>
+                </div>
+              </dl>
+            </div>
 
-        {activeView === 'arena' && (
-          <ViewBoundary sectionName="Champions, Coliseum & Minigames">
-            <Suspense fallback={<ViewLoadingFallback label="Champions & Arena" />}>
-              <ArenaAndMinigamesView pendingNav={pendingNav} onConsumeNav={consumeNav} />
-            </Suspense>
-          </ViewBoundary>
-        )}
+            {/* Quick Volume Ribbons */}
+            <div className="woff-stitch-t pt-3">
+              <p className="mb-2 text-center font-storybook text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                Quick Volume Jump
+              </p>
+              <div className="grid grid-cols-5 gap-1">
+                {WALKTHROUGH_VOLUME_META.map((vol) => {
+                  const isCurrentVol =
+                    activeView === 'walkthrough' && state.preferences.activeVolume === vol.volume;
+                  return (
+                    <button
+                      key={vol.volume}
+                      type="button"
+                      aria-label={`Jump to ${vol.shortLabel} (${vol.chapterSpan})`}
+                      title={`${vol.shortLabel}: ${vol.chapterSpan}`}
+                      onClick={() => navigateTo('walkthrough', vol.volume)}
+                      className={`woff-touch flex items-center justify-center rounded-lg border font-storybook text-xs font-bold transition-colors ${
+                        isCurrentVol ? 'woff-btn-active' : 'woff-btn-ghost'
+                      }`}
+                    >
+                      {VOLUME_ROMAN[vol.volume - 1] ?? vol.volume}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </aside>
 
-        {activeView === 'items' && (
-          <ViewBoundary sectionName="Items, Mirajewels & Shops">
-            <Suspense fallback={<ViewLoadingFallback label="Items & Shops" />}>
-              <ItemsAndShopsView
-                pendingNav={pendingNav}
-                onConsumeNav={consumeNav}
-                onNavigateToTarget={handleNavigateTarget}
-              />
-            </Suspense>
-          </ViewBoundary>
-        )}
+        {/* Main Storybook Content */}
+        <main
+          ref={mainRef}
+          id="woff-main-content"
+          tabIndex={-1}
+          className="min-w-0 flex-1 focus:outline-none"
+        >
+          {activeView === 'hub' && (
+            <ViewBoundary sectionName="Storybook Hub">
+              <StorybookHubView onNavigateView={navigateTo} />
+            </ViewBoundary>
+          )}
 
-        {activeView === 'trophies' && (
-          <ViewBoundary sectionName="Achievements & Trophies">
-            <Suspense fallback={<ViewLoadingFallback label="Achievements & Trophies" />}>
-              <TrophiesView
-                pendingNav={pendingNav}
-                onConsumeNav={consumeNav}
-                onNavigateView={navigateTo}
-              />
-            </Suspense>
-          </ViewBoundary>
-        )}
-      </main>
+          {activeView === 'walkthrough' && (
+            <ViewBoundary sectionName="Story Walkthrough">
+              <Suspense fallback={<ViewLoadingFallback label="Story Walkthrough" />}>
+                <StoryWalkthroughView pendingNav={pendingNav} onConsumeNav={consumeNav} />
+              </Suspense>
+            </ViewBoundary>
+          )}
+
+          {activeView === 'mirages' && (
+            <ViewBoundary sectionName="Mirage Manual">
+              <Suspense fallback={<ViewLoadingFallback label="Mirage Manual" />}>
+                <MirageManualView pendingNav={pendingNav} onConsumeNav={consumeNav} />
+              </Suspense>
+            </ViewBoundary>
+          )}
+
+          {activeView === 'quests' && (
+            <ViewBoundary sectionName="Quests & Exploration">
+              <Suspense fallback={<ViewLoadingFallback label="Quests & Exploration" />}>
+                <QuestsAndExplorationView pendingNav={pendingNav} onConsumeNav={consumeNav} />
+              </Suspense>
+            </ViewBoundary>
+          )}
+
+          {activeView === 'chests' && (
+            <ViewBoundary sectionName="Chests & Puzzle Switches">
+              <Suspense fallback={<ViewLoadingFallback label="Chests & Puzzle Switches" />}>
+                <ChestsAndPuzzlesView
+                  pendingNav={pendingNav}
+                  onConsumeNav={consumeNav}
+                  onNavigateToTarget={handleNavigateTarget}
+                />
+              </Suspense>
+            </ViewBoundary>
+          )}
+
+          {activeView === 'arena' && (
+            <ViewBoundary sectionName="Champions, Coliseum & Minigames">
+              <Suspense fallback={<ViewLoadingFallback label="Champions & Arena" />}>
+                <ArenaAndMinigamesView pendingNav={pendingNav} onConsumeNav={consumeNav} />
+              </Suspense>
+            </ViewBoundary>
+          )}
+
+          {activeView === 'items' && (
+            <ViewBoundary sectionName="Items, Mirajewels & Shops">
+              <Suspense fallback={<ViewLoadingFallback label="Items & Shops" />}>
+                <ItemsAndShopsView
+                  pendingNav={pendingNav}
+                  onConsumeNav={consumeNav}
+                  onNavigateToTarget={handleNavigateTarget}
+                />
+              </Suspense>
+            </ViewBoundary>
+          )}
+
+          {activeView === 'trophies' && (
+            <ViewBoundary sectionName="Achievements & Trophies">
+              <Suspense fallback={<ViewLoadingFallback label="Achievements & Trophies" />}>
+                <TrophiesView
+                  pendingNav={pendingNav}
+                  onConsumeNav={consumeNav}
+                  onNavigateView={navigateTo}
+                />
+              </Suspense>
+            </ViewBoundary>
+          )}
+        </main>
+      </div>
 
       <footer
         inert={effectiveOverlay !== 'none'}
-        className="woff-footer mt-10 py-5 text-center text-xs text-[var(--text-muted)]"
+        className="woff-footer mt-8 py-5 text-center text-xs text-[var(--text-muted)]"
       >
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 sm:flex-row">
-          <p className="font-storybook text-sm font-semibold text-[var(--text-secondary)]">
-            World of Final Fantasy: Maxima · Grymoire Illustrated Storybook &amp; Mirage Stack Codex
+        <div className="mx-auto flex max-w-[1380px] flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-5">
+          <p className="inline-flex items-center gap-2 font-storybook text-sm font-semibold text-[var(--text-secondary)]">
+            <GrymoireStorybookIcon className="h-5 w-5 shrink-0" />
+            <span>
+              World of Final Fantasy: Maxima · Grymoire Illustrated Storybook &amp; Mirage Stack
+              Codex
+            </span>
           </p>
           <p className="woff-badge-prism inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-medium">
-            <Award className="h-3.5 w-3.5" aria-hidden="true" />
+            <ChampionMedallionIcon className="h-4 w-4 shrink-0" />
             <span>
               {summary.overallDone} / {summary.overallTotal} Milestones ({summary.overallPercent}%)
             </span>
@@ -683,11 +768,11 @@ export function App() {
             tabIndex={-1}
             className="flex h-full w-full max-w-xs flex-col border-l-2 border-[var(--book-outline)] bg-[var(--bg-folio)] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b-2 border-dashed border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3.5">
+            <div className="flex items-center justify-between border-b-2 border-dashed border-[var(--border-gilt)] bg-[var(--bg-elevated)] px-4 py-3.5">
               <div className="flex items-center gap-2">
-                <PrismStackCrest size={28} />
+                <PrismStackCrest size={30} />
                 <span className="font-storybook text-base font-bold text-[var(--text-primary)]">
-                  Chapters &amp; Sections
+                  Grymoire Chapters
                 </span>
               </div>
               <button
@@ -715,12 +800,13 @@ export function App() {
                         navigateTo(tab.id);
                         focusMainContent();
                       }}
-                      className={`woff-touch flex w-full items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-sm font-bold ${
-                        current ? 'woff-btn-active' : 'woff-btn-ghost'
-                      }`}
+                      className="woff-ribbon-tab woff-touch px-3 py-2.5 text-left text-sm"
                     >
-                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>{tab.label}</span>
+                      {current && (
+                        <StarRibbonPointerIcon className="woff-star-pointer h-4 w-5 shrink-0" />
+                      )}
+                      <Icon className="h-5 w-5 shrink-0" />
+                      <span className="min-w-0 truncate">{tab.label}</span>
                     </button>
                   );
                 })}
@@ -755,23 +841,13 @@ export function App() {
 
       {/* Lazy Modals — Strict Single Active Overlay */}
       {effectiveOverlay === 'search' && (
-        <ModalErrorBoundary
-          title="Search Grymoire Codex"
-          onClose={() => closeOverlay()}
-        >
+        <ModalErrorBoundary title="Search Grymoire Codex" onClose={() => closeOverlay()}>
           <Suspense
             fallback={
-              <ModalLoadingFallback
-                title="Search Grymoire Codex"
-                onClose={() => closeOverlay()}
-              />
+              <ModalLoadingFallback title="Search Grymoire Codex" onClose={() => closeOverlay()} />
             }
           >
-            <CommandPalette
-              open={true}
-              onClose={closeOverlay}
-              onSelect={handleSearchSelect}
-            />
+            <CommandPalette open={true} onClose={closeOverlay} onSelect={handleSearchSelect} />
           </Suspense>
         </ModalErrorBoundary>
       )}
@@ -780,10 +856,7 @@ export function App() {
         <ModalErrorBoundary title="Save & Cloud Sync" onClose={() => closeOverlay()}>
           <Suspense
             fallback={
-              <ModalLoadingFallback
-                title="Save & Cloud Sync"
-                onClose={() => closeOverlay()}
-              />
+              <ModalLoadingFallback title="Save & Cloud Sync" onClose={() => closeOverlay()} />
             }
           >
             <AuthSyncModal open={true} onClose={() => closeOverlay()} />
@@ -792,10 +865,7 @@ export function App() {
       )}
 
       {effectiveOverlay === 'backup' && (
-        <ModalErrorBoundary
-          title="Backup & Restore Progress"
-          onClose={() => closeOverlay()}
-        >
+        <ModalErrorBoundary title="Backup & Restore Progress" onClose={() => closeOverlay()}>
           <Suspense
             fallback={
               <ModalLoadingFallback

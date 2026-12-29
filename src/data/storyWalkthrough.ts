@@ -57,12 +57,12 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       region: 'Cornelia Region',
       kind: 'story',
       chestCount: 9,
-      supportAbilities: ['Smash', 'Flutter', 'Sizzle'],
+      supportAbilities: ['Smash', 'Flutter'],
       details:
-        'Delve through The Nether Nebula, imprism Copper Gnome, Mini Golem, Mandragora, and Floating Eye, grab the Cavern 1 Libra Mirajewel chest, and collect Cavern 2’s Sleekstone for the Gimme Golem. Solve both Cavern 3 Earth Puzzle Switches (5 Wt / 50 Earth with a single Copper Gnome; 5 Wt / 75 Earth with Copper Gnome + Chocochick or Mini Golem for Earth Hammer & Phoenix Down), claim your first starter Mirage (Fritt, Bablizz, or Zapt), and revisit Cavern 4’s southern Secret Area once you have Smash, Flutter, and Sizzle to imprism the remaining two starters and open the final two chests.',
+        'Delve through The Nether Nebula, imprism Copper Gnome, Mini Golem, Mandragora, and Floating Eye, grab the Cavern 1 Libra Mirajewel chest, and collect Cavern 2’s Sleekstone for the Gimme Golem. Solve both Cavern 3 Earth Puzzle Switches (5 Wt / 50 Earth with a single Copper Gnome; 5 Wt / 75 Earth with Copper Gnome + Chocochick or Mini Golem for Earth Hammer & Phoenix Down), claim your first starter Mirage (Fritt, Bablizz, or Zapt), and revisit Secret Cavern (south side branch in Cavern 4) once you have Smash and Flutter to imprism the remaining two starters and open the final three chests.',
       tactics: [
         'A single Copper Gnome (M) alone satisfies Cavern 3 Switch 1 (5 Wt / 50 Earth); add Chocochick or Mini Golem on Switch 2 (5 Wt / 75 Earth) to grab the Earth Hammer for Cornelia Miniventure #1.',
-        'You do not miss the two unchosen starters — wild Fritt, Bablizz, and Zapt all spawn together inside Cavern 4’s Secret Area once you have Smash (Copper Gnome → Mythril Giant), Flutter (Floating Eye), and Sizzle.',
+        'You do not miss the two unchosen starters — wild Fritt, Bablizz, and Zapt all spawn in Secret Cavern (south side branch in Cavern 4) once you have Smash (Copper Gnome → Mythril Giant) and Flutter (Floating Eye).',
         'Stacking two Fire/Ice/Thunder nodes across a tower upgrades spells to -ra tier, and three nodes unlock -ga tier.',
       ],
       linkedMirageIds: ['mir-028', 'mir-032', 'mir-037', 'mir-040', 'mir-044', 'mir-051', 'mir-058'],
@@ -127,9 +127,9 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       region: 'Ice Region',
       kind: 'boss',
       chestCount: 9,
-      supportAbilities: ['Sizzle', 'Smash', 'Flutter'],
+      supportAbilities: ['Sizzle', 'Smash'],
       details:
-        'Reach the Ice Region and switch to Jiant form at Sherlotta’s Solace to open the inn’s chest (and examine the white cat in the corner in Maxima for Old Personal Posting 1). Ascend Icicle Ridge, imprism White Nakk, Quachacho, Baby Paleberry, and Ice Bat (plus Ponini in Maxima), clear the Slip 4 Flan Murkrift, defeat Grandfenrir, and return with an 11+ Weight / 100+ Earth Resistance stack for Slip 3’s Secret Area (Holy Dragon).',
+        'Reach the Ice Region and switch to Jiant form at Sherlotta’s Solace to open the inn’s chest (and examine the white cat in the corner in Maxima for Old Personal Posting 1). Ascend Icicle Ridge, imprism White Nakk, Quachacho, Baby Paleberry, and Ice Bat (plus Ponini in Maxima), clear the Slip 4 Flan Murkrift, defeat Grandfenrir, and return with Smash + an 11+ Weight / 100+ Earth Resistance stack for Slip 3’s Secret Slip (Holy Dragon ×2).',
       tactics: [
         'Maxima Collectible: Examine the white cat inside Sherlotta’s Solace for Old Personal Posting 1 (1/5 for Y’shtola’s Champion Jewel).',
         'Expand the inline Icicle Ridge Puzzle Solution below for exact Slip 1, Slip 2, Slip 3 Form 1, irreversible 11 Wt / 100 Earth switch (+ Smash), and Slip 3 Form 2 cardinal slide sequences.',
@@ -299,13 +299,13 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       region: 'Desert Region',
       kind: 'boss',
       chestCount: 17,
-      supportAbilities: ['Zap', 'Smash', 'Flutter'],
+      supportAbilities: ['Zap', 'Flutter'],
       details:
-        'Examine the white cat at the foot of Figaro Castle in Maxima for Old Personal Posting 2 (2/5 for Y’shtola). Navigate all four Ophian sectors of the Underground Prison (17 chests total), stock supplies at the Underground Prison Shop if needed, glide across Ophian 4’s eastern Flutter gap for Secret Ophian (Mist Dragon + 2 chests), and defeat Death Machine with Thunder and Water attacks to unlock Squall’s Medal and Jewel. After Chapter 14, revisit Phantom Sands Toil 6 to clear the Chrome Giant Murkrift.',
+        'Examine the white cat at the foot of Figaro Castle in Maxima for Old Personal Posting 2 (2/5 for Y’shtola). Navigate Ophion 1–5 of the Underground Prison (17 chests total: 5 in Ophion 2, 5 in Ophion 3, 3 in Ophion 4, 2 in Ophion 5 at the start of Ch. 15, and 2 in Secret Ophion), stock supplies at the Ophion 1 Man in Rags Shop if needed, glide across Ophion 4’s eastern Flutter gap for Secret Ophion (Mist Dragon ×2 + 2 chests), and defeat Death Machine with Thunder and Water attacks to unlock Squall’s Medal and Jewel. After Chapter 14, revisit Phantom Sands Toil 6 to clear the Chrome Giant Murkrift.',
       tactics: [
         'Maxima Collectible: Examine the white cat at the foot of Figaro Castle for Old Personal Posting 2 (2/5).',
-        'Zero random encounters here — stay out of patrolling Searchers’ vision cones (hide in Ophian 3’s west circle trash bin) and imprism a Searcher on Ophian 1’s east stairs immediately for Zap.',
-        'Return to Ophian 4 with Flutter after regaining Mirage powers in Ch. 15 for Secret Ophian — throw an X-Potion, Mega-Potion, or Elixir at Mist Dragon to trigger its Prismtunity.',
+        'Zero random encounters here — stay out of patrolling Searchers’ vision cones (hide in Ophion 3’s west circle trash bin) and imprism a Searcher on Ophion 2’s east stairs immediately for Zap.',
+        'Return to Ophion 4 with Flutter after regaining Mirage powers in Ch. 15 (grab both Ophion 5 chests first!) for Secret Ophion — throw an X-Potion, Mega-Potion, or Elixir at Mist Dragon to trigger its Prismtunity.',
         'Death Machine is vulnerable to Thunder and Water; use the Electro/Lightning Marbles looted behind the prison force fields.',
       ],
       linkedMirageIds: ['mir-140', 'mir-157', 'mir-158', 'mir-159'],
@@ -394,9 +394,9 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       region: 'Eclipsed Region',
       kind: 'boss',
       chestCount: 21,
-      supportAbilities: ['Zap', 'Sizzle', 'Smash'],
+      supportAbilities: ['Zap', 'Smash'],
       details:
-        'In Tometown of the Ancients, switch to Jiant form inside the Library of the Ancients for its chest (also examine Largebuncle in Maxima and the white cat in Tometown’s back alley for Old Personal Posting 3). Open the Eclipsed Region Train Station chest, then sweep all 19 chests in The Train Graveyard using Zap cranes. Trigger Necropolis 5’s 11 Wt / 100 Thunder switch to enter Secret Necropolis and defeat all four outer Murkrifts (Manticore, Korrigan, Reaver Mu, Red Cap) to spawn the 5th Nightmare Murkrift. Defeat Vampire Prime (Water/Light) for Cloud & Celes’s Medals/Jewels and clear Interventions #11–#12.',
+        'In Tometown of the Ancients, switch to Jiant form inside the Library of the Ancients for its chest (also examine Largebuncle in Maxima and the white cat in Tometown’s back alley for Old Personal Posting 3). Open the Eclipsed Region Train Station chest, then sweep all 19 chests in The Train Graveyard using Zap cranes and Smash. Trigger Necropolis 5’s 11 Wt / 100 Thunder switch to enter Secret Necropolis and defeat all four outer Murkrifts (Manticore, Korrigan, Reaver Mu, Red Cap) to spawn the 5th Nightmare Murkrift. Defeat Vampire Prime (Water/Light) for Cloud & Celes’s Medals/Jewels and clear Interventions #11–#12.',
       tactics: [
         'Maxima Collectible: Examine the white cat in Tometown’s back alley for Old Personal Posting 3 (3/5 for Y’shtola).',
         'Necropolis 4’s top Zap panel must be triggered TWICE: first Zap aligns the bridge to SW Phoenix Pinion ×3, second Zap opens the exit to Necropolis 5.',

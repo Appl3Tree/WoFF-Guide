@@ -24,6 +24,7 @@ import {
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
 import { StarlightPrismProgress } from '../svg/StarlightPrismProgress';
+import { SerafieScrollIcon } from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import {
@@ -258,8 +259,11 @@ export function QuestsAndExplorationView({
   return (
     <div className="space-y-6">
       {/* Section Header & WAI-ARIA Tabs */}
-      <section className="woff-folio woff-gilt-rule p-5">
-        <span className="woff-chapter-ribbon mb-1.5">Tearoom &amp; Rift Atlas</span>
+      <section className="woff-storybook-plaque p-5 sm:p-6">
+        <span className="woff-chapter-ribbon mb-1.5">
+          <SerafieScrollIcon className="h-4 w-4 shrink-0" />
+          <span>Tearoom &amp; Rift Atlas</span>
+        </span>
         <h2 className="font-storybook text-2xl font-bold text-[var(--text-primary)]">
           Quests, Murkrifts &amp; Secret Exploration
         </h2>

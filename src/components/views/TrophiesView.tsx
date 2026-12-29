@@ -6,9 +6,9 @@ import {
   Eye,
   EyeOff,
   Search,
-  Trophy,
   X,
 } from 'lucide-react';
+import { ChampionMedallionIcon } from '../ui/GameIcons';
 import { WOFF_ACHIEVEMENTS } from '../../data/arenaAndAchievements';
 import { getProgressSummary } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
@@ -229,15 +229,15 @@ export function TrophiesView({
 
   return (
     <div className="space-y-6">
-      <section className="woff-folio woff-gilt-rule space-y-4 p-5">
+      <section className="woff-storybook-plaque space-y-4 p-5 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <span className="woff-chapter-ribbon">Grymoire Hall of Honors</span>
+            <span className="woff-chapter-ribbon">
+              <ChampionMedallionIcon className="h-4 w-4 shrink-0" />
+              <span>Grymoire Hall of Honors</span>
+            </span>
             <div className="flex items-center gap-2">
-              <Trophy
-                className="h-5 w-5 text-[var(--accent-prism-strong)]"
-                aria-hidden="true"
-              />
+              <ChampionMedallionIcon className="h-6 w-6 shrink-0" />
               <h2 className="font-storybook text-2xl font-bold text-[var(--text-primary)]">
                 Achievements &amp; Trophies
               </h2>

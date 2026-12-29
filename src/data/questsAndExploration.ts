@@ -806,7 +806,7 @@ export const MINIVENTURES: MiniventureEntry[] = [
     "unlockCondition": "Chapter 13 (clear previous Bizzy-izzyness step)",
     "objective": "Deliver 2 Healing Springs",
     "rewards": "Elixir ×1",
-    "notes": "Mist Dragons in Underground Prison — Secret Ophian. Equip the Treasure Hunter Mirajewel to make getting this drop more likely.",
+    "notes": "Mist Dragons in Underground Prison — Secret Ophion. Equip the Treasure Hunter Mirajewel to make getting this drop more likely.",
     "tags": [
       "base"
     ]
@@ -1262,20 +1262,19 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "mimicCount": 0,
     "supportRequired": [
       "Smash",
-      "Flutter",
-      "Sizzle"
+      "Flutter"
     ],
-    "subAreaBreakdown": "Cavern 1: 1 · Cavern 2: 3 · Cavern 3: 3 (behind Earth 50 & Earth 75 switches) · Secret Cavern 4: 2",
+    "subAreaBreakdown": "Cavern 1: 1 · Cavern 2: 3 · Cavern 3: 2 (past Earth 75 switch) · Secret Cavern (south branch in Cavern 4): 3",
     "chestItems": [
       "Cavern 1 (entrance path): Libra Mirajewel",
-      "Cavern 2 (midway up ramps): Sleekstone",
-      "Cavern 2 (past Gimme Golem, bottom path): Potion ×3",
-      "Cavern 2 (Descend ledge to lower platform): Potion",
-      "Cavern 3 (past first Earth 50 switch bridge): Phoenix Down",
-      "Cavern 3 (past first Earth 50 switch bridge): Earth Hammer",
-      "Cavern 3 (right path past second Earth 75 switch): Mega-Potion",
-      "Secret Cavern 4 (winding left path — Smash/Flutter/Sizzle): Mega-Ether ×2",
-      "Secret Cavern 4 (winding left path — Smash/Flutter/Sizzle): Mega Phoenix ×2"
+      "Cavern 2 (northern chest after first two ramps): Sleekstone",
+      "Cavern 2 (past Gimme Golem, east/south cliff tier): Potion ×3",
+      "Cavern 2 (middle-ledge north cliff): Potion",
+      "Cavern 3 (north platform past Switch 2 Earth 75 bridge): Phoenix Down",
+      "Cavern 3 (north platform past Switch 2 Earth 75 bridge): Earth Hammer",
+      "Secret Cavern (Cavern 4 south branch — Smash + Flutter): Mega-Potion",
+      "Secret Cavern (Cavern 4 south branch — Smash + Flutter): Mega-Ether ×2",
+      "Secret Cavern (Cavern 4 south branch — Smash + Flutter): Mega Phoenix ×2"
     ],
     "puzzleSolution": [
       {
@@ -1295,16 +1294,16 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
         ]
       },
       {
-        "heading": "Cavern 4 — Secret Area (Wild Fritt, Bablizz & Zapt)",
+        "heading": "Cavern 4 → Secret Cavern (Wild Fritt, Bablizz & Zapt)",
         "steps": [
-          "Return once you have Smash (Copper Gnome → Mythril Giant), Flutter (Floating Eye), and Sizzle (Black Nakk / Cockatrice / Fritt).",
-          "From Cavern 3, take the southern route past the rubble and glide across the gap into Cavern 4’s Secret Area.",
-          "Clear the ice/vine barriers with Sizzle to loot Mega-Ether ×2 and Mega Phoenix ×2 and encounter all three starter Mirages (Fritt, Bablizz, and Zapt) in the wild."
+          "Return once you have Smash (Copper Gnome → Mythril Giant) and Flutter (Floating Eye).",
+          "In Cavern 4, take the boulder-blocked southern side branch near the entrance / Save Crystal, Smash the rubble, and Flutter across the gap into Secret Cavern (Cavern 5).",
+          "Loot all 3 Secret Cavern chests (Mega-Potion, Mega-Ether ×2, and Mega Phoenix ×2) and encounter all three starter Mirages (Fritt, Bablizz, and Zapt) in the wild."
         ]
       }
     ],
-    "notoriousChests": "Cavern 4 Secret Area requires both Smash and Flutter (plus Sizzle for ice barriers) to claim the final chests and starter trio.",
-    "revisitNote": "Revisit once you have Smash, Flutter, and Sizzle Mirages.",
+    "notoriousChests": "Secret Cavern (south side branch in Cavern 4) requires Smash and Flutter to claim the final 3 chests and encounter wild Fritt, Bablizz, and Zapt.",
+    "revisitNote": "Revisit once you have Smash and Flutter Mirages.",
     "tags": [
       "base"
     ]
@@ -1350,15 +1349,15 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Sizzle",
       "Flutter"
     ],
-    "subAreaBreakdown": "Branch 1: 1 · Branch 2: 2 · Branch 3: 2 · Branch 4: 2 · Secret Branch 5 (pyrefly maze): 1",
+    "subAreaBreakdown": "Branch 1: 2 · Branch 2: 3 · Branch 3: 1 · Branch 4: 1 · Secret Branch 5 (pyrefly maze): 1",
     "chestItems": [
-      "Branch 1 (on slight rise): Rememb Herb ×2",
-      "Branch 2 (upper-left path): Phoenix Down",
-      "Branch 2 (behind Sizzle brush): Thunder Seed",
-      "Branch 3 (upper clearing): Gold Hourglass ×3",
-      "Branch 3 (on branch near Murkrift): Wobblestopper ×2",
-      "Branch 4 (right fork diversion): Remedy",
-      "Branch 4 (left path dead end): HP+ Seed",
+      "Branch 1 (small central alcove): Rememb Herb ×2",
+      "Branch 1 (NW alcove before NE exit): Phoenix Down",
+      "Branch 2 (west of entrance behind Sizzle vines): Thunder Seed",
+      "Branch 2 (NE side path): Gold Hourglass ×3",
+      "Branch 2 (slightly south of NW Sharqual Murkrift): Wobblestopper ×2",
+      "Branch 3 (SE fork at final NE divergence): Remedy",
+      "Branch 4 (west dead end from central platform): HP+ Seed",
       "Secret Branch 5 (pyrefly maze, behind Magic Jar): Girl’s Diary, Entry 2"
     ],
     "puzzleSolution": [
@@ -1434,19 +1433,18 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "mimicCount": 0,
     "supportRequired": [
       "Sizzle",
-      "Smash",
-      "Flutter"
+      "Smash"
     ],
-    "subAreaBreakdown": "Slip 1: 2 · Slip 2: 2 · Slip 3: 2 · Secret Slip (11 Wt / 100 Earth switch): 1 · Slip 4: 1",
+    "subAreaBreakdown": "Slip 1: 3 · Slip 2: 3 · Slip 3 Form 2 (post-switch): 1 · Slip 4: 1 · Secret Slip: 0 (Holy Dragon)",
     "chestItems": [
-      "Slip 1 (right through Sizzle ice blocks): Phoenix Down ×2",
-      "Slip 1 (ice-slide puzzle to encased chest): Potion ×3",
-      "Slip 2 (down slope platform): Blizzard Seed",
-      "Slip 2 (down slope behind Sizzle block): Wobblestopper ×3",
-      "Slip 3 (down-left ice block): Defense+ Mirajewel",
-      "Slip 3 (outer route): Squishsparkly",
-      "Secret Slip (past 11 Wt / 100 Earth switch & Holy Dragon): Elixir",
-      "Slip 4 (down-right path from previous platform): Ether ×3"
+      "Slip 1 (behind second Sizzle ice blocks): Phoenix Down ×2",
+      "Slip 1 (encased Sizzle chest inside ice puzzle): Potion ×3",
+      "Slip 1 (south platform of ice puzzle): Blizzard Seed",
+      "Slip 2 (north of first Sizzle block): Wobblestopper ×3",
+      "Slip 2 (encased Sizzle chest inside ice puzzle): Defense+ Mirajewel",
+      "Slip 2 (outer loop just before Gimme Golem): Squishsparkly",
+      "Slip 3 Form 2 (encased Sizzle chest after 11 Wt / 100 Earth switch): Elixir",
+      "Slip 4 (right of Grandfenrir arena): Ether ×3"
     ],
     "puzzleSolution": [
       {
@@ -1480,8 +1478,8 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
         "steps": [
           "From the newly created Form 2 platform to the bottom platform: Down → Left → Down → Right.",
           "From the bottom platform to the Sizzle chest (Elixir): Up → Right → Up → Right → Up, then Sizzle the chest.",
-          "From the Elixir chest to the exit: Left → Up → Right → Up.",
-          "Secret Slip (NE of Slip 3): Hosts Holy Dragon (return around Lv. 30+ with Light attacks for Prismtunity and high Light Resistance)."
+          "From the Elixir chest to the Slip 4 exit: Left → Up → Right → Up.",
+          "To Secret Slip (NW exit of Slip 3) from the collapsed center platform: Down → Left → Up → Left → Up → Right → Up → Left → Up → Right → Up → Right → Up → Right → Up → Left → Down → Left. Hosts Holy Dragon ×2 (return Lv. 20–30+ with Light attacks like Banish for Prismtunity and Dark attacks to finish the second)."
         ]
       }
     ],
@@ -1689,12 +1687,12 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "supportRequired": [
       "Chill"
     ],
-    "subAreaBreakdown": "Fen 1: 1 · Fen 2: 2 · Secret Fen (14 Wt / 25 Water switch): 1",
+    "subAreaBreakdown": "Fen 1: 0 · Fen 2: 3 · Fen 3 (own Chill required): 1 · Secret Fen (14 Wt / 25 Water switch): 0",
     "chestItems": [
-      "Fen 1 (left around circular pool): Chimeric Wing ×4",
-      "Fen 2 (across water crossing): Aero Seed",
-      "Fen 2 (south past ambush): Remedy",
-      "Secret Fen (across bridge / past 14 Wt / 25 Water switch): Remedy ×2"
+      "Fen 2 (west swamp ambush before first Chill bridge): Chimeric Wing ×4",
+      "Fen 2 (small island past east Chill bridge): Aero Seed",
+      "Fen 2 (west of Save Crystal beside 14 Wt / 25 Water switch): Remedy",
+      "Fen 3 (west Chill bridge after Snow departs): Remedy ×2"
     ],
     "puzzleSolution": [
       {
@@ -1779,56 +1777,55 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "mimicCount": 0,
     "supportRequired": [
       "Zap",
-      "Smash",
       "Flutter"
     ],
-    "subAreaBreakdown": "Ophian 1: 4 · Ophian 2: 4 · Ophian 3: 4 · Ophian 4: 3 · Secret Ophian (eastern Flutter gap): 2",
+    "subAreaBreakdown": "Ophion 1: 0 (cell/shop) · Ophion 2: 5 · Ophion 3: 5 · Ophion 4: 3 · Ophion 5: 2 · Secret Ophion (eastern Flutter gap): 2",
     "chestItems": [
-      "Ophian 1 (down stairs, left): Potion ×9",
-      "Ophian 1 (right behind Zap barrier): Hi-Potion ×2",
-      "Ophian 1 (right behind Zap barrier): Electro Marble ×3",
-      "Ophian 1 (past patrol behind second Zap barrier): Potion ×9",
-      "Ophian 2 (left gangway past stairs): Eldbox",
-      "Ophian 2 (along gangway): Hi-Potion ×2",
-      "Ophian 2 (along gangway): Phoenix Down ×2",
-      "Ophian 2 (down stairs behind Zap barrier): Phoenix Down ×5",
-      "Ophian 3 (immediately past staircase): Eldbox",
-      "Ophian 3 (left of staircase): Wobblestopper ×3",
-      "Ophian 3 (right behind Zap barrier): Lightning Marble",
-      "Ophian 3 (around past stairs): Eldbox",
-      "Ophian 4 (starting outer gangway): Turbo Ether ×2",
-      "Ophian 4 (inner gangway around central structure): Lightning Spellstone ×2",
-      "Ophian 4 (upper chamber): Turbo Ether ×2",
-      "Secret Ophian (eastern Flutter ledge chamber): Occult Fan, Issue 4",
-      "Secret Ophian (eastern Flutter ledge chamber): Girl’s Diary, Entry 5"
+      "Ophion 2 (middle floor under stairs): Potion ×9",
+      "Ophion 2 (middle floor west behind Zap force field): Hi-Potion ×2",
+      "Ophion 2 (middle floor west behind Zap force field): Electro Marble ×3",
+      "Ophion 2 (bottom floor west past patrol & second Zap force field): Potion ×9",
+      "Ophion 2 (bottom floor east before stairs): Eldbox",
+      "Ophion 3 (top floor west walkway past trash bin): Hi-Potion ×2",
+      "Ophion 3 (top floor west walkway past trash bin): Phoenix Down ×2",
+      "Ophion 3 (middle floor NE stairs behind Zap force field): Phoenix Down ×5",
+      "Ophion 3 (bottom floor behind NW stairs): Eldbox",
+      "Ophion 3 (bottom floor south of NW stairs): Wobblestopper ×3",
+      "Ophion 4 (top floor NW under stairs behind Zap force field): Lightning Marble",
+      "Ophion 4 (top floor past descending stairs): Eldbox",
+      "Ophion 4 (bottom floor across eastern Flutter gap, outside Secret Ophion): Turbo Ether ×2",
+      "Ophion 5 (inner circle behind Mako Reactor 0 entrance): Lightning Spellstone ×2",
+      "Ophion 5 (outer circular gangway): Turbo Ether ×2",
+      "Secret Ophion (eastern Flutter ledge chamber): Occult Fan, Issue 4",
+      "Secret Ophion (eastern Flutter ledge chamber): Girl’s Diary, Entry 5"
     ],
     "puzzleSolution": [
       {
-        "heading": "Prison Stealth Rules & Ophian 1 Setup",
+        "heading": "Prison Stealth Rules & Ophion 1–2 Setup",
         "steps": [
-          "There are NO random encounters in Underground Prison — battles trigger only if you step into a patrolling Searcher’s vision cone (stock curatives from the Man in Rags before leaving the cell).",
-          "Ophian 1: Lose the forced circular-room battle to machines; Squall rescues the twins and grants Eldbox + Magitek Armor.",
-          "Wrap around to the east descending stairs and imprism the Searcher in the forced ambush to unlock Zap for disabling prison force fields."
+          "There are NO random encounters in Underground Prison — battles trigger only if you step into a patrolling Searcher’s vision cone. Stock curatives from the Man in Rags inside Ophion 1 (starting cell, 0 chests) before leaving.",
+          "Ophion 2 Top Floor: Lose the forced circular-room battle to machines; Squall rescues the twins and grants Eldbox + Magitek Armor.",
+          "Wrap around to Ophion 2’s east descending stairs and imprism the Searcher in the forced ambush to unlock Zap for disabling prison force fields."
         ]
       },
       {
-        "heading": "Ophian 2–4 — Zap Force Fields & Trash Bin Stealth",
+        "heading": "Ophion 2–4 — Zap Force Fields & Trash Bin Stealth",
         "steps": [
-          "Ophian 2: Loot Potion ×9 under the stairs, Zap the west force field for Hi-Potion ×2 and Electro Marble ×3, loot Potion ×9 past the west patrol, then grab the Eldbox east before descending.",
-          "Ophian 3: Go beneath the stairs to the west circle and hide inside the trash bin until the patrolling Searcher passes; loot Hi-Potion ×2 and Phoenix Down ×2 west, Zap the NE force field for Phoenix Down ×5, then descend the NW stairs for Eldbox (behind stairs) and Wobblestopper ×3 (south).",
-          "Ophian 4: Zap the NW force field under the stairs for Lightning Marble, run past the descending stairs for an Eldbox, then head down to the Save Crystal and defeat Death Machine with Electro/Lightning Marbles."
+          "Ophion 2 (5 chests): Loot Potion ×9 under the stairs, Zap the west force field for Hi-Potion ×2 and Electro Marble ×3, descend to the bottom floor to pass the west patrol & second Zap force field for Potion ×9, then grab the Eldbox east before descending.",
+          "Ophion 3 (5 chests): Go beneath the stairs to the west circle and hide inside the trash bin until the patrolling Searcher passes; loot Hi-Potion ×2 and Phoenix Down ×2 west, Zap the NE force field for Phoenix Down ×5, then descend the NW stairs for Eldbox (behind stairs) and Wobblestopper ×3 (south).",
+          "Ophion 4 (3 chests): Zap the NW force field under the stairs for Lightning Marble, run past the descending stairs for an Eldbox, then head down to the Save Crystal and defeat Death Machine with Electro/Lightning Marbles (3rd chest sits across the eastern Flutter gap once Mirage powers return)."
         ]
       },
       {
-        "heading": "Secret Ophian — Flutter Gap & Mist Dragon",
+        "heading": "Ophion 5 & Secret Ophion — Flutter Gap & Mist Dragon",
         "steps": [
-          "Return after regaining Mirage powers in Chapter 15 (check Ophian 5 before entering Mako Reactor 0 for Lightning Spellstone ×2 and Turbo Ether ×2).",
-          "At Ophian 4 near the Save Crystal, use Flutter across the eastern gap, open the Turbo Ether ×2 chest outside, and step inside Secret Ophian for Occult Fan, Issue 4 and Girl’s Diary, Entry 5.",
-          "Mist Dragon ×2 (Lv. 30–35+): Throw a max-heal item (X-Potion, Mega-Potion, or Elixir) at one Mist Dragon to trigger its Prismtunity and imprism it immediately, then defeat the second with Wind magic."
+          "Ophion 5 (2 chests): After regaining Mirage powers at the start of Chapter 15, loot Lightning Spellstone ×2 (inner circle behind Mako Reactor 0’s door) and Turbo Ether ×2 (outer circle) before entering the reactor.",
+          "Secret Ophion (2 chests): Backtrack to Ophion 4’s Save Crystal, use Flutter across the eastern gap, open the Ophion 4 Turbo Ether ×2 chest outside the doorway, and step inside Secret Ophion for Occult Fan, Issue 4 and Girl’s Diary, Entry 5.",
+          "Mist Dragon ×2 (Lv. 30–35+): Throw a max-heal item (X-Potion, Mega-Potion, or Elixir) at one Mist Dragon to trigger its Prismtunity and imprism it immediately, then defeat the second with Wind magic (avoid basic attacks due to Evade & Counter)."
         ]
       }
     ],
-    "notoriousChests": "Use Zap (imprism Searcher on Ophian 1) for every force-field chest, hide in Ophian 3’s west trash bin to dodge patrols, and return with Flutter on Ophian 4’s eastern ledge for Secret Ophian (Mist Dragon + final 2 chests).",
+    "notoriousChests": "Use Zap (imprism Searcher on Ophion 2) for every force-field chest, hide in Ophion 3’s west trash bin to dodge patrols, sweep both Ophion 5 chests in Ch. 15, and Flutter across Ophion 4’s eastern gap for Turbo Ether ×2 + Secret Ophion (Mist Dragon & final 2 chests).",
     "revisitNote": "Revisit anytime once Lann and Reynn regain Prism Cases.",
     "tags": [
       "base"
@@ -1846,32 +1843,33 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Zap",
       "Flutter"
     ],
-    "subAreaBreakdown": "Sector 1: 2 · Sector 2: 2 (incl. 1 Mimic Jackpot) · Sector 3: 2 (incl. 1 Mimic Jackpot) · Sector 4: 2 · Secret Sector: 1",
+    "subAreaBreakdown": "Sector 1: 3 · Sector 2: 2 (incl. 1 Mimic Jackpot) · Sector 3: 0 (catwalk/boss crystal) · Sector 4: 4 (incl. 1 Mimic Jackpot) · Secret Sector (Sector 6): 0",
     "chestItems": [
-      "Sector 1 (down right staircase): Wobblestopper ×2",
-      "Sector 1 (down right staircase): Tranquilizer ×2",
-      "Sector 2 (down-right platform — Mimic encounter): Mimic Jackpot (counts!)",
-      "Sector 2 (across pipe): Lightning Spellstone ×2",
-      "Sector 3 (main platform): Dazzledisk",
-      "Sector 3 (right platform — Mimic encounter): Mimic Jackpot (counts!)",
-      "Sector 4 (up stairs): Shell Stone ×2",
-      "Sector 4 (left along newly opened pipe): Phoenix Pinion ×2",
-      "Secret Sector (bottom-left pipe): Hi-Ether ×2"
+      "Sector 1 (down right-hand stairs): Wobblestopper ×2",
+      "Sector 1 (down right-hand stairs, obscured behind locked gate): Tranquilizer ×2",
+      "Sector 1 (newly opened north pipe during meltdown escape): Phoenix Pinion ×2",
+      "Sector 2 (under right stairs off pipe — Mimic encounter): Mimic Jackpot (counts!)",
+      "Sector 2 (far end of pipe via Flutter): Lightning Spellstone ×2",
+      "Sector 4 (behind Lv. 35 Mythril Giant Murkrift): Dazzledisk",
+      "Sector 4 (foreground right of staircase base — Mimic encounter): Mimic Jackpot (counts!)",
+      "Sector 4 (up newly opened east stairs): Shell Stone ×2",
+      "Sector 4 (bottom-left pipe along green-lit meltdown path): Hi-Ether ×2"
     ],
     "puzzleSolution": [
       {
         "heading": "Sectors 1 & 2 — Generator Terminal Sequences",
         "steps": [
           "Bring both Zap (Searcher / Zapt) and Flutter (Floating Eye / Moogle).",
-          "Sector 1: Zap the labeled terminals in order Left (1) → Right (2), then Zap the center main generator to unlock the NW door.",
-          "Sector 2: Drop onto the pipe walkway — under the right stairs hides a Mimic Jackpot (counts toward 253 chests!), and Flutter at the far end reaches Lightning Spellstone ×2.",
-          "Sector 2 Puzzle (bottom floor, following the power cables): Zap Left → Middle → Right (labeled 3), then activate the main generator to open the door."
+          "Sector 1: Go down the right-hand stairs for Wobblestopper ×2 and Tranquilizer ×2 (obscured behind the locked gate). Back upstairs, Zap the labeled terminals Left (1) → Right (2), then Zap the center main generator to unlock the NW door.",
+          "Sector 2: Drop onto the pipe walkway — under the right stairs hides Mimic Jackpot #1 (counts toward 253 chests!), and Flutter at the far end reaches Lightning Spellstone ×2.",
+          "Sector 2 Puzzle (bottom floor, following the power cables): Zap Left → Middle → Right (labeled 3), then activate the main generator to open the door across Sector 3’s catwalk into Sector 4."
         ]
       },
       {
-        "heading": "Sector 4 — Dazzledisk Murkrift & Four-Terminal Order",
+        "heading": "Sector 4 — Dazzledisk Murkrift, Mimic #2 & Four-Terminal Order",
         "steps": [
           "Optional Lv. 35 Mythril Giant ×3 Murkrift (base of Sector 4 stairs, left): Weak to Thunder (Lightning Spellstones deal ~4,500 damage each). Defeating it unlocks the Dazzledisk chest needed for Secret Sector.",
+          "Right of the staircase base in the foreground sits Mimic Jackpot #2 — open and defeat/imprism it so it counts toward 253 chests.",
           "Sector 4 Four-Terminal Puzzle (EXACT ORDER — note terminal 3 is hidden west of terminal 1): Zap South (1) → East → West (3) → North, then activate the main generator.",
           "Climb the newly opened east stairs (Shell Stone ×2) to the upper Save Crystal."
         ]
@@ -1880,7 +1878,7 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
         "heading": "15:00 Meltdown Escape — Choose the Sector 4 East Switch!",
         "warning": "Game Over if the 15:00 timer expires! Stopping the meltdown at the Sector 3 Save Crystal switch instead of Sector 4 forces you to REDO the entire meltdown run later when revisiting for Secret Sector.",
         "steps": [
-          "Save at the upper crystal, examine the generator to start the 15:00 countdown, and exit into Sector 1’s northeast doorway (loot Wobblestopper ×2, Tranquilizer ×2, and Phoenix Pinion ×2 on the north pipe).",
+          "Save at the upper crystal, examine the generator to start the 15:00 countdown, and exit into Sector 1’s newly opened northeast path (loot Phoenix Pinion ×2 on the north pipe, plus Wobblestopper ×2 / Tranquilizer ×2 if skipped earlier).",
           "Sprint straight through Sector 1 → Sector 2 → Sector 3 catwalk → Sector 4 green-lit path (loot Hi-Ether ×2 along the bottom-left pipe).",
           "RECOMMENDED — Sector 4 East Deactivation Switch: Hand the Dazzledisk to the eastern Gimme Golem, toggle the switch behind it to shut off the meltdown permanently, and unlock Secret Sector (Gigantuar + Gigantrot; return Lv. 60–65 with Haste for Gigantrot and Cross Slash / Helldiver criticals for Gigantuar).",
           "Only after disabling the meltdown in Sector 4 (or if skipping Dazzledisk for now), follow the ground cables to Sector 3’s Save Crystal switch and boss room."
@@ -1966,30 +1964,29 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "mimicCount": 0,
     "supportRequired": [
       "Zap",
-      "Sizzle",
       "Smash"
     ],
-    "subAreaBreakdown": "Necropolis 1: 4 · Necropolis 2: 3 · Necropolis 3: 4 · Necropolis 4: 3 · Necropolis 5: 3 · Secret Necropolis: 2",
+    "subAreaBreakdown": "Necropolis 1: 4 · Necropolis 2: 3 · Necropolis 3: 4 · Necropolis 4: 3 · Necropolis 5: 5 · Secret Necropolis: 0 (5 Murkrifts)",
     "chestItems": [
       "Necropolis 1 (through open container tunnel, right): Hi-Ether ×3",
-      "Necropolis 1 (winding ramps): Agility+ Mirajewel",
-      "Necropolis 1 (along railcar roofs): Phoenix Pinion ×2",
-      "Necropolis 1 (hidden behind left green container): Remedy ×3",
-      "Necropolis 2 (far right): Remedy ×2",
-      "Necropolis 2 (up long railcar bridge): Phoenix Pinion ×2",
-      "Necropolis 2 (left platform): Ether ×4",
-      "Necropolis 3 (up girder bridge, second platform): Hi-Potion ×4",
-      "Necropolis 3 (up girder bridge, second platform): Eye Drops ×3",
+      "Necropolis 1 (NW upper car via NE ramp): Agility+ Mirajewel",
+      "Necropolis 1 (SE upper railcars past Smash rubble): Phoenix Pinion ×2",
+      "Necropolis 1 (obscured immediately left of SE ramp): Remedy ×3",
+      "Necropolis 2 (right beam near second Zap panel): Remedy ×2",
+      "Necropolis 2 (north across Zap train-car bridge): Phoenix Pinion ×2",
+      "Necropolis 2 (NE construction beam): Ether ×4",
+      "Necropolis 3 (east girder bridge): Hi-Potion ×4",
+      "Necropolis 3 (east girder bridge): Eye Drops ×3",
       "Necropolis 3 (central platform): Wearwheel",
       "Necropolis 3 (central platform): Dark Resistance+ Seed",
-      "Necropolis 4 (down path): Remedy ×2",
-      "Necropolis 4 (down diversion off left girder): Phoenix Down ×3",
-      "Necropolis 4 (behind Zap machine path): Phoenix Pinion ×3",
-      "Necropolis 5 (down ramp, right and down): Mega Phoenix",
-      "Necropolis 5 (upper path): Megalixir",
-      "Necropolis 5 (down-left from save point): Wearwheel",
-      "Secret Necropolis (descend ramp, left railcar): Phoenix Down ×2",
-      "Secret Necropolis (down along two railcars): Magic+ Seed"
+      "Necropolis 4 (south branch past 3 bridges): Remedy ×2",
+      "Necropolis 4 (SE beam off NE ramp): Phoenix Down ×3",
+      "Necropolis 4 (SW bridge after 1st Zap of top panel): Phoenix Pinion ×3",
+      "Necropolis 5 (inside left storage container): Megalixir",
+      "Necropolis 5 (west of Save Crystal): Wearwheel",
+      "Necropolis 5 (start-area car hoisted by west ramp Zap panel): Mega Phoenix",
+      "Necropolis 5 (northern upper railcars past Gimme Golem): Phoenix Down ×2",
+      "Necropolis 5 (northern upper railcars past Gimme Golem): Magic+ Seed"
     ],
     "puzzleSolution": [
       {
@@ -2024,7 +2021,7 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
         ]
       }
     ],
-    "notoriousChests": "Operate Zap cranes systematically (remember Necropolis 4’s top panel must be Zapped twice); press the 11 Wt / 100 Thunder switch in Necropolis 5 for Secret Necropolis (2 chests + 5 Murkrifts).",
+    "notoriousChests": "Operate Zap cranes systematically (remember Necropolis 4’s top panel must be Zapped twice, and Necropolis 5’s final 2 chests sit on the northern upper railcars past the Gimme Golem); press the 11 Wt / 100 Thunder switch in Necropolis 5 for Secret Necropolis (5 Murkrifts).",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
       "base"
@@ -2176,18 +2173,18 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Smash",
       "Flutter"
     ],
-    "subAreaBreakdown": "1F–6F: 10 (incl. 9 Wt/75 Wind on 3F & 10 Wt/75 Earth on 5F; Ground Floor Secret Basement unlocks past Clearcryst Gimme Golem)",
+    "subAreaBreakdown": "1F: 2 · 2F: 2 · 3F (9 Wt / 75 Wind switch): 2 · 4F: 2 · 5F (10 Wt / 75 Earth switch): 2 · 6F–7F & Secret Respite: 0",
     "chestItems": [
-      "1F–2F (first crossing): X-Potion",
-      "2F (behind Smash broken masonry): Hi-Ether ×3",
-      "3F (past Kuza Beast / 9 Wt / 75 Wind switch): Phoenix Pinion ×3",
-      "3F–4F (across bridge): Remedy+",
-      "4F (orange crystal warp platform): Mega Phoenix",
-      "4F (top platform): Wobblestopper ×3",
-      "5F (across landing bridge): Remedy ×3",
-      "5F (behind Smash fallen masonry / 10 Wt / 75 Earth switch): Elixir",
-      "6F (across bridge, down to Flutter point): Lightning Spellstone",
-      "6F (across bridge, down to Flutter point): Ice Spellstone"
+      "1F (south bridge, Flutter west): X-Potion",
+      "1F (Level 4 SW past Green Crystal, behind Smash masonry): Hi-Ether ×3",
+      "2F (south, guarded by optional Kuza Beast / Clearcryst 1/4): Phoenix Pinion ×3",
+      "2F (bridge past SE Flutter warp crystal): Remedy+",
+      "3F (eastern platform past 9 Wt / 75 Wind switch & Orange Crystal): Mega Phoenix",
+      "3F (top platform past spiral stairs & Flutter): Wobblestopper ×3",
+      "4F (entry bridge before east Blue Crystal): Remedy ×3",
+      "4F (upper level past east Red Crystal, behind Smash masonry): Elixir",
+      "5F (south bridge, Flutter SW): Lightning Spellstone",
+      "5F (south bridge, Flutter SW): Ice Spellstone"
     ],
     "puzzleSolution": [
       {
@@ -2237,13 +2234,13 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chapterRange": "Chapter 21",
     "chestCount": 5,
     "mimicCount": 0,
-    "subAreaBreakdown": "Ascent 2: 2 · Ascent 4: 1 · Final Ascent: 2",
+    "subAreaBreakdown": "Ascent 2: 1 · Ascent 4: 1 · Ascent 6 (Final Ascent): 3 · Secret Ascent: 0 (Paleberry King)",
     "chestItems": [
-      "Ascent 2 (left around first link, then right): Mega-Potion",
-      "Ascent 2 (far left side of link): Mega Phoenix",
-      "Ascent 4 (teleporter exit): Mega-Ether",
-      "Final Ascent (up right side of first link and around): Remedy+",
-      "Final Ascent (short distance south of teleporter exit): Elixir"
+      "Ascent 2 (left around link 1, then right): Mega-Potion",
+      "Ascent 4 (link 1 left Touch Pad, wrap left): Mega Phoenix",
+      "Ascent 6 / Final Ascent (entry Touch Pad): Mega-Ether",
+      "Ascent 6 / Final Ascent (link 1 right side and around): Remedy+",
+      "Ascent 6 / Final Ascent (link 2 left Touch Pad, short dip south): Elixir"
     ],
     "puzzleSolution": [
       {
@@ -2791,11 +2788,11 @@ export const SECRET_AREAS: SecretAreaEntry[] = [
     "id": "sec-01",
     "number": 1,
     "dungeon": "The Nether Nebula",
-    "secretAreaName": "Cavern 4 (Secret Cavern)",
-    "unlockMethod": "Take the southern path in Cavern 3 after clearing rubble and gliding the gap.",
-    "requiredSupportOrSwitch": "Smash + Flutter (plus Sizzle for ice walls)",
-    "notableRewards": "Wild Fritt, Bablizz & Zapt (the two unchosen starters!) + 2 chests",
-    "chestCount": 2,
+    "secretAreaName": "Secret Cavern (South Branch off Cavern 4)",
+    "unlockMethod": "Take the boulder-blocked southern side branch in Cavern 4 (near the Save Crystal), Smash the rubble, and Flutter across the gap.",
+    "requiredSupportOrSwitch": "Smash + Flutter",
+    "notableRewards": "Wild Fritt, Bablizz & Zapt (the two unchosen starters!) + 3 chests (Mega-Potion, Mega-Ether ×2, Mega Phoenix ×2)",
+    "chestCount": 3,
     "tags": [
       "base"
     ]
@@ -2830,11 +2827,11 @@ export const SECRET_AREAS: SecretAreaEntry[] = [
     "id": "sec-04",
     "number": 4,
     "dungeon": "Icicle Ridge",
-    "secretAreaName": "Secret Slip (Northeast of Slip 3)",
-    "unlockMethod": "Activate the Puzzle Switch in Slip 3 to raise the ice bridge northeast.",
-    "requiredSupportOrSwitch": "Puzzle Switch: Weight 11+ & Earth Resistance 100+",
-    "notableRewards": "Holy Dragon encounter/Memento + 1 chest",
-    "chestCount": 1,
+    "secretAreaName": "Secret Slip (Northwest of Slip 3)",
+    "unlockMethod": "Smash the boulder and activate the Slip 3 Puzzle Switch (permanently transforms Slip 3 into Form 2) so you can slide to the northwest exit.",
+    "requiredSupportOrSwitch": "Smash + Puzzle Switch: Weight 11+ & Earth Resistance 100+",
+    "notableRewards": "Holy Dragon ×2 encounter/Memento (return Lv. 20–30+; Light attacks for Prismtunity; note the Elixir chest sits on Slip 3 Form 2)",
+    "chestCount": 0,
     "tags": [
       "base"
     ]
@@ -2884,10 +2881,10 @@ export const SECRET_AREAS: SecretAreaEntry[] = [
     "number": 8,
     "dungeon": "The Windswept Mire",
     "secretAreaName": "Secret Fen (Off Fen 2)",
-    "unlockMethod": "Step onto the Puzzle Switch in Fen 2 with a heavy Water-resistant stack.",
+    "unlockMethod": "Step onto the Puzzle Switch west of Fen 2’s Save Crystal with a heavy Water-resistant stack.",
     "requiredSupportOrSwitch": "Puzzle Switch: Weight 14+ & Water Resistance 25+",
-    "notableRewards": "Flan Princess & Malboro Menace encounters/Mementos + 1 chest",
-    "chestCount": 1,
+    "notableRewards": "Flan Princess & Malboro Menace encounters/Mementos (return Lv. 40–45; note Fen 3 holds the final Remedy ×2 chest)",
+    "chestCount": 0,
     "tags": [
       "base"
     ]
@@ -2909,10 +2906,10 @@ export const SECRET_AREAS: SecretAreaEntry[] = [
     "id": "sec-10",
     "number": 10,
     "dungeon": "Underground Prison",
-    "secretAreaName": "Secret Ophian (East of Ophian 4)",
-    "unlockMethod": "Glide across the eastern gap in Ophian 4.",
+    "secretAreaName": "Secret Ophion (East of Ophion 4)",
+    "unlockMethod": "Glide across the eastern gap on Ophion 4’s bottom floor (near the Save Crystal) after regaining Mirage powers in Chapter 15.",
     "requiredSupportOrSwitch": "Flutter",
-    "notableRewards": "Mist Dragon encounter/Memento + 2 chests",
+    "notableRewards": "Mist Dragon ×2 encounter/Memento + 2 chests (Occult Fan, Issue 4 & Girl’s Diary, Entry 5)",
     "chestCount": 2,
     "tags": [
       "base"
@@ -2922,11 +2919,11 @@ export const SECRET_AREAS: SecretAreaEntry[] = [
     "id": "sec-11",
     "number": 11,
     "dungeon": "Mako Reactor 0",
-    "secretAreaName": "Secret Sector (Off Sector 4)",
-    "unlockMethod": "Give the Gimme Golem its requested item in Sector 4 and reach the door before the timer expires.",
-    "requiredSupportOrSwitch": "Gimme Golem item + timed switch run",
-    "notableRewards": "Gigantuar & Gigantrot encounters/Mementos + 1 chest",
-    "chestCount": 1,
+    "secretAreaName": "Secret Sector / Sector 6 (East of Sector 4)",
+    "unlockMethod": "Loot Dazzledisk behind Sector 4’s Mythril Giant Murkrift, trigger the 15:00 meltdown, appease Sector 4’s eastern Gimme Golem, and toggle its permanent deactivation switch.",
+    "requiredSupportOrSwitch": "Dazzledisk (Sector 4 Murkrift) + 15:00 meltdown run",
+    "notableRewards": "Gigantuar & Gigantrot encounters/Mementos (return Lv. 60–65; Treasure Hunter Mirajewel on Gigantuar’s board)",
+    "chestCount": 0,
     "tags": [
       "base"
     ]
@@ -2949,10 +2946,10 @@ export const SECRET_AREAS: SecretAreaEntry[] = [
     "number": 13,
     "dungeon": "The Train Graveyard",
     "secretAreaName": "Secret Necropolis (Southeast of Necropolis 5)",
-    "unlockMethod": "Activate the Thunder Puzzle Switch in Necropolis 5.",
+    "unlockMethod": "Activate the Thunder Puzzle Switch in the southeast corner of Necropolis 5.",
     "requiredSupportOrSwitch": "Puzzle Switch: Weight 11+ & Thunder Resistance 100+",
-    "notableRewards": "5 Murkrifts (Manticore, Korrigan, Reaver Mu, Red Cap → Nightmare) + 2 chests",
-    "chestCount": 2,
+    "notableRewards": "5 Murkrifts (Manticore, Korrigan, Reaver Mu, Red Cap → single-attempt Nightmare; 0 chests)",
+    "chestCount": 0,
     "tags": [
       "base"
     ]
@@ -3052,7 +3049,7 @@ export const PUZZLE_SWITCHES: PuzzleSwitchEntry[] = [
     "minWeight": 11,
     "element": "Earth",
     "minResistance": 100,
-    "unlocks": "Permanently shifts Slip 3 to Form 2 (irreversible!) and unlocks the Elixir chest + NE Secret Slip (Holy Dragon).",
+    "unlocks": "Permanently shifts Slip 3 to Form 2 (irreversible!) and unlocks the Elixir chest + NW Secret Slip (Holy Dragon ×2).",
     "recommendedMirages": "Copper Gnome + Mandragora + any L Mirage (0+ Earth Res); Smash required (Mythril Giant / Sky Dragon)",
     "routeNote": "From Slip 3’s upper Save Crystal platform, slide Down → Left → Down → Left → Down → Left, climb up, and Smash the boulder.",
     "tags": [
@@ -3152,7 +3149,7 @@ export const PUZZLE_SWITCHES: PuzzleSwitchEntry[] = [
     "minWeight": 11,
     "element": "Thunder",
     "minResistance": 100,
-    "unlocks": "Opens Secret Necropolis (4 outer Murkrifts → 5th Nightmare Murkrift + 2 chests).",
+    "unlocks": "Opens Secret Necropolis (4 outer Murkrifts → 5th Nightmare Murkrift).",
     "recommendedMirages": "Zapt + Zaphr / Right Claw / Kuza Kit / Magic Jar + Jiant twin",
     "routeNote": "Southeast corner of Necropolis 5 past the Save Crystal.",
     "tags": [

@@ -19,6 +19,7 @@ import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText } from '../../lib/spoiler';
 import type { ColiseumBoutEntry } from '../../types/guide';
 import { StarlightPrismProgress } from '../svg/StarlightPrismProgress';
+import { ColiseumArenaIcon } from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import {
@@ -197,8 +198,11 @@ export function ArenaAndMinigamesView({
   return (
     <div className="space-y-6">
       {/* Header & Tabs */}
-      <section className="woff-folio woff-gilt-rule p-5">
-        <span className="woff-chapter-ribbon mb-1.5">Champion Summons &amp; Arena</span>
+      <section className="woff-storybook-plaque p-5 sm:p-6">
+        <span className="woff-chapter-ribbon mb-1.5">
+          <ColiseumArenaIcon className="h-4 w-4 shrink-0" />
+          <span>Champion Summons &amp; Arena</span>
+        </span>
         <h2 className="font-storybook text-2xl font-bold text-[var(--text-primary)]">
           Champions, Coliseum &amp; Minigames
         </h2>
