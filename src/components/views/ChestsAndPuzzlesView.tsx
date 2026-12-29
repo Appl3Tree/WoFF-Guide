@@ -58,7 +58,7 @@ export function ChestsAndPuzzlesView({
   onConsumeNav,
   onNavigateToTarget,
 }: ChestsAndPuzzlesViewProps) {
-  const { state, isChecked, toggleChecked, setHideCompleted } = useGuideProgress();
+  const { state, playstyle, isChecked, toggleChecked, setHideCompleted } = useGuideProgress();
   const spoilerSafe = state.preferences.spoilerSafe;
   const hideCompleted = state.preferences.hideCompleted;
 
@@ -74,8 +74,8 @@ export function ChestsAndPuzzlesView({
   const [minWeightFilter, setMinWeightFilter] = useState<'All' | '10+' | '14+'>('All');
 
   const summary = useMemo(
-    () => getProgressSummary(state.checked, state.preferences.platform),
-    [state.checked, state.preferences.platform],
+    () => getProgressSummary(state.checked, state.preferences.platform, playstyle),
+    [state.checked, state.preferences.platform, playstyle],
   );
 
   useEffect(() => {

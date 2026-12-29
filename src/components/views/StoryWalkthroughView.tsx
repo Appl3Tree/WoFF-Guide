@@ -1,13 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
   Award,
   Bookmark,
+  CheckCircle2,
   ChevronDown,
   Compass,
   Eye,
   EyeOff,
+  Focus,
   Gamepad2,
+  Smartphone,
   Sparkles,
   Swords,
 } from 'lucide-react';
@@ -16,12 +21,36 @@ import {
   MirageTotemIcon,
   TreasureChestIcon,
 } from '../ui/GameIcons';
+import {
+  getPlaystyleStepIds,
+  getPlaystyleTrackableSet,
+  isStepInPlaystyle,
+  STORY_WATCHPOINT_IDS,
+} from '../../data/progressIds';
+import { getProgressLabel } from '../../data/progressLabels';
 import { STORY_WALKTHROUGH } from '../../data/storyWalkthrough';
+import { PRE_CUTOFF_GATES } from '../../data/volumeMeta';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { useWakeLock } from '../../hooks/useWakeLock';
+import {
+  evaluatePreCutoffGate,
+  getNextUncheckedCutoff,
+  RECOVERY_BADGE_META,
+  resolveCurrentStepId,
+  type EvaluatedPreCutoffGate,
+} from '../../lib/companion';
 import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
 import { ALL_SCOPES, parseRouteBookmark } from '../../lib/storage';
-import type { GuidePlatform, ScopeTag, WalkthroughStep } from '../../types/guide';
+import type {
+  GuidePlatform,
+  PlaystyleMode,
+  ScopeTag,
+  WalkthroughStep,
+} from '../../types/guide';
 import { StarlightPrismProgress } from '../svg/StarlightPrismProgress';
+import { BossQuickCard } from '../ui/BossQuickCard';
+import { PlaystyleModeSelector } from '../ui/PlaystyleModeSelector';
+import { PreCutoffGateCard } from '../ui/PreCutoffGateCard';
 import { ScopeFilterBar } from '../ui/scopeFilter';
 import { matchesScope } from '../ui/scopeUtils';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
@@ -54,6 +83,8 @@ import {
   MurkriftDossierBody,
   PuzzleSwitchDossierBody,
   SecretAreaDossierBody,
+  WalkthroughFieldNotesBody,
+  WalkthroughShopUnlockDossier,
 } from './entryBodies';
 
 interface StoryWalkthroughViewProps {
@@ -70,11 +101,25 @@ const STEP_KIND_LABEL: Record<WalkthroughStep['kind'], { text: string; badge: st
   maxima: { text: 'Maxima Endgame', badge: 'woff-badge-royal' },
 };
 
-function getLinkedTrackableIds(step: WalkthroughStep, platform: GuidePlatform): string[] {
+const PERMANENT_WATCHPOINT_SET: Readonly<Record<string, true>> = Object.fromEntries(
+  STORY_WATCHPOINT_IDS.map((id) => [id, true as const]),
+);
+
+const ALL_STEPS_FLAT: readonly WalkthroughStep[] = STORY_WALKTHROUGH.flatMap((v) => v.steps);
+const STEP_BY_ID: ReadonlyMap<string, WalkthroughStep> = new Map(
+  ALL_STEPS_FLAT.map((s) => [s.id, s]),
+);
+
+function getLinkedTrackableIds(
+  step: WalkthroughStep,
+  platform: GuidePlatform,
+  playstyle: PlaystyleMode,
+): string[] {
+  const playstyleSet = getPlaystyleTrackableSet(playstyle, platform);
   const platformAchievementIds = (step.linkedAchievementIds ?? []).filter((id) =>
     ACHIEVEMENT_BY_ID.get(id)?.platforms.includes(platform),
   );
-  return [
+  const raw = [
     ...(step.linkedChestAreaIds ?? []),
     ...(step.linkedInterventionIds ?? []),
     ...(step.linkedMiniventureIds ?? []),
@@ -85,6 +130,12 @@ function getLinkedTrackableIds(step: WalkthroughStep, platform: GuidePlatform): 
     ...(step.linkedColiseumIds ?? []),
     ...platformAchievementIds,
   ];
+  if (playstyle === '100%') return raw;
+  return raw.filter(
+    (id) =>
+      Object.prototype.hasOwnProperty.call(playstyleSet, id) ||
+      Object.prototype.hasOwnProperty.call(PERMANENT_WATCHPOINT_SET, id),
+  );
 }
 
 export function StoryWalkthroughView({
@@ -93,8 +144,12 @@ export function StoryWalkthroughView({
 }: StoryWalkthroughViewProps) {
   const {
     state,
+    playstyle,
+    focusMode,
     isChecked,
     toggleChecked,
+    setPlaystyle,
+    setFocusMode,
     setActiveVolume,
     setRouteBookmark,
     setHideCompleted,
@@ -102,10 +157,17 @@ export function StoryWalkthroughView({
     updatePreferences,
   } = useGuideProgress();
 
+  const wakeLock = useWakeLock();
+
   const [showFilteredSteps, setShowFilteredSteps] = useState(false);
+  const [showOptionalPlaystyleSteps, setShowOptionalPlaystyleSteps] = useState(false);
   const [expandedStepFilteredItems, setExpandedStepFilteredItems] = useState<
     Record<string, boolean>
   >({});
+  const [expandedStepOptionalItems, setExpandedStepOptionalItems] = useState<
+    Record<string, boolean>
+  >({});
+  const [focusStepOverrideId, setFocusStepOverrideId] = useState<string | null>(null);
   const cancelJumpRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
@@ -149,10 +211,14 @@ export function StoryWalkthroughView({
     }
 
     if (pendingNav.anchorId) {
+      if (STEP_BY_ID.has(pendingNav.anchorId)) {
+        setFocusStepOverrideId(pendingNav.anchorId);
+      }
       if (state.preferences.hideCompleted) {
         setHideCompleted(false);
       }
       setShowFilteredSteps(true);
+      setShowOptionalPlaystyleSteps(true);
       return scheduleAnchorFocus(pendingNav.anchorId, onConsumeNav, {
         fallbackId: `vol-${targetVol ?? activeVolumeNum}`,
       });
@@ -173,18 +239,144 @@ export function StoryWalkthroughView({
   const platform = state.preferences.platform;
   const spoilerSafe = state.preferences.spoilerSafe;
 
-  const { visibleSteps, scopeFoldedSteps, hiddenByCompletedCount } = useMemo(() => {
+  const playstyleTrackableSet = useMemo(
+    () => getPlaystyleTrackableSet(playstyle, platform),
+    [playstyle, platform],
+  );
+
+  const gatesByStepId = useMemo(() => {
+    const map = new Map<
+      string,
+      {
+        before: EvaluatedPreCutoffGate[];
+        after: EvaluatedPreCutoffGate[];
+      }
+    >();
+    for (const gate of PRE_CUTOFF_GATES) {
+      const evaluated = evaluatePreCutoffGate(gate, state.checked, playstyle, platform);
+      if (evaluated.totalCount === 0) continue;
+      let bucket = map.get(gate.stepId);
+      if (!bucket) {
+        bucket = { before: [], after: [] };
+        map.set(gate.stepId, bucket);
+      }
+      bucket[gate.position].push(evaluated);
+    }
+    return map;
+  }, [state.checked, playstyle, platform]);
+
+  const nextCutoff = useMemo(
+    () => getNextUncheckedCutoff(state.checked, playstyle, platform),
+    [state.checked, playstyle, platform],
+  );
+
+  const getGateItemLabel = useCallback(
+    (id: string) => getProgressLabel(id, spoilerSafe),
+    [spoilerSafe],
+  );
+
+  // Ordered steps for Focus / Current Step companion navigation
+  const focusSequenceIds = useMemo(
+    () => getPlaystyleStepIds(playstyle, platform),
+    [playstyle, platform],
+  );
+
+  const defaultFocusStepId = useMemo(
+    () => resolveCurrentStepId(state.checked, state.preferences.routeBookmark, playstyle, platform),
+    [state.checked, state.preferences.routeBookmark, playstyle, platform],
+  );
+
+  const activeFocusStepId =
+    focusStepOverrideId && STEP_BY_ID.has(focusStepOverrideId)
+      ? focusStepOverrideId
+      : defaultFocusStepId;
+
+  const focusedStep = STEP_BY_ID.get(activeFocusStepId) ?? STORY_WALKTHROUGH[0]!.steps[0]!;
+  const focusedSequenceIndex = focusSequenceIds.indexOf(focusedStep.id);
+  const effectiveSequence =
+    focusedSequenceIndex >= 0
+      ? focusSequenceIds
+      : ALL_STEPS_FLAT.map((s) => s.id);
+  const effectiveFocusIndex =
+    focusedSequenceIndex >= 0
+      ? focusedSequenceIndex
+      : effectiveSequence.indexOf(focusedStep.id);
+
+  const navigateFocusToStep = useCallback(
+    (targetStepId: string) => {
+      const target = STEP_BY_ID.get(targetStepId);
+      if (!target) return;
+      setFocusStepOverrideId(target.id);
+      if (target.volume !== activeVolumeNum) {
+        setActiveVolume(target.volume);
+      }
+      cancelJumpRef.current?.();
+      cancelJumpRef.current = scheduleAnchorFocus('woff-focus-companion-bar', () => {
+        cancelJumpRef.current = null;
+      });
+    },
+    [activeVolumeNum, setActiveVolume],
+  );
+
+  const handleSelectVolume = useCallback(
+    (volNum: number) => {
+      setActiveVolume(volNum);
+      if (focusMode) {
+        const targetVol = STORY_WALKTHROUGH.find((v) => v.volume === volNum);
+        const firstInVol =
+          targetVol?.steps.find((s) => !isChecked(s.id)) ?? targetVol?.steps[0];
+        if (firstInVol) {
+          setFocusStepOverrideId(firstInVol.id);
+        }
+      }
+    },
+    [setActiveVolume, focusMode, isChecked],
+  );
+
+  const handleCompleteAndAdvance = useCallback(() => {
+    if (!isChecked(focusedStep.id)) {
+      toggleChecked(focusedStep.id);
+    }
+    const nextId = effectiveSequence[effectiveFocusIndex + 1];
+    if (nextId) {
+      navigateFocusToStep(nextId);
+    }
+  }, [
+    focusedStep.id,
+    isChecked,
+    toggleChecked,
+    effectiveSequence,
+    effectiveFocusIndex,
+    navigateFocusToStep,
+  ]);
+
+  const {
+    visibleSteps,
+    playstyleOptionalSteps,
+    scopeFoldedSteps,
+    hiddenByCompletedCount,
+  } = useMemo(() => {
     const shown: WalkthroughStep[] = [];
+    const optionalForPlaystyle: WalkthroughStep[] = [];
     const foldedOutOfScope: WalkthroughStep[] = [];
     let completedHidden = 0;
 
     for (const step of activeVolume.steps) {
-      const linkedTrackables = getLinkedTrackableIds(step, platform);
+      const inPlaystyle = isStepInPlaystyle(step.id, playstyle, platform);
+      const hasPermanentWatchpoint = step.recoveryStatus === 'permanent';
+
+      // NEVER hide permanent watchpoints or Points of No Return even in Story / Casual mode.
+      if (!inPlaystyle && !hasPermanentWatchpoint) {
+        optionalForPlaystyle.push(step);
+        continue;
+      }
+
+      const linkedTrackables = getLinkedTrackableIds(step, platform, playstyle);
       const stepDone = isChecked(step.id);
       const hasUncheckedLinked = linkedTrackables.some((id) => !isChecked(id));
       const fullyComplete = stepDone && !hasUncheckedLinked;
 
-      // Filter Safety 1: hideCompleted NEVER hides a step if the step or ANY linked trackable ID is unchecked.
+      // Filter Safety 1: hideCompleted NEVER hides a step if the step or ANY active linked trackable ID is unchecked.
       if (hideCompleted && fullyComplete) {
         completedHidden += 1;
         continue;
@@ -204,27 +396,46 @@ export function StoryWalkthroughView({
 
     return {
       visibleSteps: shown,
+      playstyleOptionalSteps: optionalForPlaystyle,
       scopeFoldedSteps: foldedOutOfScope,
       hiddenByCompletedCount: completedHidden,
     };
-  }, [activeVolume.steps, activeScopes, hideCompleted, isChecked, platform]);
+  }, [activeVolume.steps, activeScopes, hideCompleted, isChecked, platform, playstyle]);
 
   const handleJumpToStep = useCallback(
     (stepId: string) => {
+      if (focusMode) {
+        navigateFocusToStep(stepId);
+        return;
+      }
       const isVisible = visibleSteps.some((s) => s.id === stepId);
+      const isOptional = playstyleOptionalSteps.some((s) => s.id === stepId);
       const isFolded = scopeFoldedSteps.some((s) => s.id === stepId);
-      if (!isVisible && !isFolded && hideCompleted) {
+      if (!isVisible && !isFolded && !isOptional && hideCompleted) {
         setHideCompleted(false);
       }
       if (isFolded && !showFilteredSteps) {
         setShowFilteredSteps(true);
+      }
+      if (isOptional && !showOptionalPlaystyleSteps) {
+        setShowOptionalPlaystyleSteps(true);
       }
       cancelJumpRef.current?.();
       cancelJumpRef.current = scheduleAnchorFocus(stepId, () => {
         cancelJumpRef.current = null;
       });
     },
-    [visibleSteps, scopeFoldedSteps, hideCompleted, setHideCompleted, showFilteredSteps],
+    [
+      focusMode,
+      navigateFocusToStep,
+      visibleSteps,
+      playstyleOptionalSteps,
+      scopeFoldedSteps,
+      hideCompleted,
+      setHideCompleted,
+      showFilteredSteps,
+      showOptionalPlaystyleSteps,
+    ],
   );
 
   const volumeDoneCount = useMemo(
@@ -277,54 +488,94 @@ export function StoryWalkthroughView({
       .map((id) => MIRAGE_BY_ID.get(id))
       .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
-    // Partition ONLY checked out-of-scope trackable dossiers behind inline toggle;
-    // NEVER drop unchecked tasks OR in-place chests/mirages!
-    const partitionTrackables = <T extends { id: string; tags: ScopeTag[] }>(items: T[]) => {
+    // Partition linked dossiers by active Playstyle Mode + Scope Filter.
+    // NEVER hide permanent watchpoints (int-27 / chest-28) even in Story / Casual mode!
+    const partitionTrackables = <T extends { id: string; tags: ScopeTag[] }>(
+      items: T[],
+      keepInStoryIfWatchpoint = false,
+    ) => {
       const keep: T[] = [];
-      const folded: T[] = [];
+      const optionalPlaystyle: T[] = [];
+      const foldedScope: T[] = [];
       for (const item of items) {
+        const isPermanent = Object.prototype.hasOwnProperty.call(
+          PERMANENT_WATCHPOINT_SET,
+          item.id,
+        );
+        const inPlaystyle =
+          playstyle === '100%' ||
+          isPermanent ||
+          (keepInStoryIfWatchpoint && item.tags.includes('watchpoint')) ||
+          Object.prototype.hasOwnProperty.call(playstyleTrackableSet, item.id);
+        if (!inPlaystyle) {
+          optionalPlaystyle.push(item);
+          continue;
+        }
         const done = isChecked(item.id);
         if (done && !matchesScope(item.tags, activeScopes)) {
-          folded.push(item);
+          foldedScope.push(item);
         } else {
           keep.push(item);
         }
       }
-      return { keep, folded };
+      return { keep, optionalPlaystyle, foldedScope };
     };
 
+    const chestsPart = partitionTrackables(linkedChests, true);
     const ints = partitionTrackables(linkedInterventions);
     const minis = partitionTrackables(linkedMiniventures);
     const murks = partitionTrackables(linkedMurkrifts);
     const secs = partitionTrackables(linkedSecrets);
-    const sws = partitionTrackables(linkedSwitches);
+    const sws = partitionTrackables(linkedSwitches, true);
     const champs = partitionTrackables(linkedChampions);
     const cols = partitionTrackables(linkedColiseum);
     const achs = partitionTrackables(linkedAchievements);
 
+    const optionalPlaystyleCount =
+      chestsPart.optionalPlaystyle.length +
+      ints.optionalPlaystyle.length +
+      minis.optionalPlaystyle.length +
+      murks.optionalPlaystyle.length +
+      secs.optionalPlaystyle.length +
+      sws.optionalPlaystyle.length +
+      champs.optionalPlaystyle.length +
+      cols.optionalPlaystyle.length +
+      achs.optionalPlaystyle.length;
+
     const foldedItemCount =
-      ints.folded.length +
-      minis.folded.length +
-      murks.folded.length +
-      secs.folded.length +
-      sws.folded.length +
-      champs.folded.length +
-      cols.folded.length +
-      achs.folded.length;
+      chestsPart.foldedScope.length +
+      ints.foldedScope.length +
+      minis.foldedScope.length +
+      murks.foldedScope.length +
+      secs.foldedScope.length +
+      sws.foldedScope.length +
+      champs.foldedScope.length +
+      cols.foldedScope.length +
+      achs.foldedScope.length;
 
     const showFoldedForStep = Boolean(expandedStepFilteredItems[step.id]);
+    const showOptionalForStep = Boolean(expandedStepOptionalItems[step.id]);
 
-    const visibleInts = showFoldedForStep ? linkedInterventions : ints.keep;
-    const visibleMinis = showFoldedForStep ? linkedMiniventures : minis.keep;
-    const visibleMurks = showFoldedForStep ? linkedMurkrifts : murks.keep;
-    const visibleSecs = showFoldedForStep ? linkedSecrets : secs.keep;
-    const visibleSwitches = showFoldedForStep ? linkedSwitches : sws.keep;
-    const visibleChamps = showFoldedForStep ? linkedChampions : champs.keep;
-    const visibleColiseum = showFoldedForStep ? linkedColiseum : cols.keep;
-    const visibleAchs = showFoldedForStep ? linkedAchievements : achs.keep;
+    const selectVisible = <T extends { id: string; tags: ScopeTag[] }>(
+      part: { keep: T[]; optionalPlaystyle: T[]; foldedScope: T[] },
+    ): T[] => [
+      ...part.keep,
+      ...(showFoldedForStep ? part.foldedScope : []),
+      ...(showOptionalForStep ? part.optionalPlaystyle : []),
+    ];
+
+    const visibleChests = selectVisible(chestsPart);
+    const visibleInts = selectVisible(ints);
+    const visibleMinis = selectVisible(minis);
+    const visibleMurks = selectVisible(murks);
+    const visibleSecs = selectVisible(secs);
+    const visibleSwitches = selectVisible(sws);
+    const visibleChamps = selectVisible(champs);
+    const visibleColiseum = selectVisible(cols);
+    const visibleAchs = selectVisible(achs);
 
     const hasInlineDossiers =
-      linkedChests.length > 0 ||
+      visibleChests.length > 0 ||
       visibleInts.length > 0 ||
       visibleMinis.length > 0 ||
       visibleMurks.length > 0 ||
@@ -335,7 +586,8 @@ export function StoryWalkthroughView({
       linkedMinigames.length > 0 ||
       visibleAchs.length > 0 ||
       linkedMirages.length > 0 ||
-      foldedItemCount > 0;
+      foldedItemCount > 0 ||
+      optionalPlaystyleCount > 0;
 
     return (
       <article
@@ -369,6 +621,13 @@ export function StoryWalkthroughView({
                   {step.chestCount !== undefined && step.chestCount > 0 && (
                     <span className="woff-badge-prism rounded-md px-2 py-0.5 text-[11px] font-bold">
                       {step.chestCount} {step.chestCount === 1 ? 'Chest' : 'Chests'}
+                    </span>
+                  )}
+                  {step.recoveryStatus && (
+                    <span
+                      className={`${RECOVERY_BADGE_META[step.recoveryStatus].badgeClass} rounded-md px-2 py-0.5 text-[11px] font-bold`}
+                    >
+                      {step.recoveryLabel ?? RECOVERY_BADGE_META[step.recoveryStatus].shortLabel}
                     </span>
                   )}
                 </div>
@@ -413,9 +672,35 @@ export function StoryWalkthroughView({
               </div>
             )}
 
+            {/* Compact Mid-Combat Boss Quick-Cards (100% Spoiler-Safe) */}
+            {step.bossQuickCards && step.bossQuickCards.length > 0 && (
+              <div className="space-y-2.5">
+                {step.bossQuickCards.map((card) => (
+                  <BossQuickCard key={card.boss} card={card} />
+                ))}
+              </div>
+            )}
+
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
               <SpoilerText text={step.details} />
             </p>
+
+            {/* GameFAQs-Grade Inline Field / Encounter / Rule Notes */}
+            {step.fieldNotes && step.fieldNotes.length > 0 && (
+              <WalkthroughFieldNotesBody notes={step.fieldNotes} />
+            )}
+
+            {/* Inline New Shop Stock & Recommended Buys (Zero Tab Redirects!) */}
+            {step.shopUnlocks && step.shopUnlocks.length > 0 && (
+              <div className="space-y-2">
+                {step.shopUnlocks.map((unlock) => (
+                  <WalkthroughShopUnlockDossier
+                    key={`${step.id}-${unlock.shopId}-${unlock.shopName}`}
+                    unlock={unlock}
+                  />
+                ))}
+              </div>
+            )}
 
             {step.supportAbilities && step.supportAbilities.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">
@@ -492,7 +777,7 @@ export function StoryWalkthroughView({
                 </p>
 
                 {/* Chest Areas */}
-                {linkedChests.map((area) => (
+                {visibleChests.map((area) => (
                   <div
                     key={area.id}
                     className="flex items-start gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2"
@@ -923,38 +1208,98 @@ export function StoryWalkthroughView({
                   </details>
                 )}
 
-                {foldedItemCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setExpandedStepFilteredItems((prev) => ({
-                        ...prev,
-                        [step.id]: !prev[step.id],
-                      }))
-                    }
-                    className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)]"
-                  >
-                    {showFoldedForStep ? (
-                      <>
-                        <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Hide {foldedItemCount} scope-filtered items</span>
-                      </>
-                    ) : (
-                      <>
-                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>
-                          Show {foldedItemCount} scope-filtered{' '}
-                          {foldedItemCount === 1 ? 'item' : 'items'}
-                        </span>
-                      </>
-                    )}
-                  </button>
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  {optionalPlaystyleCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedStepOptionalItems((prev) => ({
+                          ...prev,
+                          [step.id]: !prev[step.id],
+                        }))
+                      }
+                      className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)]"
+                    >
+                      {showOptionalForStep ? (
+                        <>
+                          <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>
+                            Hide {optionalPlaystyleCount} optional{' '}
+                            {playstyle === 'story' ? 'Platinum / 100%' : 'Maxima / DLC'}{' '}
+                            {optionalPlaystyleCount === 1 ? 'task' : 'tasks'}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>
+                            Show {optionalPlaystyleCount} optional{' '}
+                            {playstyle === 'story' ? 'Platinum / 100%' : 'Maxima / DLC'}{' '}
+                            {optionalPlaystyleCount === 1 ? 'task' : 'tasks'}
+                          </span>
+                        </>
+                      )}
+                    </button>
+                  )}
+
+                  {foldedItemCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedStepFilteredItems((prev) => ({
+                          ...prev,
+                          [step.id]: !prev[step.id],
+                        }))
+                      }
+                      className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)]"
+                    >
+                      {showFoldedForStep ? (
+                        <>
+                          <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Hide {foldedItemCount} scope-filtered items</span>
+                        </>
+                      ) : (
+                        <>
+                          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>
+                            Show {foldedItemCount} scope-filtered{' '}
+                            {foldedItemCount === 1 ? 'item' : 'items'}
+                          </span>
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
               </div>
             )}
           </div>
         </div>
       </article>
+    );
+  };
+
+  const renderStepWithGates = (step: WalkthroughStep) => {
+    const stepGates = gatesByStepId.get(step.id);
+    return (
+      <div key={step.id} className="space-y-4">
+        {stepGates?.before.map((evaluated) => (
+          <PreCutoffGateCard
+            key={evaluated.gate.id}
+            evaluated={evaluated}
+            onToggleChecked={toggleChecked}
+            getItemLabel={getGateItemLabel}
+          />
+        ))}
+        {renderStepCard(step)}
+        {stepGates?.after.map((evaluated) => (
+          <PreCutoffGateCard
+            key={evaluated.gate.id}
+            evaluated={evaluated}
+            onToggleChecked={toggleChecked}
+            getItemLabel={getGateItemLabel}
+          />
+        ))}
+      </div>
     );
   };
 
@@ -982,7 +1327,7 @@ export function StoryWalkthroughView({
                   key={vol.volume}
                   type="button"
                   aria-current={selected ? 'true' : undefined}
-                  onClick={() => setActiveVolume(vol.volume)}
+                  onClick={() => handleSelectVolume(vol.volume)}
                   className={`woff-touch block w-full rounded-lg border px-3 py-2 text-left transition-colors ${
                     selected
                       ? 'woff-btn-active'
@@ -1047,7 +1392,7 @@ export function StoryWalkthroughView({
           <select
             id="woff-mobile-volume-select"
             value={activeVolume.volume}
-            onChange={(e) => setActiveVolume(Number(e.target.value))}
+            onChange={(e) => handleSelectVolume(Number(e.target.value))}
             className="woff-control woff-touch w-full px-3 py-2 text-sm font-semibold"
           >
             {STORY_WALKTHROUGH.map((vol) => {
@@ -1114,83 +1459,372 @@ export function StoryWalkthroughView({
             </div>
           )}
 
-          {/* Filter Bar */}
+          {/* Playstyle Mode + Couch/Phone Side-by-Side Companion Toolbar */}
           <div className="woff-stitch-t mt-4 space-y-3 pt-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <button
-                type="button"
-                aria-pressed={hideCompleted}
-                onClick={() => setHideCompleted(!hideCompleted)}
-                className={`woff-touch inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-bold ${
-                  hideCompleted ? 'woff-btn-active' : 'woff-btn-ghost'
-                }`}
-              >
-                {hideCompleted ? (
-                  <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                <span>
-                  {hideCompleted
-                    ? `Hiding Fully Cleared (${hiddenByCompletedCount} hidden)`
-                    : 'Hide Fully Cleared Steps'}
-                </span>
-              </button>
-              <span className="text-xs text-[var(--text-muted)]">
-                Unchecked steps &amp; linked items stay visible even when filtering.
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <PlaystyleModeSelector
+                value={playstyle}
+                onChange={setPlaystyle}
+                variant="toolbar"
+                ariaLabel="Walkthrough playstyle mode selector"
+              />
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  aria-pressed={focusMode}
+                  onClick={() => {
+                    if (!focusMode) {
+                      setFocusStepOverrideId(null);
+                    }
+                    setFocusMode(!focusMode);
+                  }}
+                  className={`woff-touch inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold ${
+                    focusMode ? 'woff-btn-gold' : 'woff-btn-ghost'
+                  }`}
+                >
+                  <Focus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{focusMode ? 'Focus Mode: ON' : 'Focus / Current Step'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  aria-pressed={wakeLock.enabled}
+                  disabled={!wakeLock.supported}
+                  title={
+                    wakeLock.supported
+                      ? 'Keep your phone or tablet screen awake while playing side-by-side'
+                      : 'Screen Wake Lock is not supported in this browser'
+                  }
+                  onClick={wakeLock.toggle}
+                  className={`woff-touch inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-60 ${
+                    wakeLock.active
+                      ? 'woff-btn-active'
+                      : wakeLock.enabled
+                        ? 'woff-badge-prism'
+                        : 'woff-btn-ghost'
+                  }`}
+                >
+                  <Smartphone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>
+                    {!wakeLock.supported
+                      ? 'Screen Awake Unavailable'
+                      : wakeLock.active
+                        ? 'Screen Awake: ON'
+                        : wakeLock.enabled
+                          ? 'Screen Awake: Standby'
+                          : 'Keep Screen Awake'}
+                  </span>
+                </button>
+              </div>
             </div>
 
-            <ScopeFilterBar
-              compact
-              activeScopes={activeScopes}
-              onToggleScope={toggleScope}
-              onResetScopes={() => updatePreferences({ activeScopes: [...ALL_SCOPES] })}
-            />
+            {!focusMode && (
+              <>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    aria-pressed={hideCompleted}
+                    onClick={() => setHideCompleted(!hideCompleted)}
+                    className={`woff-touch inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-bold ${
+                      hideCompleted ? 'woff-btn-active' : 'woff-btn-ghost'
+                    }`}
+                  >
+                    {hideCompleted ? (
+                      <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                    <span>
+                      {hideCompleted
+                        ? `Hiding Fully Cleared (${hiddenByCompletedCount} hidden)`
+                        : 'Hide Fully Cleared Steps'}
+                    </span>
+                  </button>
+                  <span className="text-xs text-[var(--text-muted)]">
+                    Unchecked steps &amp; permanent watchpoints stay visible even when filtering.
+                  </span>
+                </div>
+
+                <ScopeFilterBar
+                  compact
+                  activeScopes={activeScopes}
+                  onToggleScope={toggleScope}
+                  onResetScopes={() => updatePreferences({ activeScopes: [...ALL_SCOPES] })}
+                />
+              </>
+            )}
           </div>
         </section>
 
-        {/* Steps List */}
-        {visibleSteps.length === 0 ? (
-          <div className="woff-folio p-6 text-center">
-            <p className="font-storybook text-lg font-bold text-[var(--text-primary)]">
-              All steps in {activeVolume.shortLabel} are cleared!
-            </p>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
-              Toggle “Hide Fully Cleared Steps” off to review completed milestones, or move to the
-              next volume.
-            </p>
+        {/* Couch / Phone Focus Companion View vs. Full Volume List */}
+        {focusMode ? (
+          <div className="space-y-4">
+            <section
+              id="woff-focus-companion-bar"
+              aria-label="Focus mode current step companion bar"
+              className="woff-storybook-plaque space-y-3 p-4 sm:p-5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="woff-chapter-ribbon woff-chapter-ribbon-sky">
+                    <Focus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>Side-by-Side Companion</span>
+                  </span>
+                  <span className="woff-badge-muted rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums">
+                    Step {Math.max(1, effectiveFocusIndex + 1)} / {effectiveSequence.length}
+                  </span>
+                  <span className="text-xs font-bold text-[var(--text-muted)]">
+                    Vol. {focusedStep.volume} · {focusedStep.chapterLabel}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setFocusMode(false)}
+                  className="woff-btn-ghost woff-touch px-3 py-1.5 text-xs font-bold"
+                >
+                  Show Full Volume
+                </button>
+              </div>
+
+              {/* Live Next Missable / Watchpoint Cutoff Callout */}
+              {nextCutoff ? (
+                <div className="woff-callout-prism flex flex-col gap-2 p-3 text-xs sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-start gap-2">
+                    <AlertTriangle
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-prism-strong)]"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p className="font-bold text-[var(--text-primary)]">
+                        Next Watchpoint Cutoff: Vol. {nextCutoff.gate.volume} ·{' '}
+                        <SpoilerText text={nextCutoff.gate.title} />
+                      </p>
+                      <p className="text-[var(--text-secondary)]">
+                        {nextCutoff.remainingIds.length} unchecked{' '}
+                        {nextCutoff.remainingIds.length === 1 ? 'item' : 'items'} left ·{' '}
+                        {nextCutoff.gate.recoveryLabel}
+                      </p>
+                    </div>
+                  </div>
+                  {nextCutoff.gate.stepId !== focusedStep.id && (
+                    <button
+                      type="button"
+                      onClick={() => navigateFocusToStep(nextCutoff.gate.stepId)}
+                      className="woff-btn-ghost woff-touch shrink-0 px-3 py-1.5 text-xs font-bold"
+                    >
+                      Jump to Cutoff
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <div className="woff-callout-emerald flex items-center gap-2 p-3 text-xs font-bold text-[var(--text-primary)]">
+                  <CheckCircle2
+                    className="h-4 w-4 shrink-0 text-[var(--accent-emerald-strong)]"
+                    aria-hidden="true"
+                  />
+                  <span>All Pre-Cutoff Gates Safe to Advance!</span>
+                </div>
+              )}
+
+              {/* Thumb-Friendly Companion Step Controls */}
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                <button
+                  type="button"
+                  disabled={effectiveFocusIndex <= 0}
+                  onClick={() => {
+                    const prevId = effectiveSequence[effectiveFocusIndex - 1];
+                    if (prevId) navigateFocusToStep(prevId);
+                  }}
+                  className="woff-btn-ghost woff-touch inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold disabled:opacity-45 sm:text-sm"
+                >
+                  <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Prev</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCompleteAndAdvance}
+                  className="woff-btn-gold woff-touch col-span-2 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-bold sm:col-span-1 sm:text-sm"
+                >
+                  <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>
+                    {effectiveFocusIndex < effectiveSequence.length - 1
+                      ? 'Complete Step & Advance →'
+                      : isChecked(focusedStep.id)
+                        ? 'Final Step Cleared!'
+                        : 'Complete Final Step'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={effectiveFocusIndex >= effectiveSequence.length - 1}
+                  onClick={() => {
+                    const nextId = effectiveSequence[effectiveFocusIndex + 1];
+                    if (nextId) navigateFocusToStep(nextId);
+                  }}
+                  className="woff-btn-ghost woff-touch col-span-2 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold disabled:opacity-45 sm:col-span-1 sm:text-sm"
+                >
+                  <span>Peek Next</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </button>
+              </div>
+            </section>
+
+            {/* Isolated Current Step + Its Live Pre-Cutoff Gate(s) */}
+            {renderStepWithGates(focusedStep)}
+
+            {/* Bottom Thumb-Friendly Companion Bar */}
+            <div className="woff-folio flex flex-wrap items-center justify-between gap-2 p-3">
+              <button
+                type="button"
+                disabled={effectiveFocusIndex <= 0}
+                onClick={() => {
+                  const prevId = effectiveSequence[effectiveFocusIndex - 1];
+                  if (prevId) navigateFocusToStep(prevId);
+                }}
+                className="woff-btn-ghost woff-touch inline-flex flex-1 items-center justify-center gap-1.5 px-4 py-3 text-sm font-bold disabled:opacity-45 sm:flex-none"
+              >
+                <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>← Prev</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCompleteAndAdvance}
+                className="woff-btn-gold woff-touch inline-flex flex-1 items-center justify-center gap-1.5 px-5 py-3 text-sm font-bold sm:flex-none"
+              >
+                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {effectiveFocusIndex < effectiveSequence.length - 1
+                    ? 'Complete Step & Advance →'
+                    : isChecked(focusedStep.id)
+                      ? 'Route Complete ★'
+                      : 'Complete Final Step'}
+                </span>
+              </button>
+            </div>
           </div>
         ) : (
-          <div className="space-y-4">{visibleSteps.map(renderStepCard)}</div>
-        )}
-
-        {scopeFoldedSteps.length > 0 && (
-          <div className="space-y-3">
-            <button
-              type="button"
-              onClick={() => setShowFilteredSteps((prev) => !prev)}
-              className="woff-btn-ghost woff-touch inline-flex items-center gap-2 px-4 py-2 text-xs font-bold"
-            >
-              {showFilteredSteps ? (
-                <>
-                  <EyeOff className="h-4 w-4" aria-hidden="true" />
-                  <span>Hide {scopeFoldedSteps.length} scope-filtered steps</span>
-                </>
-              ) : (
-                <>
-                  <Eye className="h-4 w-4" aria-hidden="true" />
-                  <span>
-                    Show {scopeFoldedSteps.length} scope-filtered{' '}
-                    {scopeFoldedSteps.length === 1 ? 'step' : 'steps'}
-                  </span>
-                </>
-              )}
-            </button>
-            {showFilteredSteps && (
-              <div className="space-y-4">{scopeFoldedSteps.map(renderStepCard)}</div>
+          <>
+            {/* Steps List */}
+            {visibleSteps.length === 0 && playstyleOptionalSteps.length > 0 ? (
+              <div className="woff-folio space-y-3 p-6 text-center">
+                <p className="font-storybook text-lg font-bold text-[var(--text-primary)]">
+                  {activeVolume.shortLabel} is Optional Postgame / Maxima Content
+                </p>
+                <p className="text-sm text-[var(--text-secondary)]">
+                  You are currently in{' '}
+                  <span className="font-bold text-[var(--text-primary)]">
+                    {playstyle === 'story' ? 'Story / Casual · Zero Missables' : 'Platinum / Trophies'}
+                  </span>{' '}
+                  mode. Expand the {playstyleOptionalSteps.length} optional steps below or switch to{' '}
+                  <span className="font-bold">True 100%</span> anytime.
+                </p>
+                <div className="flex flex-wrap justify-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowOptionalPlaystyleSteps((prev) => !prev)}
+                    className="woff-btn-ghost woff-touch px-4 py-2 text-xs font-bold"
+                  >
+                    {showOptionalPlaystyleSteps
+                      ? `Hide ${playstyleOptionalSteps.length} Optional Steps`
+                      : `Show ${playstyleOptionalSteps.length} Optional Steps`}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPlaystyle('100%')}
+                    className="woff-btn-gold woff-touch px-4 py-2 text-xs font-bold"
+                  >
+                    Switch to True 100%
+                  </button>
+                </div>
+              </div>
+            ) : visibleSteps.length === 0 ? (
+              <div className="woff-folio p-6 text-center">
+                <p className="font-storybook text-lg font-bold text-[var(--text-primary)]">
+                  All steps in {activeVolume.shortLabel} are cleared!
+                </p>
+                <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                  Toggle “Hide Fully Cleared Steps” off to review completed milestones, or move to
+                  the next volume.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">{visibleSteps.map(renderStepWithGates)}</div>
             )}
-          </div>
+
+            {playstyleOptionalSteps.length > 0 && visibleSteps.length > 0 && (
+              <div className="space-y-3">
+                <button
+                  type="button"
+                  onClick={() => setShowOptionalPlaystyleSteps((prev) => !prev)}
+                  className="woff-btn-ghost woff-touch inline-flex items-center gap-2 px-4 py-2 text-xs font-bold"
+                >
+                  {showOptionalPlaystyleSteps ? (
+                    <>
+                      <EyeOff className="h-4 w-4" aria-hidden="true" />
+                      <span>
+                        Hide {playstyleOptionalSteps.length} optional{' '}
+                        {playstyle === 'story' ? 'Postgame / Maxima' : 'Maxima'} steps
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                      <span>
+                        Show {playstyleOptionalSteps.length} optional{' '}
+                        {playstyle === 'story' ? 'Postgame / Maxima' : 'Maxima'}{' '}
+                        {playstyleOptionalSteps.length === 1 ? 'step' : 'steps'}
+                      </span>
+                    </>
+                  )}
+                </button>
+                {showOptionalPlaystyleSteps && (
+                  <div className="space-y-4">
+                    {playstyleOptionalSteps.map(renderStepWithGates)}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {visibleSteps.length === 0 &&
+              playstyleOptionalSteps.length > 0 &&
+              showOptionalPlaystyleSteps && (
+                <div className="space-y-4">
+                  {playstyleOptionalSteps.map(renderStepWithGates)}
+                </div>
+              )}
+
+            {scopeFoldedSteps.length > 0 && (
+              <div className="space-y-3">
+                <button
+                  type="button"
+                  onClick={() => setShowFilteredSteps((prev) => !prev)}
+                  className="woff-btn-ghost woff-touch inline-flex items-center gap-2 px-4 py-2 text-xs font-bold"
+                >
+                  {showFilteredSteps ? (
+                    <>
+                      <EyeOff className="h-4 w-4" aria-hidden="true" />
+                      <span>Hide {scopeFoldedSteps.length} scope-filtered steps</span>
+                    </>
+                  ) : (
+                    <>
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                      <span>
+                        Show {scopeFoldedSteps.length} scope-filtered{' '}
+                        {scopeFoldedSteps.length === 1 ? 'step' : 'steps'}
+                      </span>
+                    </>
+                  )}
+                </button>
+                {showFilteredSteps && (
+                  <div className="space-y-4">{scopeFoldedSteps.map(renderStepWithGates)}</div>
+                )}
+              </div>
+            )}
+          </>
         )}
 
         {/* Per-Volume & General Walkthrough Scratchpads */}

@@ -6,10 +6,14 @@ import {
   ChevronDown,
   Compass,
   Gift,
+  Info,
   ShieldAlert,
+  ShoppingBag,
   Sparkles,
+  Star,
   Swords,
 } from 'lucide-react';
+import { RECOVERY_BADGE_META } from '../../lib/companion';
 import type {
   AchievementEntry,
   ChampionEntry,
@@ -23,6 +27,8 @@ import type {
   MurkriftEntry,
   PuzzleSwitchEntry,
   SecretAreaEntry,
+  WalkthroughFieldNote,
+  WalkthroughShopUnlock,
 } from '../../types/guide';
 import { MirageSizePin } from '../ui/MirageSizePin';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
@@ -164,6 +170,13 @@ export const InterventionDossierBody = memo(function InterventionDossierBody({
             Non-Repeatable
           </span>
         )}
+        {quest.recoveryStatus && (
+          <span
+            className={`${RECOVERY_BADGE_META[quest.recoveryStatus].badgeClass} rounded-full px-2.5 py-0.5 font-bold`}
+          >
+            {quest.recoveryLabel ?? RECOVERY_BADGE_META[quest.recoveryStatus].shortLabel}
+          </span>
+        )}
       </div>
 
       <dl className="grid gap-1.5 sm:grid-cols-2">
@@ -263,6 +276,148 @@ export const MiniventureDossierBody = memo(function MiniventureDossierBody({
   );
 });
 
+export const WalkthroughFieldNotesBody = memo(function WalkthroughFieldNotesBody({
+  notes,
+}: {
+  notes: WalkthroughFieldNote[];
+}) {
+  return (
+    <div className="space-y-2">
+      {notes.map((note) => {
+        const calloutClass =
+          note.kind === 'encounter'
+            ? 'woff-callout-emerald'
+            : note.kind === 'rule'
+              ? 'woff-callout-prism'
+              : 'woff-callout-royal';
+        return (
+          <div key={note.title} className={`${calloutClass} flex items-start gap-2.5 p-3 text-xs`}>
+            <Info
+              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-royal-strong)]"
+              aria-hidden="true"
+            />
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <p className="font-storybook text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+                  <SpoilerText text={note.title} />
+                </p>
+                {note.badge && (
+                  <span className="woff-badge-prism rounded-full px-2 py-0.5 text-[10px] font-bold">
+                    {note.badge}
+                  </span>
+                )}
+              </div>
+              <p className="leading-relaxed text-[var(--text-secondary)]">
+                <SpoilerText text={note.details} />
+              </p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+});
+
+export const WalkthroughShopUnlockDossier = memo(function WalkthroughShopUnlockDossier({
+  unlock,
+}: {
+  unlock: WalkthroughShopUnlock;
+}) {
+  return (
+    <details className="woff-details group rounded-xl border-2 border-[var(--border-gilt)] bg-[var(--bg-elevated)] p-2.5">
+      <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 px-1 py-1 text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+        <span className="inline-flex flex-wrap items-center gap-1.5">
+          <ShoppingBag
+            className="h-4 w-4 shrink-0 text-[var(--accent-prism-strong)]"
+            aria-hidden="true"
+          />
+          <span>
+            New Shop Stock &amp; Recommended Buys: <SpoilerText text={unlock.shopName} />
+          </span>
+          <span className="woff-badge-prism rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold">
+            {unlock.currency}
+          </span>
+          {unlock.temporaryNote && (
+            <span className="woff-badge-rose rounded-full px-2 py-0.5 text-[10px] font-bold">
+              Temporary Vendor
+            </span>
+          )}
+        </span>
+        <ChevronDown
+          className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+          aria-hidden="true"
+        />
+      </summary>
+
+      <div className="woff-stitch-t mt-2 space-y-2.5 px-1 pt-2.5 text-xs text-[var(--text-secondary)]">
+        <p>
+          <span className="font-bold text-[var(--text-primary)]">Unlock Trigger: </span>
+          <SpoilerText text={unlock.trigger} />
+        </p>
+
+        <div className="woff-callout-emerald flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
+          <Star
+            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-emerald-strong)]"
+            aria-hidden="true"
+          />
+          <p className="font-medium">
+            <span className="font-bold">Recommended Buys: </span>
+            <SpoilerText text={unlock.recommendedBuySummary} />
+          </p>
+        </div>
+
+        {unlock.temporaryNote && (
+          <div className="woff-callout-rose flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
+            <AlertTriangle
+              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-rose-strong)]"
+              aria-hidden="true"
+            />
+            <p className="font-medium">
+              <SpoilerText text={unlock.temporaryNote} />
+            </p>
+          </div>
+        )}
+
+        <div className="overflow-x-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-folio)]">
+          <table className="w-full border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                <th className="px-2.5 py-1.5">Item</th>
+                <th className="px-2.5 py-1.5">Cost</th>
+                <th className="px-2.5 py-1.5">Notes</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border-subtle)]">
+              {unlock.items.map((row) => (
+                <tr key={row.item}>
+                  <td className="px-2.5 py-1.5 font-semibold text-[var(--text-primary)]">
+                    <span className="inline-flex flex-wrap items-center gap-1.5">
+                      <span>
+                        <SpoilerText text={row.item} />
+                      </span>
+                      {row.recommended && (
+                        <span className="woff-badge-emerald rounded-full px-1.5 py-0.5 text-[10px] font-bold">
+                          ★ Recommended
+                        </span>
+                      )}
+                    </span>
+                  </td>
+                  <td className="whitespace-nowrap px-2.5 py-1.5 font-mono text-[11px] font-medium tabular-nums text-[var(--accent-prism-strong)]">
+                    {row.cost}
+                  </td>
+                  <td className="px-2.5 py-1.5 text-[var(--text-secondary)]">
+                    {row.note ? <SpoilerText text={row.note} /> : '—'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  );
+});
+
 export const DungeonPuzzleGuideBody = memo(function DungeonPuzzleGuideBody({
   sections,
 }: {
@@ -340,6 +495,13 @@ export const ChestAreaDossierBody = memo(function ChestAreaDossierBody({
             {ab}
           </span>
         ))}
+        {area.recoveryStatus && (
+          <span
+            className={`${RECOVERY_BADGE_META[area.recoveryStatus].badgeClass} rounded-full px-2.5 py-0.5 font-bold`}
+          >
+            {area.recoveryLabel ?? RECOVERY_BADGE_META[area.recoveryStatus].shortLabel}
+          </span>
+        )}
       </div>
 
       <div>

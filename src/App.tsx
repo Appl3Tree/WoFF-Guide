@@ -34,6 +34,7 @@ import {
   type GameIconComponent,
 } from './components/ui/GameIcons';
 import { lockBodyScroll, ModalShell } from './components/ui/ModalShell';
+import { PlaystyleModeSelector } from './components/ui/PlaystyleModeSelector';
 import type { NavigationRequest } from './components/ui/tabListNav';
 import { ModalErrorBoundary, ViewBoundary } from './components/ui/ViewBoundary';
 import { StorybookHubView } from './components/views/StorybookHubView';
@@ -145,11 +146,13 @@ function getSyncPillLabel(status: string, signedIn: boolean): string {
 export function App() {
   const {
     state,
+    playstyle,
     user,
     syncStatus,
     conflict,
     setSpoilerSafe,
     setTheme,
+    setPlaystyle,
     setActiveVolume,
     signOut,
   } = useGuideProgress();
@@ -168,8 +171,8 @@ export function App() {
   const prevEffectiveOverlayRef = useRef<OverlayKind | 'conflict'>('none');
 
   const summary = useMemo(
-    () => getProgressSummary(state.checked, state.preferences.platform),
-    [state.checked, state.preferences.platform],
+    () => getProgressSummary(state.checked, state.preferences.platform, playstyle),
+    [state.checked, state.preferences.platform, playstyle],
   );
 
   // Strict single active overlay: cloud conflict always preempts every other modal or drawer.
@@ -538,6 +541,7 @@ export function App() {
               </button>
             </div>
             <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
+              {playstyle === 'story' ? 'Story' : playstyle === 'platinum' ? 'Platinum' : '100%'} ·{' '}
               {summary.chestsOpened}/253 Chests · {summary.overallPercent}%
             </span>
           </div>
@@ -585,11 +589,28 @@ export function App() {
               })}
             </nav>
 
+            {/* Playstyle Mode 3-Way Switcher */}
+            <div className="woff-stitch-t pt-3">
+              <p className="mb-1.5 text-center font-storybook text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                Playstyle Mode
+              </p>
+              <PlaystyleModeSelector
+                value={playstyle}
+                onChange={setPlaystyle}
+                variant="rail"
+                ariaLabel="Sidebar playstyle mode selector"
+              />
+            </div>
+
             {/* WoFF-Inspired Status Plaque (echoing Funds / Play Time below the left menu) */}
             <div className="woff-inset space-y-2 p-3">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-storybook text-xs font-bold uppercase tracking-wider text-[var(--accent-prism-strong)]">
-                  Codex Progress
+                  {playstyle === 'story'
+                    ? 'Story Progress'
+                    : playstyle === 'platinum'
+                      ? 'Platinum Progress'
+                      : 'Codex Progress'}
                 </span>
                 <span className="font-mono text-sm font-medium tabular-nums text-[var(--accent-royal-strong)]">
                   {summary.overallPercent}%
@@ -811,6 +832,16 @@ export function App() {
                   );
                 })}
               </nav>
+
+              <div className="woff-stitch-t pt-4">
+                <p className="woff-chapter-ribbon mb-2.5">Playstyle Mode</p>
+                <PlaystyleModeSelector
+                  value={playstyle}
+                  onChange={setPlaystyle}
+                  variant="rail"
+                  ariaLabel="Mobile drawer playstyle mode selector"
+                />
+              </div>
 
               <div className="woff-stitch-t pt-4">
                 <p className="woff-chapter-ribbon mb-2.5">Jump to Volume</p>

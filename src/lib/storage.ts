@@ -3,6 +3,7 @@ import type {
   GuidePersistedState,
   GuidePlatform,
   GuidePreferences,
+  PlaystyleMode,
   ScopeTag,
   SyncConflict,
 } from '../types/guide';
@@ -12,6 +13,7 @@ export const SCHEMA_VERSION = 2 as const;
 export const LOCAL_STORAGE_KEY = 'woffGuide.state.v2';
 export const THEME_MIRROR_KEY = 'woffGuide.theme';
 export const AUTH_HINT_KEY = 'woffGuide.authHint';
+export const COMPANION_MIRROR_KEY = 'ff-guides:companion:woff' as const;
 export const EXPORT_FORMAT_ID = 'ff-perfect-guide-backup-v2';
 
 export const MAX_IMPORT_BYTES = 1_048_576;
@@ -78,6 +80,12 @@ const VALID_PLATFORMS: Record<GuidePlatform, true> = {
   switch: true,
 };
 
+const VALID_PLAYSTYLES: Record<PlaystyleMode, true> = {
+  story: true,
+  platinum: true,
+  '100%': true,
+};
+
 const VALID_WATCHPOINT_SET: Record<string, true> = Object.create(null);
 for (const watchpointId of VALID_WATCHPOINT_IDS) {
   VALID_WATCHPOINT_SET[watchpointId] = true;
@@ -133,6 +141,13 @@ export function isValidPlatform(value: unknown): value is GuidePlatform {
   return (
     typeof value === 'string' &&
     Object.prototype.hasOwnProperty.call(VALID_PLATFORMS, value)
+  );
+}
+
+export function isValidPlaystyle(value: unknown): value is PlaystyleMode {
+  return (
+    typeof value === 'string' &&
+    Object.prototype.hasOwnProperty.call(VALID_PLAYSTYLES, value)
   );
 }
 

@@ -114,7 +114,8 @@ export function TrophiesView({
   onConsumeNav,
   onNavigateView,
 }: TrophiesViewProps) {
-  const { state, isChecked, toggleChecked, setPlatform, setHideCompleted } = useGuideProgress();
+  const { state, playstyle, isChecked, toggleChecked, setPlatform, setHideCompleted } =
+    useGuideProgress();
   const spoilerSafe = state.preferences.spoilerSafe;
   const hideCompleted = state.preferences.hideCompleted;
   const platform = state.preferences.platform;
@@ -151,8 +152,8 @@ export function TrophiesView({
   }, [pendingNav, hideCompleted, setHideCompleted, platform, onConsumeNav]);
 
   const summary = useMemo(
-    () => getProgressSummary(state.checked, platform),
-    [state.checked, platform],
+    () => getProgressSummary(state.checked, platform, playstyle),
+    [state.checked, platform, playstyle],
   );
 
   const hasMaximaList = platform === 'xbox' || platform === 'switch' || showAllEditions;

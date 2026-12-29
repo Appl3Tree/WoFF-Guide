@@ -1,6 +1,7 @@
 // Pure ID arrays & progress summary calculator — ZERO imports for optimal bundle splitting.
 
 export type ProgressPlatform = 'ps4' | 'steam' | 'xbox' | 'switch';
+export type ProgressPlaystyle = 'story' | 'platinum' | '100%';
 
 function numberedIds(prefix: string, total: number, width: number): string[] {
   return Array.from({ length: total }, (_, i) => `${prefix}-${String(i + 1).padStart(width, '0')}`);
@@ -113,6 +114,21 @@ export const BASE_CHAMPION_IDS: string[] = ALL_CHAMPION_IDS.slice(0, 14);
 export const MAXIMA_CHAMPION_IDS: string[] = ALL_CHAMPION_IDS.slice(14, 20);
 
 export const ALL_COLISEUM_IDS: string[] = numberedIds('col', 110, 3);
+export const BASE_COLISEUM_IDS: string[] = ALL_COLISEUM_IDS.slice(0, 74);
+
+// Playstyle-specific walkthrough & safety bundles (zero duplicate IDs; exact subsets of ALL_TRACKABLE_IDS).
+export const STORY_MAIN_STEP_IDS: string[] = ALL_STORY_STEP_IDS.slice(0, 28); // vol1-01..vol4-08 through True Ending
+export const STORY_WATCHPOINT_IDS: string[] = ['int-27', 'chest-28']; // Non-repeatable Sunken Temple quest & 3 Quacheon 7 chests
+export const PLATINUM_BASE_STORY_STEP_IDS: string[] = [
+  ...STORY_MAIN_STEP_IDS,
+  'vol5-01',
+  'vol5-02',
+  'vol5-08',
+];
+export const PLATINUM_MAXIMA_INTERVENTION_IDS: string[] = [
+  ...BASE_INTERVENTION_IDS,
+  ...MAXIMA_INTERVENTION_IDS,
+];
 
 // All 247 Mirage Manual entries (210 Base + 19 Pre-Maxima DLC + 18 Maxima).
 // Pre-Maxima DLC Mirages are interleaved within #001..#229, so BASE_MIRAGE_IDS excludes them explicitly.
@@ -179,6 +195,7 @@ export const ALL_TRACKABLE_IDS: string[] = [
 
 export interface ProgressSummary {
   platform: ProgressPlatform;
+  playstyle: ProgressPlaystyle;
   storyDone: number;
   storyTotal: number;
   storyPercent: number;
@@ -258,24 +275,118 @@ function toPercent(done: number, total: number): number {
   return Math.floor((done * 100) / total);
 }
 
+const STORY_STEP_SET: Record<string, true> = Object.create(null);
+for (const id of STORY_MAIN_STEP_IDS) STORY_STEP_SET[id] = true;
+
+const PLATINUM_BASE_STEP_SET: Record<string, true> = Object.create(null);
+for (const id of PLATINUM_BASE_STORY_STEP_IDS) PLATINUM_BASE_STEP_SET[id] = true;
+
+export function isStepInPlaystyle(
+  stepId: string,
+  playstyle: ProgressPlaystyle,
+  platform: ProgressPlatform = 'ps4',
+): boolean {
+  if (playstyle === '100%') return true;
+  if (playstyle === 'story') {
+    return Object.prototype.hasOwnProperty.call(STORY_STEP_SET, stepId);
+  }
+  // 'platinum': PS4/Steam Platinum covers Base + EX Dungeons (excludes Maxima-only vol5-03..vol5-07);
+  // Xbox/Switch Maxima achievements include all 36 walkthrough steps.
+  if (platform === 'xbox' || platform === 'switch') return true;
+  return Object.prototype.hasOwnProperty.call(PLATINUM_BASE_STEP_SET, stepId);
+}
+
+export function getPlaystyleStepIds(
+  playstyle: ProgressPlaystyle,
+  platform: ProgressPlatform = 'ps4',
+): string[] {
+  if (playstyle === 'story') return STORY_MAIN_STEP_IDS;
+  if (playstyle === 'platinum' && platform !== 'xbox' && platform !== 'switch') {
+    return PLATINUM_BASE_STORY_STEP_IDS;
+  }
+  return ALL_STORY_STEP_IDS;
+}
+
+export function getPlaystyleTrackableSet(
+  playstyle: ProgressPlaystyle,
+  platform: ProgressPlatform = 'ps4',
+): Record<string, true> {
+  const out: Record<string, true> = Object.create(null);
+  const addAll = (ids: readonly string[]) => {
+    for (const id of ids) out[id] = true;
+  };
+
+  if (playstyle === 'story') {
+    addAll(STORY_MAIN_STEP_IDS);
+    addAll(STORY_WATCHPOINT_IDS);
+    return out;
+  }
+
+  if (playstyle === 'platinum') {
+    const isMaximaBuiltIn = platform === 'xbox' || platform === 'switch';
+    addAll(isMaximaBuiltIn ? ALL_STORY_STEP_IDS : PLATINUM_BASE_STORY_STEP_IDS);
+    addAll(isMaximaBuiltIn ? PLATINUM_MAXIMA_INTERVENTION_IDS : BASE_INTERVENTION_IDS);
+    addAll(ALL_MINIVENTURE_IDS);
+    addAll(ALL_CHEST_AREA_IDS);
+    addAll(ALL_MURKRIFT_IDS);
+    addAll(ALL_SECRET_AREA_IDS);
+    addAll(isMaximaBuiltIn ? ALL_PUZZLE_SWITCH_IDS : BASE_PUZZLE_SWITCH_IDS);
+    addAll(isMaximaBuiltIn ? ALL_CHAMPION_IDS : BASE_CHAMPION_IDS);
+    addAll(isMaximaBuiltIn ? ALL_COLISEUM_IDS : BASE_COLISEUM_IDS);
+    addAll(isMaximaBuiltIn ? ALL_MIRAGE_IDS : BASE_MIRAGE_IDS);
+    addAll(ALL_MIRAGE_BOARD_IDS);
+    addAll(
+      platform === 'xbox'
+        ? CORE_XBOX_ACHIEVEMENT_IDS
+        : platform === 'switch'
+          ? ALL_ACHIEVEMENT_IDS
+          : CORE_BASE_ACHIEVEMENT_IDS,
+    );
+    return out;
+  }
+
+  addAll(ALL_TRACKABLE_IDS);
+  return out;
+}
+
 export function getProgressSummary(
   checked: Record<string, true>,
   platform: ProgressPlatform = 'ps4',
+  playstyle: ProgressPlaystyle = '100%',
 ): ProgressSummary {
-  const storyDone = countChecked(ALL_STORY_STEP_IDS, checked);
-  const interventionsDone = countChecked(ALL_INTERVENTION_IDS, checked);
+  const isMaximaBuiltIn = platform === 'xbox' || platform === 'switch';
+  const activeStoryIds = getPlaystyleStepIds(playstyle, platform);
+  const activeInterventionIds =
+    playstyle === 'platinum'
+      ? isMaximaBuiltIn
+        ? PLATINUM_MAXIMA_INTERVENTION_IDS
+        : BASE_INTERVENTION_IDS
+      : ALL_INTERVENTION_IDS;
+  const activeSwitchIds =
+    playstyle === 'platinum' && !isMaximaBuiltIn
+      ? BASE_PUZZLE_SWITCH_IDS
+      : ALL_PUZZLE_SWITCH_IDS;
+  const activeChampionIds =
+    playstyle === 'platinum' && !isMaximaBuiltIn ? BASE_CHAMPION_IDS : ALL_CHAMPION_IDS;
+  const activeColiseumIds =
+    playstyle === 'platinum' && !isMaximaBuiltIn ? BASE_COLISEUM_IDS : ALL_COLISEUM_IDS;
+  const activeMirageIds =
+    playstyle === 'platinum' && !isMaximaBuiltIn ? BASE_MIRAGE_IDS : ALL_MIRAGE_IDS;
+
+  const storyDone = countChecked(activeStoryIds, checked);
+  const interventionsDone = countChecked(activeInterventionIds, checked);
   const baseInterventionsDone = countChecked(BASE_INTERVENTION_IDS, checked);
   const miniventuresDone = countChecked(ALL_MINIVENTURE_IDS, checked);
   const chestAreasDone = countChecked(ALL_CHEST_AREA_IDS, checked);
   const chestsOpened = countOpenedChests(checked);
   const murkriftsDone = countChecked(ALL_MURKRIFT_IDS, checked);
   const secretAreasDone = countChecked(ALL_SECRET_AREA_IDS, checked);
-  const switchesDone = countChecked(ALL_PUZZLE_SWITCH_IDS, checked);
+  const switchesDone = countChecked(activeSwitchIds, checked);
   const sealsDone = countChecked(MAXIMA_AIRSHIP_SEAL_IDS, checked);
-  const championsDone = countChecked(ALL_CHAMPION_IDS, checked);
+  const championsDone = countChecked(activeChampionIds, checked);
   const baseChampionsDone = countChecked(BASE_CHAMPION_IDS, checked);
-  const coliseumDone = countChecked(ALL_COLISEUM_IDS, checked);
-  const miragesDone = countChecked(ALL_MIRAGE_IDS, checked);
+  const coliseumDone = countChecked(activeColiseumIds, checked);
+  const miragesDone = countChecked(activeMirageIds, checked);
   const baseMiragesDone = countChecked(BASE_MIRAGE_IDS, checked);
   const boardsMasteredDone = countChecked(ALL_MIRAGE_BOARD_IDS, checked);
   const boardsGoalDone = Math.min(boardsMasteredDone, MIRAGE_BOARD_TARGET);
@@ -292,54 +403,62 @@ export function getProgressSummary(
         ? ALL_ACHIEVEMENT_IDS
         : CORE_BASE_ACHIEVEMENT_IDS;
 
-  const allPlatformAchievementIds =
-    platform === 'xbox' || platform === 'switch'
-      ? ALL_ACHIEVEMENT_IDS
-      : BASE_ACHIEVEMENT_IDS;
+  const allPlatformAchievementIds = isMaximaBuiltIn
+    ? ALL_ACHIEVEMENT_IDS
+    : BASE_ACHIEVEMENT_IDS;
 
   const achievementsDone = countChecked(coreAchievementIds, checked);
   const achievementsTotal = coreAchievementIds.length;
   const allAchievementsDone = countChecked(allPlatformAchievementIds, checked);
   const allAchievementsTotal = allPlatformAchievementIds.length;
 
-  // Boards contribute Math.min(boardsMasteredDone, 100) / 100 (the Legendary Caretaker target)
-  // so mastering any 100 of the 142 playable Silver Star boards reaches 100% completion.
+  // Playstyle-aware overall completion:
+  // - 'story': Main Story through True Ending (28 steps) + non-repeatable safety pair (int-27, chest-28) = 30.
+  // - 'platinum': Platform Platinum / 1,000G requirements (641 PS4/Steam; 743 Xbox; 744 Switch).
+  // - '100%': Full Grymoire Codex with 100-board mastery cap (735 PS4/Steam; 744 Xbox; 745 Switch).
+  const storySafetyDone = countChecked(STORY_WATCHPOINT_IDS, checked);
+
   const overallDone =
-    storyDone +
-    interventionsDone +
-    miniventuresDone +
-    chestAreasDone +
-    murkriftsDone +
-    secretAreasDone +
-    switchesDone +
-    championsDone +
-    coliseumDone +
-    miragesDone +
-    boardsGoalDone +
-    achievementsDone;
+    playstyle === 'story'
+      ? storyDone + storySafetyDone
+      : storyDone +
+        interventionsDone +
+        miniventuresDone +
+        chestAreasDone +
+        murkriftsDone +
+        secretAreasDone +
+        switchesDone +
+        championsDone +
+        coliseumDone +
+        miragesDone +
+        boardsGoalDone +
+        achievementsDone;
 
   const overallTotal =
-    ALL_STORY_STEP_IDS.length +
-    ALL_INTERVENTION_IDS.length +
-    ALL_MINIVENTURE_IDS.length +
-    ALL_CHEST_AREA_IDS.length +
-    ALL_MURKRIFT_IDS.length +
-    ALL_SECRET_AREA_IDS.length +
-    ALL_PUZZLE_SWITCH_IDS.length +
-    ALL_CHAMPION_IDS.length +
-    ALL_COLISEUM_IDS.length +
-    ALL_MIRAGE_IDS.length +
-    MIRAGE_BOARD_TARGET +
-    achievementsTotal;
+    playstyle === 'story'
+      ? activeStoryIds.length + STORY_WATCHPOINT_IDS.length
+      : activeStoryIds.length +
+        activeInterventionIds.length +
+        ALL_MINIVENTURE_IDS.length +
+        ALL_CHEST_AREA_IDS.length +
+        ALL_MURKRIFT_IDS.length +
+        ALL_SECRET_AREA_IDS.length +
+        activeSwitchIds.length +
+        activeChampionIds.length +
+        activeColiseumIds.length +
+        activeMirageIds.length +
+        MIRAGE_BOARD_TARGET +
+        achievementsTotal;
 
   return {
     platform,
+    playstyle,
     storyDone,
-    storyTotal: ALL_STORY_STEP_IDS.length,
-    storyPercent: toPercent(storyDone, ALL_STORY_STEP_IDS.length),
+    storyTotal: activeStoryIds.length,
+    storyPercent: toPercent(storyDone, activeStoryIds.length),
     interventionsDone,
-    interventionsTotal: ALL_INTERVENTION_IDS.length,
-    interventionsPercent: toPercent(interventionsDone, ALL_INTERVENTION_IDS.length),
+    interventionsTotal: activeInterventionIds.length,
+    interventionsPercent: toPercent(interventionsDone, activeInterventionIds.length),
     baseInterventionsDone,
     baseInterventionsTotal: BASE_INTERVENTION_IDS.length,
     miniventuresDone,
@@ -358,21 +477,21 @@ export function getProgressSummary(
     secretAreasTotal: ALL_SECRET_AREA_IDS.length,
     secretAreasPercent: toPercent(secretAreasDone, ALL_SECRET_AREA_IDS.length),
     switchesDone,
-    switchesTotal: ALL_PUZZLE_SWITCH_IDS.length,
-    switchesPercent: toPercent(switchesDone, ALL_PUZZLE_SWITCH_IDS.length),
+    switchesTotal: activeSwitchIds.length,
+    switchesPercent: toPercent(switchesDone, activeSwitchIds.length),
     sealsDone,
     sealsTotal: MAXIMA_AIRSHIP_SEAL_IDS.length,
     championsDone,
-    championsTotal: ALL_CHAMPION_IDS.length,
-    championsPercent: toPercent(championsDone, ALL_CHAMPION_IDS.length),
+    championsTotal: activeChampionIds.length,
+    championsPercent: toPercent(championsDone, activeChampionIds.length),
     baseChampionsDone,
     baseChampionsTotal: BASE_CHAMPION_IDS.length,
     coliseumDone,
-    coliseumTotal: ALL_COLISEUM_IDS.length,
-    coliseumPercent: toPercent(coliseumDone, ALL_COLISEUM_IDS.length),
+    coliseumTotal: activeColiseumIds.length,
+    coliseumPercent: toPercent(coliseumDone, activeColiseumIds.length),
     miragesDone,
-    miragesTotal: ALL_MIRAGE_IDS.length,
-    miragesPercent: toPercent(miragesDone, ALL_MIRAGE_IDS.length),
+    miragesTotal: activeMirageIds.length,
+    miragesPercent: toPercent(miragesDone, activeMirageIds.length),
     baseMiragesDone,
     baseMiragesTotal: BASE_MIRAGE_IDS.length,
     boardsMasteredDone,

@@ -413,6 +413,8 @@ export const INTERVENTION_QUESTS: InterventionQuest[] = [
     "rewards": "Initial: Cenchos Memento (x1); Watera Seed (x1) (One-time clear; non-repeatable)",
     "trophyNote": "Opens Secret Quacheon 7 (Secret Area #14 for 'Thirst for the Undiscovered' + 3 chests for 'Treasure Liberator').",
     "warningNote": "ONE-TIME NON-REPEATABLE QUEST: Cannot be replayed once cleared. Enter Sunken Temple — Secret Quacheon 7 and open ALL 3 treasure chests immediately; Phase 1 Shantotto (360k HP) also has optional one-time victory dialogue if defeated instead of surviving.",
+    "recoveryStatus": "permanent",
+    "recoveryLabel": "Permanent One-Time Quest · Loot 3 Secret Quacheon 7 Chests Immediately",
     "tags": [
       "base",
       "watchpoint"
@@ -1485,6 +1487,8 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     ],
     "notoriousChests": "Requires Smash + an 11+ Weight / 100+ Earth Resistance stack on the Slip 3 Puzzle Switch (permanently shifts Slip 3 to Form 2) to reach the Elixir chest and Secret Slip (Holy Dragon).",
     "revisitNote": "Revisit with high Earth Resistance Mirages.",
+    "recoveryStatus": "irreversible-shift",
+    "recoveryLabel": "Irreversible Slip 3 Form 2 Shift · All 8 Chests Stay Reachable",
     "tags": [
       "base"
     ]
@@ -1505,6 +1509,8 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     ],
     "notoriousChests": "Both chests require Jiant form (also check the tree by the Gate in Maxima for Old Journalist Notes 2).",
     "revisitNote": "Temporarily inaccessible during Ch. 20 crisis; reopens after True Ending.",
+    "recoveryStatus": "temporary-lockout",
+    "recoveryLabel": "Temporary Ch. 20 Lockout · Reopens Post-True Ending",
     "tags": [
       "base",
       "watchpoint"
@@ -1622,6 +1628,8 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     ],
     "notoriousChests": "Switch to Jiant form to open the chest (and grab Old Journalist Notes 3 in the right-hand corner near the Gate in Maxima).",
     "revisitNote": "Temporarily Cogna-locked in Ch. 20–21; reopens post-True Ending.",
+    "recoveryStatus": "temporary-lockout",
+    "recoveryLabel": "Temporary Ch. 20–21 Lockout · Reopens Post-True Ending",
     "tags": [
       "base",
       "watchpoint"
@@ -2138,6 +2146,8 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     ],
     "notoriousChests": "WATCHPOINT: 3 of the 14 chests sit inside Secret Quacheon 7, unlocked ONLY by clearing non-repeatable Intervention Quest #27 'The Sunken Temple’s Secret'. Open all 3 chests immediately!",
     "revisitNote": "Revisit Quacheon 7 during or after Intervention #27.",
+    "recoveryStatus": "permanent",
+    "recoveryLabel": "Permanent One-Time Quest Unlock (int-27) · Loot All 3 Secret Quacheon 7 Chests Immediately",
     "tags": [
       "base",
       "watchpoint"

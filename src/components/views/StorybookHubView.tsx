@@ -10,9 +10,14 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import {
-  ALL_STORY_STEP_IDS,
+  getPlaystyleStepIds,
   getProgressSummary,
 } from '../../data/progressIds';
+import {
+  getNextUncheckedCutoff,
+  PLAYSTYLE_OPTIONS,
+  RECOVERY_BADGE_META,
+} from '../../lib/companion';
 import {
   BASE_INTERVENTION_COUNT,
   CRITICAL_WATCHPOINTS,
@@ -40,6 +45,7 @@ import {
   TreasureChestIcon,
 } from '../ui/GameIcons';
 import { MirageSizePin } from '../ui/MirageSizePin';
+import { PlaystyleModeSelector } from '../ui/PlaystyleModeSelector';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { handleTabListKeyDown } from '../ui/tabListNav';
@@ -69,12 +75,23 @@ const PLATFORM_OPTIONS: readonly {
 ];
 
 export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
-  const { state, setPlatform, toggleReviewedWatchpoint } = useGuideProgress();
+  const { state, playstyle, setPlatform, setPlaystyle, toggleReviewedWatchpoint } =
+    useGuideProgress();
   const [primerTab, setPrimerTab] = useState<PrimerTabId>('stacking');
 
   const summary = useMemo(
-    () => getProgressSummary(state.checked, state.preferences.platform),
-    [state.checked, state.preferences.platform],
+    () => getProgressSummary(state.checked, state.preferences.platform, playstyle),
+    [state.checked, state.preferences.platform, playstyle],
+  );
+
+  const activePlaystyleMeta = useMemo(
+    () => PLAYSTYLE_OPTIONS.find((opt) => opt.id === playstyle) ?? PLAYSTYLE_OPTIONS[2]!,
+    [playstyle],
+  );
+
+  const nextCutoff = useMemo(
+    () => getNextUncheckedCutoff(state.checked, playstyle, state.preferences.platform),
+    [state.checked, playstyle, state.preferences.platform],
   );
 
   const continueTarget = useMemo(() => {
@@ -90,7 +107,8 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       };
     }
 
-    const firstUnchecked = ALL_STORY_STEP_IDS.find(
+    const activeStepIds = getPlaystyleStepIds(playstyle, state.preferences.platform);
+    const firstUnchecked = activeStepIds.find(
       (id) => !Object.prototype.hasOwnProperty.call(state.checked, id),
     );
     if (firstUnchecked) {
@@ -109,15 +127,27 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       };
     }
 
-    const finalVol = WALKTHROUGH_VOLUME_META[WALKTHROUGH_VOLUME_META.length - 1]!;
+    const finalStepId = activeStepIds[activeStepIds.length - 1] ?? 'vol5-08';
+    const finalVol =
+      WALKTHROUGH_VOLUME_META.find((v) => v.stepIds.includes(finalStepId)) ??
+      WALKTHROUGH_VOLUME_META[WALKTHROUGH_VOLUME_META.length - 1]!;
     return {
       volume: finalVol.volume,
-      stepId: finalVol.stepIds[finalVol.stepIds.length - 1],
+      stepId: finalStepId,
       isManual: false,
       ctaLabel: 'Continue Your Adventure',
-      caption: 'All 36 walkthrough milestones cleared — review Postgame & Maxima Endgame',
+      caption:
+        playstyle === 'story'
+          ? 'All 28 main-story steps cleared — switch to Platinum or True 100% for EX Dungeons & Maxima!'
+          : `All ${activeStepIds.length} walkthrough milestones cleared — review Postgame & Maxima Endgame`,
     };
-  }, [state.checked, state.preferences.routeBookmark, summary.storyDone]);
+  }, [
+    state.checked,
+    state.preferences.routeBookmark,
+    state.preferences.platform,
+    playstyle,
+    summary.storyDone,
+  ]);
 
   const reviewedSet = useMemo(
     () => new Set(state.preferences.reviewedWatchpoints),
@@ -300,9 +330,11 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
             {/* Live Adventure Bookplate Stamps */}
             <div className="space-y-2.5 rounded-xl border-2 border-dashed border-[var(--border-gilt-soft)] bg-[var(--bg-folio)] p-3">
               <div className="flex flex-wrap items-center justify-between gap-1.5">
-                <span className="woff-codex-flourish">Adventure Bookplate</span>
+                <span className="woff-codex-flourish">
+                  {activePlaystyleMeta.shortLabel} Bookplate
+                </span>
                 <span className="whitespace-nowrap font-mono text-sm font-bold tabular-nums text-[var(--accent-royal-strong)]">
-                  {summary.overallPercent}% Complete
+                  {summary.overallPercent}% ({summary.overallDone}/{summary.overallTotal})
                 </span>
               </div>
 
@@ -420,6 +452,47 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
             <span>Open Interventions</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
+        </div>
+
+        {/* 3-Way Playstyle Mode Selector + Live Next Watchpoint Cutoff */}
+        <div className="woff-stitch-t mt-5 space-y-3 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="font-storybook text-base font-bold text-[var(--text-primary)]">
+                Playstyle Mode
+              </h3>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Recalculates completion totals and tailors your walkthrough while NEVER hiding
+                one-time watchpoints or pre-cutoff gates.
+              </p>
+            </div>
+            {nextCutoff ? (
+              <button
+                type="button"
+                onClick={() =>
+                  onNavigateView('walkthrough', nextCutoff.gate.volume, nextCutoff.gate.stepId)
+                }
+                className="woff-badge-prism woff-touch inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold"
+              >
+                <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>
+                  Next Cutoff: Vol. {nextCutoff.gate.volume} ({nextCutoff.remainingIds.length} open)
+                </span>
+              </button>
+            ) : (
+              <span className="woff-badge-emerald inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>All Pre-Cutoff Gates Safe to Advance</span>
+              </span>
+            )}
+          </div>
+
+          <PlaystyleModeSelector
+            value={playstyle}
+            onChange={setPlaystyle}
+            variant="cards"
+            ariaLabel="Hub playstyle mode selector"
+          />
         </div>
       </section>
 
@@ -610,10 +683,12 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                 <GrymoireStorybookIcon className="h-5 w-5 shrink-0" />
                 <div>
                   <h2 className="font-storybook text-xl font-bold text-[var(--text-primary)]">
-                    Grymoire Completion Ledger
+                    {activePlaystyleMeta.shortLabel} Ledger
                   </h2>
                   <p className="text-xs text-[var(--text-secondary)]">
-                    Click any ledger row to open its tracker
+                    {playstyle === 'story'
+                      ? 'Story mode tracks all 28 main-story steps + Secret Quacheon 7 (30 core); extra rows stay open below'
+                      : 'Click any ledger row to open its tracker'}
                   </p>
                 </div>
               </div>
@@ -782,6 +857,11 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                               : wp.severity === 'medium'
                                 ? 'Watchpoint'
                                 : 'Reassurance'}
+                          </span>
+                          <span
+                            className={`${RECOVERY_BADGE_META[wp.recoveryStatus].badgeClass} rounded-md px-1.5 py-0.5 text-[10px] font-bold`}
+                          >
+                            {wp.recoveryLabel}
                           </span>
                           <span className="text-[11px] font-semibold text-[var(--text-muted)]">
                             Vol. {wp.volume}

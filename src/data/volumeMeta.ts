@@ -1,4 +1,8 @@
-import type { WalkthroughVolumeMeta } from '../types/guide';
+import type {
+  PreCutoffGateDefinition,
+  RecoveryStatus,
+  WalkthroughVolumeMeta,
+} from '../types/guide';
 import type { ValidWatchpointId } from '../lib/storage';
 
 // Lightweight catalog counts — ZERO runtime imports of heavy data files for optimal chunk splitting.
@@ -87,6 +91,8 @@ export interface CriticalWatchpoint {
   title: string;
   summary: string;
   severity: 'high' | 'medium' | 'low';
+  recoveryStatus: RecoveryStatus;
+  recoveryLabel: string;
 }
 
 // Synced 1:1 (exact IDs and order) with src/lib/storage.ts VALID_WATCHPOINT_IDS
@@ -99,6 +105,8 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     summary:
       'Intervention Quest “The Sunken Temple’s Secret” cannot be replayed once cleared. It permanently opens Secret Quacheon 7 with 3 chests required for Treasure Liberator — loot all 3 chests right away (and note the optional one-time Shantotto victory dialogue).',
     severity: 'high',
+    recoveryStatus: 'permanent',
+    recoveryLabel: 'Permanent One-Time Quest · Loot 3 Chests Immediately',
   },
   {
     id: 'wp-41-interventions-before-true-boss',
@@ -108,6 +116,8 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     summary:
       'Finish all 41 Base Intervention Quests (82 Arma Gems) before telling Serafie “Yes” for Operation Salvation so EX Dungeons A, B, and C unlock immediately upon the True Ending without re-fighting the final boss.',
     severity: 'high',
+    recoveryStatus: 'recoverable',
+    recoveryLabel: 'Recoverable via Final-Boss Replay · Do Before True Boss',
   },
   {
     id: 'wp-99-mirajewel-cap',
@@ -117,6 +127,8 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     summary:
       'You can hold at most 99 Mirajewels at once. Discard duplicate low-tier jewels before finishing Mirage Boards or claiming Champion Jewels (especially Noctis’s Jewel after Besaid fishing).',
     severity: 'high',
+    recoveryStatus: 'inventory-cap',
+    recoveryLabel: 'Inventory-Cap Trap · Keep Slots Open (<99)',
   },
   {
     id: 'wp-sandstalker-maduin',
@@ -126,6 +138,8 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     summary:
       'Win “The Five Cogna Lords: Figaro” with 0 player unit deaths to earn Maduin Memento. Base counts enemy turns (<20 total turns = 10 player turns); Maxima patched enemy turns out (<20 player turns).',
     severity: 'medium',
+    recoveryStatus: 'recoverable',
+    recoveryLabel: 'Recoverable · Free Quest #19 Replay Anytime',
   },
   {
     id: 'wp-unstacked-lann-quacho',
@@ -135,6 +149,8 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     summary:
       'For “Accursed Man-thing!”, Lann MUST be unstacked when landing the final hit on Quacho Queen. Missed it in Ch. 18? Revisit the Sunken Temple throne room and speak to her as Reynn anytime.',
     severity: 'medium',
+    recoveryStatus: 'recoverable',
+    recoveryLabel: 'Recoverable · Replay via Reynn in Throne Room',
   },
   {
     id: 'wp-jiant-form-town-chests',
@@ -144,6 +160,8 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     summary:
       'Nine trophy-counting chests sit on high ledges or rooftops unreachable as Lilikin: Cornelia, Sherlotta’s Solace, Saronia Harbor (×2), Agarthir, Nibelheim, Tometown Library, Port Besaid, and Airship Interior.',
     severity: 'medium',
+    recoveryStatus: 'recoverable',
+    recoveryLabel: 'Zero Permanent Missables · Revisit via Gate / Postgame',
   },
   {
     id: 'wp-temporary-cogna-lockout',
@@ -153,6 +171,8 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     summary:
       'Several towns (including Saronia Harbor and Agarthir) close temporarily during the Chapter 20–Postscript world crisis. Nothing is lost permanently — every location reopens after the True Ending.',
     severity: 'low',
+    recoveryStatus: 'temporary-lockout',
+    recoveryLabel: 'Temporary Lockout · Reopens Post-True Ending',
   },
   {
     id: 'wp-silver-star-100-boards',
@@ -162,6 +182,213 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     summary:
       'Each completed transfiguration line awards a Silver Star and counts as +1 toward Legendary Caretaker. Gold Stars (100% genus sync) are optional; prioritize Lv. 45–60 standalone ★ and DLC boards in EX Dungeon Z.',
     severity: 'medium',
+    recoveryStatus: 'recoverable',
+    recoveryLabel: 'Postgame Cleanup · Zero Permanent Missables',
+  },
+];
+
+export interface StoryStepBriefMeta {
+  id: string;
+  volume: number;
+  chapterLabel: string;
+  safeTitle: string;
+}
+
+// Lightweight step captions for eager Hub & Companion mirror (ZERO heavy catalog imports).
+export const STORY_STEP_BRIEF_META: readonly StoryStepBriefMeta[] = [
+  { id: 'vol1-01', volume: 1, chapterLabel: 'Prologue & Ch. 1', safeTitle: 'Nine Wood Hills & Wellspring Woods' },
+  { id: 'vol1-02', volume: 1, chapterLabel: 'Ch. 2', safeTitle: 'Cornelia & Cornelia Region' },
+  { id: 'vol1-03', volume: 1, chapterLabel: 'Ch. 3', safeTitle: 'The Nether Nebula & Starter Trio' },
+  { id: 'vol1-04', volume: 1, chapterLabel: 'Ch. 4', safeTitle: 'The Watchplains & Coliseum Opening' },
+  { id: 'vol1-05', volume: 1, chapterLabel: 'Ch. 5', safeTitle: 'Pyreglow Forest & The Girl’s Tearoom' },
+  { id: 'vol1-06', volume: 1, chapterLabel: 'Ch. 6–7', safeTitle: 'Sherlotta’s Solace & Icicle Ridge' },
+  { id: 'vol1-07', volume: 1, chapterLabel: 'Ch. 8–9', safeTitle: 'Saronia Docks (20 Chests) & Rainbow Shore' },
+  { id: 'vol2-01', volume: 2, chapterLabel: 'Ch. 10', safeTitle: 'The Dragon Scars & Mega Red Dragon' },
+  { id: 'vol2-02', volume: 2, chapterLabel: 'Ch. 11', safeTitle: 'Nibelheim & Valley Seven' },
+  { id: 'vol2-03', volume: 2, chapterLabel: 'Ch. 12', safeTitle: 'The Windswept Mire & Golden Flan' },
+  { id: 'vol2-04', volume: 2, chapterLabel: 'Ch. 13', safeTitle: 'Desert Caravan & The Phantom Sands' },
+  { id: 'vol2-05', volume: 2, chapterLabel: 'Ch. 14', safeTitle: 'Figaro Castle & Underground Prison' },
+  { id: 'vol2-06', volume: 2, chapterLabel: 'Ch. 15', safeTitle: 'Mako Reactor 0 & Figaro Miniventures' },
+  { id: 'vol2-07', volume: 2, chapterLabel: 'Mid-Game Prep', safeTitle: 'Coliseum: Nebula Nitwits & Calling Ramuh' },
+  { id: 'vol3-01', volume: 3, chapterLabel: 'Ch. 16', safeTitle: 'Clash on Big Bridge & Gilgamesh' },
+  { id: 'vol3-02', volume: 3, chapterLabel: 'Ch. 17', safeTitle: 'Tometown & The Train Graveyard' },
+  { id: 'vol3-03', volume: 3, chapterLabel: 'Ch. 18 (Towns)', safeTitle: 'Port Besaid & Young Mirage Hunter' },
+  { id: 'vol3-04', volume: 3, chapterLabel: 'Ch. 18 (Dungeon)', safeTitle: 'The Sunken Temple & Secret Quacheon 7' },
+  { id: 'vol3-05', volume: 3, chapterLabel: 'Ch. 19', safeTitle: 'Nonary Region & The Crystal Tower' },
+  { id: 'vol3-06', volume: 3, chapterLabel: 'Ch. 20', safeTitle: 'The Ultima Gate & Balamb Garden' },
+  { id: 'vol4-01', volume: 4, chapterLabel: 'Ch. 21 (Part 1)', safeTitle: 'Airship Murkrifts & Figaro Sandstalker' },
+  { id: 'vol4-02', volume: 4, chapterLabel: 'Ch. 21 (Part 2)', safeTitle: 'Four Cogna Lords & Base Minigames' },
+  { id: 'vol4-03', volume: 4, chapterLabel: 'Ch. 21 (Part 3)', safeTitle: 'Post-Cogna-Lords Tearoom Sweep' },
+  { id: 'vol4-04', volume: 4, chapterLabel: 'Ch. 21 (Part 4)', safeTitle: 'Agarthir Cathedral & The Chainroad' },
+  { id: 'vol4-05', volume: 4, chapterLabel: 'Ch. 21 Finale', safeTitle: 'Castle Exnine (27 Chests) & Normal Ending' },
+  { id: 'vol4-06', volume: 4, chapterLabel: 'Postscript (Part 1)', safeTitle: 'Reload Save & Subdue the Seven Pleiades' },
+  { id: 'vol4-07', volume: 4, chapterLabel: 'Postscript (Part 2)', safeTitle: 'Vestiges of Life & The 41-Quest EX Gate' },
+  { id: 'vol4-08', volume: 4, chapterLabel: 'Postscript Finale', safeTitle: 'Operation Salvation & The True Ending' },
+  { id: 'vol5-01', volume: 5, chapterLabel: 'Postgame EX', safeTitle: 'EX Dungeons A, B, C & Z (253 Chests)' },
+  { id: 'vol5-02', volume: 5, chapterLabel: 'Postgame Mastery', safeTitle: 'EX Dungeon Z Farm & 100 Mastered Boards' },
+  { id: 'vol5-03', volume: 5, chapterLabel: 'Maxima Endgame (1/5)', safeTitle: 'Maxima Interventions, Noctis Fishing & 20 Jewels' },
+  { id: 'vol5-04', volume: 5, chapterLabel: 'Maxima Endgame (2/5)', safeTitle: 'Maxima Hidden Dungeon & Garland' },
+  { id: 'vol5-05', volume: 5, chapterLabel: 'Maxima Endgame (3/5)', safeTitle: 'Six Airship Seals & Sealed Secret Dragon' },
+  { id: 'vol5-06', volume: 5, chapterLabel: 'Maxima Endgame (4/5)', safeTitle: 'Nine Bean Coffee Challenge' },
+  { id: 'vol5-07', volume: 5, chapterLabel: 'Maxima Finale (5/5)', safeTitle: 'Plaza 99 Rematch & The Secret Ending' },
+  { id: 'vol5-08', volume: 5, chapterLabel: '100% Completion', safeTitle: 'Coliseum Roster, Time Attacks & True Grymoirian' },
+];
+
+const ALL_41_BASE_INTERVENTIONS: string[] = Array.from(
+  { length: 41 },
+  (_, i) => `int-${String(i + 1).padStart(2, '0')}`,
+);
+
+// Live Pre-Cutoff "Before You Leave / Safe to Advance?" Gate definitions.
+export const PRE_CUTOFF_GATES: readonly PreCutoffGateDefinition[] = [
+  {
+    id: 'gate-icicle-ridge-switch',
+    volume: 1,
+    stepId: 'vol1-06',
+    position: 'before',
+    title: 'Icicle Ridge Irreversible Switch & Early Jiant Chests Gate',
+    subtitle: 'Vol. I · Ch. 6–7 — Slip 3 Puzzle Switch permanently transforms Slip 3 into Form 2',
+    recoveryStatus: 'irreversible-shift',
+    recoveryLabel: 'Irreversible Map Shift · All 8 Chests Stay Reachable in Form 2',
+    storyIds: ['sw-03', 'chest-09'],
+    platinumBaseIds: ['chest-02', 'chest-08', 'sw-03', 'chest-09', 'sec-04'],
+    hundredPercentIds: ['chest-02', 'chest-08', 'sw-03', 'chest-09', 'sec-04'],
+    safeMessage:
+      'Safe to Advance — Icicle Ridge’s irreversible Slip 3 switch and early Jiant/Ice Region pickups are all accounted for.',
+    warningSummary:
+      'Triggering the Slip 3 Puzzle Switch (11 Wt / 100 Earth + Smash) permanently shifts Slip 3 to Form 2. Clear these Ice Region & early Jiant town items now or revisit via Gate.',
+  },
+  {
+    id: 'gate-vol1-exit-saronia',
+    volume: 1,
+    stepId: 'vol1-07',
+    position: 'after',
+    title: 'Before Leaving Volume I — Saronia 20-Chest & Harbor Check',
+    subtitle: 'Vol. I Exit · Ch. 8–9 — Saronia Harbor closes temporarily during the Ch. 20 crisis',
+    recoveryStatus: 'temporary-lockout',
+    recoveryLabel: 'Temporary Ch. 20 Lockout · Reopens Post-True Ending',
+    storyIds: ['chest-10', 'chest-11'],
+    platinumBaseIds: ['chest-10', 'chest-11', 'sec-05', 'champ-01', 'champ-02'],
+    hundredPercentIds: ['chest-10', 'chest-11', 'sec-05', 'champ-01', 'champ-02'],
+    safeMessage:
+      'Safe to Advance to Volume II — All 20 Saronia Docks chests (including Ghost Ship 11 & 3 Mimics) and Saronia Harbor Jiant chests are cleared!',
+    warningSummary:
+      'Finish Saronia Harbor’s Jiant chests (2) and Saronia Docks’ exact 20 chests (ring bells 2-1-3 for the Secret Ghost Ship) before leaving Volume I.',
+  },
+  {
+    id: 'gate-vol2-exit-ophion-ramuh',
+    volume: 2,
+    stepId: 'vol2-07',
+    position: 'after',
+    title: 'Before Leaving Volume II — Ophion, Mako Meltdown & Ramuh Prep',
+    subtitle: 'Vol. II Exit · Ch. 13–15 — Temporary Ophion vendor & Volume IV Ramuh prerequisite',
+    recoveryStatus: 'recoverable',
+    recoveryLabel: 'Recoverable · Ophion 1 Vendor Closes After Ch. 14',
+    storyIds: ['chest-20', 'chest-21'],
+    platinumBaseIds: ['mini-06', 'chest-14', 'chest-20', 'chest-21', 'sec-11', 'col-041'],
+    hundredPercentIds: ['mini-06', 'chest-14', 'chest-20', 'chest-21', 'sec-11', 'col-041'],
+    safeMessage:
+      'Safe to Advance to Volume III — Caravan Flan request, Agarthir Jiant chest, Prison/Reactor chests, and Nebula Nitwits (Ramuh unlock) are all checked off!',
+    warningSummary:
+      'Clear Nebula Nitwits now so Ramuh enters the Coliseum before Volume IV, disable Mako Reactor 0’s meltdown at Sector 4 East for Secret Sector, and sweep Agarthir before Ch. 20.',
+  },
+  {
+    id: 'gate-sunken-temple-quacheon7',
+    volume: 3,
+    stepId: 'vol3-04',
+    position: 'after',
+    title: 'Sunken Temple Non-Repeatable Quacheon 7 & Unstacked Lann Gate',
+    subtitle: 'Vol. III · Ch. 18 & Ch. 21 — Intervention #27 cannot be replayed once cleared',
+    recoveryStatus: 'permanent',
+    recoveryLabel: 'Permanent One-Time Quest · Loot All 3 Quacheon 7 Chests Immediately',
+    storyIds: ['int-27', 'chest-28'],
+    platinumBaseIds: ['int-27', 'chest-28', 'sec-14', 'ach-38'],
+    hundredPercentIds: ['int-27', 'chest-28', 'sec-14', 'ach-38'],
+    safeMessage:
+      'Safe to Advance — Non-repeatable Intervention #27 (“The Sunken Temple’s Secret”), all 14 Sunken Temple chests (including Secret Quacheon 7’s 3), and Quacho Queen’s trophy are secured!',
+    warningSummary:
+      'Unstack Lann before landing the final blow on Quacho Queen, and once Intervention #27 unlocks in Ch. 21, loot all 3 Secret Quacheon 7 chests immediately (Curaga Mirajewel + 2 Seeds)!',
+  },
+  {
+    id: 'gate-ch20-temporary-lockout',
+    volume: 3,
+    stepId: 'vol3-06',
+    position: 'before',
+    title: 'Before Crossing The Ultima Gate — Ch. 20 Temporary Town Lockout Check',
+    subtitle: 'Vol. III Exit · Ch. 20 — Saronia Harbor & Agarthir pause until after the True Ending',
+    recoveryStatus: 'temporary-lockout',
+    recoveryLabel: 'Zero Permanent Missables · All Towns Reopen Post-True Ending',
+    storyIds: ['chest-10', 'chest-14', 'chest-33'],
+    platinumBaseIds: ['chest-10', 'chest-14', 'chest-33', 'champ-13', 'champ-14'],
+    platinumMaximaIds: ['chest-10', 'chest-14', 'chest-33', 'champ-13', 'champ-14', 'champ-20'],
+    hundredPercentIds: ['chest-10', 'chest-14', 'chest-33', 'champ-13', 'champ-14', 'champ-20'],
+    safeMessage:
+      'Safe to Advance to Volume IV — Every temporarily closing town pickup and Airship Champion unlock is already secured!',
+    warningSummary:
+      'Saronia Harbor and Agarthir temporarily close during the late-game crisis (everything reopens permanently after the True Ending, so zero trophies can ever be lost).',
+  },
+  {
+    id: 'gate-41-interventions-salvation',
+    volume: 4,
+    stepId: 'vol4-08',
+    position: 'before',
+    title: 'Postscript 41-Intervention Pre-Boss Gate (Before Operation Salvation)',
+    subtitle: 'Vol. IV Finale · Tell Serafie “Yes” ONLY after clearing all 41 Base Interventions to open EX Dungeons A/B/C immediately',
+    recoveryStatus: 'recoverable',
+    recoveryLabel: 'Recoverable via Final-Boss Replay · Clear All 41 Now to Avoid Rematch',
+    storyIds: ['int-27', 'chest-28', 'int-37', 'int-38', 'int-39', 'int-40'],
+    platinumBaseIds: [...ALL_41_BASE_INTERVENTIONS, 'chest-28', 'mini-32', 'mini-35'],
+    hundredPercentIds: [...ALL_41_BASE_INTERVENTIONS, 'chest-28', 'mini-32', 'mini-35'],
+    safeMessage:
+      'Safe to Advance — All required Pre-Salvation Interventions & Quacheon 7 checks are cleared! Tell Serafie “Yes” to unlock EX Dungeons A, B, and C immediately after the True Ending.',
+    warningSummary:
+      'Hold before confirming Operation Salvation! Complete every remaining Base Intervention below so EX Dungeons A, B, and C open immediately without re-fighting the final boss.',
+  },
+  {
+    id: 'gate-99-mirajewel-maxima',
+    volume: 5,
+    stepId: 'vol5-03',
+    position: 'before',
+    title: '99-Mirajewel Cap & Postgame EX / Maxima Readiness Gate',
+    subtitle: 'Vol. V · Clear duplicate Mirajewels below 99 before Noctis Fishing & Champion Jewels',
+    recoveryStatus: 'inventory-cap',
+    recoveryLabel: 'Inventory-Cap Trap · Keep Mirajewel Slots Open (<99)',
+    storyIds: [],
+    platinumBaseIds: ['chest-35', 'chest-36', 'chest-37', 'chest-38'],
+    platinumMaximaIds: [
+      'chest-35',
+      'chest-36',
+      'chest-37',
+      'chest-38',
+      'int-43',
+      'int-44',
+      'int-45',
+      'champ-15',
+      'champ-16',
+      'champ-17',
+      'champ-18',
+      'champ-19',
+      'champ-20',
+    ],
+    hundredPercentIds: [
+      'chest-35',
+      'chest-36',
+      'chest-37',
+      'chest-38',
+      'int-43',
+      'int-44',
+      'int-45',
+      'champ-15',
+      'champ-16',
+      'champ-17',
+      'champ-18',
+      'champ-19',
+      'champ-20',
+    ],
+    safeMessage:
+      'Safe to Advance — EX Dungeon chests and Maxima Champion Jewel milestones are complete! Keep Mirajewel slots open before finishing remaining Mirage Boards.',
+    warningSummary:
+      'Discard duplicate low-tier Mirajewels to stay under the hard 99-Mirajewel cap before finishing Noctis Fishing or buying your remaining Champion Jewels.',
   },
 ];
 

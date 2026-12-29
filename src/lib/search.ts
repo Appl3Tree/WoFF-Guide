@@ -84,6 +84,26 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       vol.volume,
     );
     for (const step of vol.steps) {
+      const bossKeywords =
+        step.bossQuickCards
+          ?.map((card) => {
+            const label = spoilerSafe ? (card.safeBoss ?? card.boss) : card.boss;
+            return `${label} ${card.weakness} ${card.immuneOrResist} ${card.keyDropOrImprism} ${card.staggerOrBreak} ${card.killMoveWarning}`;
+          })
+          .join(' ') ?? '';
+      const shopKeywords =
+        step.shopUnlocks
+          ?.map(
+            (unlock) =>
+              `${unlock.shopName} ${unlock.trigger} ${unlock.recommendedBuySummary} ${unlock.temporaryNote ?? ''} ${unlock.items.map((row) => `${row.item} ${row.cost} ${row.note ?? ''}`).join(' ')}`,
+          )
+          .join(' ') ?? '';
+      const fieldKeywords =
+        step.fieldNotes
+          ?.map((note) => `${note.title} ${note.badge ?? ''} ${note.details}`)
+          .join(' ') ?? '';
+      const recoveryKeyword = step.recoveryLabel ?? '';
+
       add(
         'walkthrough',
         step.id,
@@ -91,7 +111,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         `${step.chapterLabel} · ${step.region}`,
         step.kind === 'watchpoint' ? 'Route Watchpoint' : 'Walkthrough Step',
         step.tags,
-        `${step.supportAbilities?.join(' ') ?? ''} ${spoilerSafe ? (step.watchpointNote ?? '') : `${step.details} ${step.tactics?.join(' ') ?? ''} ${step.watchpointNote ?? ''}`}`,
+        `${step.supportAbilities?.join(' ') ?? ''} ${recoveryKeyword} ${bossKeywords} ${shopKeywords} ${fieldKeywords} ${spoilerSafe ? (step.watchpointNote ?? '') : `${step.details} ${step.tactics?.join(' ') ?? ''} ${step.watchpointNote ?? ''}`}`,
         vol.volume,
       );
     }

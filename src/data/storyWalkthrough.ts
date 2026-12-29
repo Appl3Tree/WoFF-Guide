@@ -16,10 +16,52 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       chestCount: 2,
       details:
         'Awaken in Nine Wood Hills alongside Tama and Serafie, learn the difference between Lilikin (M) and Jiant (L) stacking, and step through the sylvan gate into Wellspring Woods. Imprism your first wild Chocochick and Mu using physical attacks, open both Wellspring Woods chests, and note the sleeping Lv. 26 Behemoth Murkrift tucked in the tutorial clearing to return to around Volume II.',
+      recoveryStatus: 'inventory-cap',
+      recoveryLabel: 'Full-Bag Chest Rule · Zero Permanent Missables',
       tactics: [
         'Equip Libra as soon as you obtain the Libra Mirajewel in Nether Nebula or on Mu’s board so every enemy’s Prismtunity is visible.',
-        'Skip fighting the Wellspring Woods Behemoth Murkrift during Chapter 1 — return once your stacks reach Lv. 26+ to clear it cleanly.',
+        'The scripted Chapter 1 defeat against the Wellspring Woods Behemoth Murkrift unlocks Chocolatte Mart — return around Lv. 26+ to actually clear the Murkrift.',
         'Keep every distinct Mirage family you imprism in your Prism Case; one member unlocks the whole family’s transfiguration line.',
+      ],
+      fieldNotes: [
+        {
+          title: 'Scripted Behemoth Murkrift Loss Unlocks Chocolatte Mart',
+          kind: 'rule',
+          badge: 'Shop Unlock',
+          details:
+            'WoFF has no regular town equipment shops — Chocolatte Mart is your primary Gil shop throughout the entire campaign, and her initial selection opens right after the scripted Chapter 1 Behemoth Murkrift loss in Wellspring Woods.',
+        },
+        {
+          title: 'Full-Inventory Chest Rule (Treasure Liberator Safeguard)',
+          kind: 'rule',
+          badge: 'Chest Rule',
+          details:
+            'A treasure chest does NOT count toward “Treasure Liberator” (253/253) if your bag already holds 99 of that item and the chest snaps shut unopened. Sell or use excess Potions/consumables right away so every chest actually opens!',
+        },
+      ],
+      shopUnlocks: [
+        {
+          shopId: 'shop-01',
+          shopName: 'Chocolatte Mart — Initial Stock',
+          trigger: 'Unlocks after the scripted Chapter 1 Behemoth Murkrift defeat',
+          currency: 'Gil',
+          recommendedBuySummary:
+            'Keep a modest reserve of Potions, Phoenix Downs, and a few Lethean Chimes (for Oblivion captures); avoid stockpiling status attack items early.',
+          items: [
+            { item: 'Potion', cost: '100 Gil', recommended: true, note: 'Early stack healing' },
+            { item: 'Phoenix Down', cost: '1,000 Gil', recommended: true, note: 'Emergency revive' },
+            { item: 'Lethean Chime', cost: '800 Gil', recommended: true, note: 'Inflicts Oblivion for Prismtunities' },
+            { item: 'Antidote / Pick-Me-Up', cost: '100 Gil each' },
+            { item: 'Eye Drops', cost: '200 Gil' },
+            { item: 'Rememb Herbs / Smelling Salts', cost: '300 Gil each' },
+            { item: 'Wobblestopper', cost: '500 Gil', note: 'Cures topple/balance wobble' },
+            { item: 'Poison Fang', cost: '500 Gil' },
+            { item: 'Dream Powder / Flash Bomb', cost: '600 Gil each' },
+            { item: 'War Gong', cost: '700 Gil' },
+            { item: 'Loco Weed', cost: '800 Gil' },
+            { item: 'Seraphone', cost: '3,000 Gil', note: 'Swap Prism Case party anywhere' },
+          ],
+        },
       ],
       linkedMirageIds: ['mir-001', 'mir-006', 'mir-014', 'mir-017'],
       linkedChestAreaIds: ['chest-01'],
@@ -37,6 +79,17 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       chestCount: 2,
       watchpointNote:
         'Switch to Jiant form in Cornelia to reach the elevated town chest — nine town chests across Grymoire require Jiant form.',
+      recoveryStatus: 'recoverable',
+      recoveryLabel: 'Zero Permanent Missables · Revisit via Gate Anytime',
+      fieldNotes: [
+        {
+          title: 'Cornelia Elevated Balcony Chest & Maxima Old Journalist Notes 1/5',
+          kind: 'pickup',
+          badge: 'Jiant + Maxima',
+          details:
+            'Toggle to Jiant form to grab Occult Fan, Issue 1 on Cornelia’s upper balcony, and check the highest floor beside the Cactuar Express station in Maxima for Old Journalist Notes 1 (1/5 for Firion’s Champion Jewel).',
+        },
+      ],
       details:
         'Arrive in Cornelia, speak with Princess Sarah and Warrior of Light, and switch to Jiant form to reach Cornelia’s upper balcony chest. Accept Miniventure #1 (“Best Helm in the Realm”) from the main-square guard (deliver 1 Earth Hammer from Nether Nebula), pick up Old Journalist Notes 1 on Cornelia’s highest floor near the Cactuar Express station in Maxima, and open the cliffside Cornelia Region overworld chest.',
       tactics: [
@@ -82,6 +135,16 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       supportAbilities: ['Smash'],
       details:
         'Cross The Watchplains to repel the Bahamutian Army and Giant Goblin. Before leaving Backroad 3, step left past the exit Gate to discover the Secret Area holding Black Chocochick (heal it to imprism — it learns Flee for postgame speedrunning!) and the 9th chest. Completing Chapter 4 opens The Coliseum and Cornelia’s second Miniventure (“Who Watches the Watchplains”).',
+      bossQuickCards: [
+        {
+          boss: 'Bahamutian Commander & Giant Goblin',
+          weakness: 'Fire & Thunder burst on Commander; strong stacked physical/elemental pressure on Giant Goblin',
+          immuneOrResist: 'No full elemental immunities; watch guard stances',
+          keyDropOrImprism: 'Unimprismable storyline bosses · Unlocks The Coliseum & Cornelia Miniventure #2',
+          staggerOrBreak: 'Use heavy attacks / critical hits to shake stability and topple early',
+          killMoveWarning: 'Goblin Punch and focused Commander swings punish low-HP stacks — keep Potions stocked',
+        },
+      ],
       tactics: [
         'Black Chocochick’s Flee ability is invaluable in postgame EX Dungeons and the Maxima Hidden Dungeon — grab it now in Backroad 3’s Secret Area.',
         'Drop into The Coliseum right after Chapter 4 to win “FF Mascots 1” for “A New Challenger,” and grab Old Journalist Notes 5 (near the wall right of the Administration Desk) in Maxima.',
@@ -105,6 +168,66 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       supportAbilities: ['Sizzle', 'Flutter'],
       details:
         'Unlock the Girl’s Tearoom in Nine Wood Hills to begin Intervention Quests and Champion Medals. Purchase Warrior of Light’s Champion Medal (2 Arma Gems) right away, clear “The Girl Who Forgot Her Name,” then equip Warrior of Light’s Medal before “Where Art Thou, Smoochy-Poo?” so Oversoul lands the killing blow on Princess Goblin★ for “Love Tap.” In Pyreglow Forest, burn Sizzle vines in Branches 2 and 4, clear the Lv. 12 Sharqual Murkrift in Branch 2 for “Sweet Revenge,” follow the Branch 5 pyrefly maze (SW → NW → NE → NW) for Magic Jar and Girl’s Diary Entry 2, and loot the Forest Lake chest.',
+      bossQuickCards: [
+        {
+          boss: 'Yuna & Valefor (Tearoom Intervention #1)',
+          weakness: 'Valefor: Ice, Dark, Slow',
+          immuneOrResist: 'Valefor resists Wind; Yuna buffs Protect & Shell',
+          keyDropOrImprism: 'Valefor Memento + 2 Arma Gems (Imprism later in Coliseum with Earth attacks / Throw Stone)',
+          staggerOrBreak: 'Pressure Yuna or break Valefor’s balance with Ice/Dark chains; equip Warrior of Light’s Medal before Quest #2 for “Love Tap”',
+          killMoveWarning: 'Valefor’s Focus → Energy Ray blasts both stacks hard — top off HP or Defend the turn after Focus!',
+        },
+      ],
+      fieldNotes: [
+        {
+          title: 'Inline Encounter Card: Magic Jar (Pyreglow Secret Branch 5)',
+          kind: 'encounter',
+          badge: '1,437 HP · Rare Capture',
+          details:
+            'Reach Secret Branch 5 via the Pyrefly Maze (SW → NW → NE → NW). Magic Jar has 1,437 HP and is −150 weak to Light & Dark (also vulnerable to Blind/Oblivion/Slow). Prismtunity: give it an Elixir. If defeating it instead for the Magic Jar Memento, use physical or Dark damage (drops Elixir / Megalixir).',
+        },
+      ],
+      shopUnlocks: [
+        {
+          shopId: 'shop-05',
+          shopName: 'Girl’s Tearoom — Opening Champion Stock',
+          trigger: 'Opens in Nine Wood Hills during Chapter 5',
+          currency: 'Arma Gems',
+          recommendedBuySummary:
+            'Clear Interventions #1–#2 and buy Warrior of Light’s Champion Medal right away; equip it before “Where Art Thou, Smoochy-Poo?” so Oversoul lands the killing blow for “Love Tap.”',
+          items: [
+            {
+              item: 'Warrior of Light’s Champion Medal',
+              cost: '2 Arma Gems',
+              recommended: true,
+              note: 'Oversoul finisher earns “Love Tap” in Quest #2',
+            },
+          ],
+        },
+        {
+          shopId: 'shop-03',
+          shopName: 'Chocolatte Mart — Chapter 5 Expansion',
+          trigger: 'Unlocks after clearing Chapter 5',
+          currency: 'Gil',
+          recommendedBuySummary:
+            'Buy Libra Seed immediately, stock elemental attack items for Prismtunities + Gysahl Greens for Chocobos, and pick just ONE core elemental Seed rather than buying all six.',
+          items: [
+            { item: 'Libra Seed', cost: '500 Gil', recommended: true, note: 'Must-buy to read every Prismtunity' },
+            { item: 'Gysahl Greens', cost: '100 Gil', recommended: true, note: 'Chocobo-family Prismtunities' },
+            {
+              item: 'Bomb Fragment / Electro Marble / Frigicite / Fish Scale / Chimeric Wing / Gaia Drum',
+              cost: '500 Gil each',
+              recommended: true,
+              note: 'Tier-1 elemental items for weaknesses & captures',
+            },
+            {
+              item: 'Fire / Blizzard / Thunder / Water / Aero / Cure / Balance Seeds',
+              cost: '3,000 Gil each',
+              note: 'Pick 1–2 missing elements to round out stacks',
+            },
+          ],
+        },
+      ],
       tactics: [
         'Exact Branch 5 Pyrefly Maze exits (hinted in Occult Fan, Issue 1): Southwest → Northwest → Northeast → Northwest. Bring an Elixir to imprism Magic Jar (or defeat it with physical / Dark hits for its Memento).',
         'Imprism Babyhemoth and Moogle here — Babyhemoth evolves into XL Behemonster, your ultimate postgame boss-melter.',
@@ -130,6 +253,27 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       supportAbilities: ['Sizzle', 'Smash'],
       details:
         'Reach the Ice Region and switch to Jiant form at Sherlotta’s Solace to open the inn’s chest (and examine the white cat in the corner in Maxima for Old Personal Posting 1). Ascend Icicle Ridge, imprism White Nakk, Quachacho, Baby Paleberry, and Ice Bat (plus Ponini in Maxima), clear the Slip 4 Flan Murkrift, defeat Grandfenrir, and return with Smash + an 11+ Weight / 100+ Earth Resistance stack for Slip 3’s Secret Slip (Holy Dragon ×2).',
+      recoveryStatus: 'irreversible-shift',
+      recoveryLabel: 'Irreversible Slip 3 Switch · All 8 Chests Stay Reachable in Form 2',
+      bossQuickCards: [
+        {
+          boss: 'Grandfenrir & White Nakk Pack',
+          weakness: 'Fire (Grandfenrir & all White Nakks)',
+          immuneOrResist: 'High Ice Resistance',
+          keyDropOrImprism: 'Fenrir Memento, Mega Phoenix + 2 Arma Gems (Unimprismable storyline boss)',
+          staggerOrBreak: 'Sweep the initial White Nakks first with Fire spells / Bomb Fragments, then focus Grandfenrir',
+          killMoveWarning: 'Summons four fresh White Nakks at low HP — save AP/Bomb Fragments to clear reinforcements before they topple your stacks!',
+        },
+      ],
+      fieldNotes: [
+        {
+          title: 'Irreversible Slip 3 Switch (11 Wt / 100 Earth + Smash)',
+          kind: 'rule',
+          badge: 'Irreversible Shift',
+          details:
+            'Smashing the boulder and activating Slip 3’s Puzzle Switch permanently collapses Slip 3 into Form 2. Nothing becomes unobtainable — Form 2 opens the Elixir Sizzle chest and Secret Slip (Holy Dragon ×2) — but follow the Form 2 slide directions in the Puzzle Route below afterward.',
+        },
+      ],
       tactics: [
         'Maxima Collectible: Examine the white cat inside Sherlotta’s Solace for Old Personal Posting 1 (1/5 for Y’shtola’s Champion Jewel).',
         'Expand the inline Icicle Ridge Puzzle Solution below for exact Slip 1, Slip 2, Slip 3 Form 1, irreversible 11 Wt / 100 Earth switch (+ Smash), and Slip 3 Form 2 cardinal slide sequences.',
@@ -155,6 +299,42 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       supportAbilities: ['Sizzle', 'Zap'],
       watchpointNote:
         'Saronia Docks holds 20 exact trophy chests (incl. 11 on the Secret Ghost Ship & 3 Mimics). Faris’s pirate ship deck holds 0 chests.',
+      recoveryStatus: 'temporary-lockout',
+      recoveryLabel: 'Saronia Harbor Pauses in Ch. 20 · Reopens Post-True Ending',
+      shopUnlocks: [
+        {
+          shopId: 'shop-05',
+          shopName: 'Girl’s Tearoom — Saronia / Rainbow Shore Medal',
+          trigger: 'Unlocks upon reaching Saronia / Rainbow Shore',
+          currency: 'Arma Gems',
+          recommendedBuySummary:
+            'Buy Refia’s Champion Medal (2 Arma Gems) for strong party healing + status cure and steady progress toward “Canon Fodder.”',
+          items: [
+            { item: 'Refia’s Champion Medal', cost: '2 Arma Gems', recommended: true, note: 'Party heal & cure Champion' },
+          ],
+        },
+        {
+          shopId: 'shop-03',
+          shopName: 'Chocolatte Mart — After Chapter 8 Expansion',
+          trigger: 'Unlocks after clearing Chapter 8 (Saronia Docks)',
+          currency: 'Gil',
+          recommendedBuySummary:
+            'Stock Hi-Potions, Remedies, and Banish Seed (huge for Light weaknesses & Holy Dragon’s Prismtunity); buy Tier-2 elemental items only as needed for captures.',
+          items: [
+            { item: 'Hi-Potion', cost: '500 Gil', recommended: true },
+            { item: 'Remedy', cost: '1,000 Gil', recommended: true, note: 'Full ailment cleanse' },
+            { item: 'Banish Seed', cost: '6,000 Gil', recommended: true, note: 'Light attack for Holy Dragon & Undead' },
+            { item: 'Tranquilizer / Gold Hourglass', cost: '200 / 300 Gil' },
+            { item: 'Earth Hammer / Spider Silk', cost: '500 Gil each', note: 'Spider Silk inflicts Slow (Cactuar capture!)' },
+            {
+              item: 'Bomb Core / Lightning Marble / Solid Frigicite / Dragon Scale / Dragon Wing',
+              cost: '1,000 Gil each',
+              note: 'Tier-2 elemental attack items',
+            },
+            { item: 'Drain Seed / Confuse Seed', cost: '30,000 Gil each', note: 'Optional; pricey at this stage' },
+          ],
+        },
+      ],
       details:
         'Switch to Jiant form in Saronia Harbor for both elevated chests and pick up Old Journalist Notes 2 in the tree beside the Gate (Maxima). Inside Saronia Docks, solve both 5 Wt / 50 Water switches, clear the Station 2 Mega Sharqual Murkrift, and ring the three Station 2 bells in order (2nd, 1st, 3rd encountered) to summon the Secret Ghost Ship holding 11 chests and Kupicaroon. After crossing the Low Seas to Rainbow Shore, buy Refia’s Champion Medal and clear Tearoom quests #3–#5 (replay “Never Cross the Boss” 10 times for free to unlock “Never Give Up the Ghost”).',
       tactics: [
@@ -201,6 +381,35 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       supportAbilities: ['Flutter', 'Smash'],
       details:
         'Scale The Dragon Scars (16 chests across Scars 1–3 and the outer Secret Scar hosting Cerberus), defeat Mega Red Dragon with Ice and Water attacks to claim the first Key of Prophecy, and step into Agarthir (open the Jiant town chest, accept “Needle for Speedle,” and grab Old Journalist Notes 3 right of the Gate in Maxima). Defeating Mega Red Dragon unlocks Tifa’s Medal and your first three Maxima Champion Jewels (Warrior of Light, Refia, Tifa) in the Girl’s Tearoom.',
+      bossQuickCards: [
+        {
+          boss: 'Mega Red Dragon',
+          weakness: 'Ice, Water',
+          immuneOrResist: 'High Fire Resistance',
+          keyDropOrImprism: 'Key of Prophecy, Mega Phoenix · Unlocks Tifa Medal + first 3 Maxima Champion Jewels',
+          staggerOrBreak: 'Chain Blizzard/Water spells (Bablizz, Frigicites, Fish/Dragon Scales) to break its stance cleanly',
+          killMoveWarning: 'Heavy Fire breath AoE punishes Fire-weak Ice Mirages — check stack Fire resistance before entering!',
+        },
+      ],
+      shopUnlocks: [
+        {
+          shopId: 'shop-05',
+          shopName: 'Girl’s Tearoom — Tifa Medal & First Maxima Champion Jewels',
+          trigger: 'Unlocks immediately after defeating Mega Red Dragon (Ch. 10)',
+          currency: 'Arma Gems',
+          recommendedBuySummary:
+            'Buy Tifa’s Champion Medal (2 Gems), and in Maxima grab at least one Champion Jewel right away to unlock Avatar Change.',
+          items: [
+            { item: 'Tifa’s Champion Medal', cost: '2 Arma Gems', recommended: true },
+            {
+              item: 'Warrior of Light / Refia / Tifa Champion Jewels (Maxima)',
+              cost: '2 Arma Gems each',
+              recommended: true,
+              note: 'Unlocks “Avatar Change” immediately upon first Jewel purchase',
+            },
+          ],
+        },
+      ],
       tactics: [
         'Buy Warrior of Light, Refia, or Tifa’s Champion Jewel right after Mega Red Dragon to pop “Avatar Change” (10G Xbox / Maxima).',
         'Clear newly unlocked Tearoom Interventions #6–#9 (Underdog Day, A Duo of Three for “The Cranberry Knights,” Treasure Island Ahoy!, and I Hate Lightning! for Mimic Queen Memento).',
@@ -226,6 +435,29 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       supportAbilities: ['Chill', 'Smash'],
       details:
         'In Nibelheim, switch to Jiant form for the town chest, pick up Miniventures #4–#5 (“The Birthday Present” & “Hot Hot Hunting”), and loot Old Journalist Notes 4 in the back alley between the inn and Honey Bee Inn (completing Firion’s 5 Notes once you grab Note #5 at the Coliseum!). Inside Valley Seven, clear both Cauldron 1 Fire switches, defeat King Bomb with Water attacks, clear the Cauldron 3 Memecoleous Murkrift, and use Chill + a 12 Wt / 150 Fire stack to unlock Secret Cauldron (Phoenix).',
+      bossQuickCards: [
+        {
+          boss: 'King Bomb',
+          weakness: 'Water, Confuse, Berserk, Death',
+          immuneOrResist: 'High Fire Resistance / Fire Absorb',
+          keyDropOrImprism: 'King Bomb Memento, Mega Phoenix (Coliseum imprism: reduce HP once per battle)',
+          staggerOrBreak: 'Burst down rapidly with Water spells / Dragon Scales before repeated swell phases',
+          killMoveWarning: 'Swells after taking damage toward an explosive Fire retaliation — bring Fire resistance (also needed for Valley Seven’s 150 Fire Resistance switch route!)',
+        },
+      ],
+      shopUnlocks: [
+        {
+          shopId: 'shop-05',
+          shopName: 'Girl’s Tearoom — Firion’s Champion Jewel (Maxima)',
+          trigger: 'Unlocks once all 5 Old Journalist Notes are collected (Note 4 in Nibelheim + Note 5 at Coliseum)',
+          currency: 'Arma Gems',
+          recommendedBuySummary:
+            'Buy Firion’s Champion Jewel (2 Arma Gems) once all 5 Notes are turned in — grants Ultima 1 + Conserve Item.',
+          items: [
+            { item: 'Firion’s Champion Jewel (Maxima)', cost: '2 Arma Gems', recommended: true, note: 'Ultima 1 + Conserve Item' },
+          ],
+        },
+      ],
       tactics: [
         'Maxima Collectible: Old Journalist Notes 4 (Nibelheim back alley) + Note 5 (Coliseum right of Administration Desk) unlock Firion’s Champion Jewel (Ultima 1 + Conserve Item) for 2 Arma Gems!',
         'Start mastering your first low-level Mirage Board line now (unlock all SP nodes in one line for a Silver Star) to earn “Caretaker.”',
@@ -252,6 +484,42 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       supportAbilities: ['Chill'],
       details:
         'In Fen 1, imprism the golden Lucky Toad (mandatory — it cannot be KO’d) to uncurse Snow, who provides Chill across Fen 2’s ice bridges. Imprism Flan, Water Toad, Nut Eater, and Malboro, defeat Golden Flan (weak to every element — unleash elemental chains) to unlock Snow’s Champion Medal and Jewel, and bring your own Chill Mirage for Fen 3’s western chest after Snow leaves. Step onto Fen 2’s Puzzle Switch (west of the Save Crystal) with a 14+ Weight / 25+ Water Resistance stack to enter Secret Fen, home to Flan Princess and Malboro Menace.',
+      bossQuickCards: [
+        {
+          boss: 'Golden Flan',
+          weakness: 'Every Element (Fire, Ice, Thunder, Water, Wind, Earth, Light, Dark)',
+          immuneOrResist: 'High Physical Defense',
+          keyDropOrImprism: 'Mega Phoenix · Unlocks Snow’s Champion Medal & Jewel (Unimprismable storyline boss)',
+          staggerOrBreak: 'Skip physical attacks completely — chain every elemental spell and attack item for massive weakness multipliers',
+          killMoveWarning: 'Prolonged fights invite counter-magic and self-healing — keep elemental spells firing every turn',
+        },
+      ],
+      shopUnlocks: [
+        {
+          shopId: 'shop-05',
+          shopName: 'Girl’s Tearoom — Snow Medal & Jewel',
+          trigger: 'Unlocks after defeating Golden Flan (Ch. 12)',
+          currency: 'Arma Gems',
+          recommendedBuySummary:
+            'Buy Snow’s Champion Medal (2 Arma Gems) toward “Canon Fodder” and grab Snow’s Champion Jewel in Maxima.',
+          items: [
+            { item: 'Snow’s Champion Medal', cost: '2 Arma Gems', recommended: true },
+            { item: 'Snow’s Champion Jewel (Maxima)', cost: '2 Arma Gems' },
+          ],
+        },
+        {
+          shopId: 'shop-03',
+          shopName: 'Chocolatte Mart — After Chapter 12 Expansion',
+          trigger: 'Unlocks after clearing Chapter 12 (Windswept Mire)',
+          currency: 'Gil',
+          recommendedBuySummary:
+            'Pick up a few Protect Stones & Shell Stones — casting them on Mythril Giants & Iron Giants triggers their Prismtunities cleanly!',
+          items: [
+            { item: 'Protect Stone', cost: '500 Gil', recommended: true, note: 'Triggers Mythril/Iron Giant Prismtunity' },
+            { item: 'Shell Stone', cost: '500 Gil', recommended: true, note: 'Triggers Mythril/Iron Giant Prismtunity' },
+          ],
+        },
+      ],
       tactics: [
         'Imprism a Flan here and keep it in your active party for the next chapter so “Her Jiggly Highness” triggers immediately at Caravan.',
         'Bring your own Chill Mirage for Fen 3’s western Remedy ×2 bridge once Snow departs after Golden Flan.',
@@ -276,6 +544,32 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       chestCount: 8,
       watchpointNote:
         'Have any Flan-family Mirage in your active party when speaking to the girl by the Caravan portal so “Her Jiggly Highness” spawns.',
+      recoveryStatus: 'recoverable',
+      recoveryLabel: 'Recoverable · Bring Any Flan Anytime via Gate',
+      bossQuickCards: [
+        {
+          boss: 'Sand Worm Trio (×3)',
+          weakness: 'Ice, Water, Wind',
+          immuneOrResist: 'Resists Earth',
+          keyDropOrImprism: 'Unlocks Lightning’s Champion Medal & Jewel (Wild Sand Worm imprism: counterattack)',
+          staggerOrBreak: 'Focus one Sand Worm down at a time with Ice/Water/Wind AoE to shrink incoming turn volume quickly',
+          killMoveWarning: 'Stacked Earthquake & Sandstorm waves inflict Blind and drain both stacks — keep Eye Drops / Remedies ready',
+        },
+      ],
+      shopUnlocks: [
+        {
+          shopId: 'shop-05',
+          shopName: 'Girl’s Tearoom — Lightning Medal & Jewel',
+          trigger: 'Unlocks after defeating the three Sand Worms (Ch. 13)',
+          currency: 'Arma Gems',
+          recommendedBuySummary:
+            'Buy Lightning’s Champion Medal (2 Arma Gems) for high single-target burst and her Maxima Jewel when ready.',
+          items: [
+            { item: 'Lightning’s Champion Medal', cost: '2 Arma Gems', recommended: true },
+            { item: 'Lightning’s Champion Jewel (Maxima)', cost: '2 Arma Gems' },
+          ],
+        },
+      ],
       details:
         'At Caravan, open the camp chest, accept “Her Jiggly Highness” (with a Flan in your party) and the first two “Taking Care of Bizzy-izzyness” deliveries. Cross The Phantom Sands (imprism Chocobo with Gysahl Greens, Cactuar with Slow, and Sand Worm with a counterattack; Maxima also spawns Moomba here), drop into Toil 2’s central sandpit for Secret Toil (Sphinx + Lure Mirajewel), and defeat the three Sand Worms to unlock Lightning’s Medal and Jewel.',
       tactics: [
@@ -302,6 +596,56 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       supportAbilities: ['Zap', 'Flutter'],
       details:
         'Examine the white cat at the foot of Figaro Castle in Maxima for Old Personal Posting 2 (2/5 for Y’shtola). Navigate Ophion 1–5 of the Underground Prison (17 chests total: 5 in Ophion 2, 5 in Ophion 3, 3 in Ophion 4, 2 in Ophion 5 at the start of Ch. 15, and 2 in Secret Ophion), stock supplies at the Ophion 1 Man in Rags Shop if needed, glide across Ophion 4’s eastern Flutter gap for Secret Ophion (Mist Dragon ×2 + 2 chests), and defeat Death Machine with Thunder and Water attacks to unlock Squall’s Medal and Jewel. After Chapter 14, revisit Phantom Sands Toil 6 to clear the Chrome Giant Murkrift.',
+      recoveryStatus: 'recoverable',
+      recoveryLabel: 'Ophion 1 Shop is Ch. 14 Only · All 17 Chests Revisit-Safe',
+      bossQuickCards: [
+        {
+          boss: 'Death Machine',
+          weakness: 'Thunder, Water, Confuse, Oblivion',
+          immuneOrResist: 'High Physical Defense; resists Fire & Earth',
+          keyDropOrImprism: 'Hi-Potion / Lightning Marble · Unlocks Squall’s Medal & Jewel (Imprism later in Mako Reactor 0 / Coliseum via critical hit)',
+          staggerOrBreak: 'Unleash Thunder & Water magic plus the Electro/Lightning Marbles looted behind Ophion force fields',
+          killMoveWarning: 'Heavy AoE laser attacks punish under-restored stacks — stock Potions/Phoenix Downs at the Ophion 1 vendor before engaging!',
+        },
+      ],
+      fieldNotes: [
+        {
+          title: 'Secret Ophion (Ophion 4) — Mist Dragon Revisit & Prismtunity',
+          kind: 'encounter',
+          badge: 'Needs Flutter (Ch. 15)',
+          details:
+            'Return to Ophion 4 with Flutter once Mirage powers return in Chapter 15 (after grabbing both Ophion 5 chests) to reach Secret Ophion’s 2 chests and Mist Dragon ×2. Prismtunity: heal Mist Dragon with an X-Potion, Mega-Potion, or Elixir!',
+        },
+      ],
+      shopUnlocks: [
+        {
+          shopId: 'shop-08',
+          shopName: 'Ophion 1 Man in Rags Shop (Temporary Ch. 14 Vendor)',
+          trigger: 'Available inside Underground Prison Ophion 1 during Chapter 14 only',
+          currency: 'Gil',
+          recommendedBuySummary:
+            'Restock Potions, Phoenix Downs, and status cures before Death Machine — this vendor disappears after Chapter 14 (zero exclusive items; mirrors initial Chocolatte stock).',
+          temporaryNote: 'Temporary Chapter 14 vendor — disappears once Chapter 14 ends (all items remain at Chocolatte).',
+          items: [
+            { item: 'Potion / Antidote / Pick-Me-Up', cost: '100 Gil each', recommended: true },
+            { item: 'Phoenix Down', cost: '1,000 Gil', recommended: true },
+            { item: 'Eye Drops / Rememb Herbs / Smelling Salts / Wobblestopper', cost: '200 – 500 Gil' },
+            { item: 'Poison Fang / Dream Powder / Flash Bomb / War Gong / Loco Weed / Lethean Chime', cost: '500 – 800 Gil' },
+          ],
+        },
+        {
+          shopId: 'shop-05',
+          shopName: 'Girl’s Tearoom — Squall Medal & Jewel',
+          trigger: 'Unlocks after defeating Death Machine (Ch. 14)',
+          currency: 'Arma Gems',
+          recommendedBuySummary:
+            'Pick up Squall’s Champion Medal (2 Arma Gems) and his Maxima Champion Jewel when ready.',
+          items: [
+            { item: 'Squall’s Champion Medal', cost: '2 Arma Gems', recommended: true },
+            { item: 'Squall’s Champion Jewel (Maxima)', cost: '2 Arma Gems' },
+          ],
+        },
+      ],
       tactics: [
         'Maxima Collectible: Examine the white cat at the foot of Figaro Castle for Old Personal Posting 2 (2/5).',
         'Zero random encounters here — stay out of patrolling Searchers’ vision cones (hide in Ophion 3’s west circle trash bin) and imprism a Searcher on Ophion 2’s east stairs immediately for Zap.',
@@ -326,6 +670,40 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       supportAbilities: ['Zap', 'Flutter'],
       details:
         'Claim Figaro Castle’s Miniventures (“The Battle for Teatime I” & “Picking Up the Slacker’s Slack”) and Caravan’s “Bizzy-izzyness III,” then infiltrate Mako Reactor 0 with Zap and Flutter. Open all 9 chests (including 2 Mimic Jackpots that count toward 253), defeat the Sector 4 Lv. 35 Mythril Giant Murkrift for the Dazzledisk, solve the four-terminal generator (South 1 → East → West 3 → North), disable the 15-minute meltdown at Sector 4’s East Gimme Golem switch to permanently unlock Secret Sector (Gigantuar & Gigantrot), and defeat the Black Mages to unlock Shelke’s Medal and Jewel.',
+      shopUnlocks: [
+        {
+          shopId: 'shop-03',
+          shopName: 'Chocolatte Mart — After Chapter 15 Expansion',
+          trigger: 'Unlocks after clearing Chapter 15 (Mako Reactor 0)',
+          currency: 'Gil',
+          recommendedBuySummary:
+            'Stock Ethers, buy the -ra elemental Seed matching your main stack build, and grab Raise Seed if neither stack has a board Revive.',
+          items: [
+            { item: 'Ether', cost: '1,000 Gil', recommended: true, note: 'AP recovery for multi-boss fights' },
+            { item: 'Raise Seed', cost: '20,000 Gil', recommended: true, note: 'Essential if no Mirage Board has Raise' },
+            {
+              item: 'Fira / Blizzara / Thundara / Watera / Aerora / Cura Seeds',
+              cost: '20,000 Gil each',
+              recommended: true,
+              note: 'Pick the element matching your active stack plan',
+            },
+            { item: 'Esuna / Protect / Shell / Berserk Seeds', cost: '20,000 Gil each' },
+            { item: 'Eldbox', cost: '1,000 Gil' },
+          ],
+        },
+        {
+          shopId: 'shop-05',
+          shopName: 'Girl’s Tearoom — Shelke Medal & Jewel',
+          trigger: 'Unlocks after defeating the Black Mages (Ch. 15)',
+          currency: 'Arma Gems',
+          recommendedBuySummary:
+            'Buy Shelke’s Medal (2 Gems) and in Maxima strongly consider Shelke’s Jewel (gives Reynn innate Dispel!).',
+          items: [
+            { item: 'Shelke’s Champion Medal', cost: '2 Arma Gems', recommended: true },
+            { item: 'Shelke’s Champion Jewel (Maxima)', cost: '2 Arma Gems', recommended: true, note: 'Innate Dispel for Reynn' },
+          ],
+        },
+      ],
       tactics: [
         'During the 15:00 meltdown escape, ALWAYS use the Sector 4 East switch past the Dazzledisk Gimme Golem — shutting off the timer at Sector 3’s Save Crystal forces you to redo the entire meltdown sequence later for Secret Sector!',
         'Sector 4 four-terminal order (terminal 3 hides west of terminal 1): South (1) → East → West (3) → North → Main Generator.',
@@ -373,6 +751,30 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       chestCount: 8,
       details:
         'Sweep Caravan (“Bizzy-izzyness IV & V” — remember Fire Spellstones are farmable from Buer, Nightmare Bombs, and Ifreeta!) and Figaro (“Battle for Teatime II & III”). Storm Big Bridge: at the top of Segment 2, walk all the way down the long west side path for Elixir and the Stealth Mirajewel! Across Segments 3 and 4, defeat every standing Mythril Giant so Iron Giant crashes down left of Segment 4’s Save Crystal to unseal Secret Tower, defeat Gilgamesh to unlock Bartz’s Medal and Jewel, and clear Intervention #10 (“A Friendship Forged in Figaro”).',
+      bossQuickCards: [
+        {
+          boss: 'Gilgamesh',
+          weakness: 'No single elemental weakness; use your strongest neutral/stacked combos & Champion Medals',
+          immuneOrResist: 'High status resistance',
+          keyDropOrImprism: 'Unlocks Bartz’s Champion Medal & Jewel',
+          staggerOrBreak: 'Maintain stack balance while pressuring with high-potency skills and Champion Medals',
+          killMoveWarning: 'Multi-hit sword combos spike damage in the second half — keep Cura/Protect on hand',
+        },
+      ],
+      shopUnlocks: [
+        {
+          shopId: 'shop-05',
+          shopName: 'Girl’s Tearoom — Bartz Medal & Jewel',
+          trigger: 'Unlocks after defeating Gilgamesh on Big Bridge (Ch. 16)',
+          currency: 'Arma Gems',
+          recommendedBuySummary:
+            'Buy Bartz’s Champion Medal (2 Arma Gems) for strong party buffs and his Maxima Jewel.',
+          items: [
+            { item: 'Bartz’s Champion Medal', cost: '2 Arma Gems', recommended: true },
+            { item: 'Bartz’s Champion Jewel (Maxima)', cost: '2 Arma Gems' },
+          ],
+        },
+      ],
       tactics: [
         'Do NOT miss the Stealth Mirajewel at the bottom of Segment 2’s long west side path — paired with Black Chocochick’s Flee, it lets you sprint cleanly through postgame EX Dungeons and the Hidden Dungeon.',
         'Cast Protect, Shell, or Haste (or throw Protect/Shell Stones) on Iron Giant inside Segment 4’s Secret Tower to trigger its Prismtunity.',
@@ -397,6 +799,31 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       supportAbilities: ['Zap', 'Smash'],
       details:
         'In Tometown of the Ancients, switch to Jiant form inside the Library of the Ancients for its chest (also examine Largebuncle in Maxima and the white cat in Tometown’s back alley for Old Personal Posting 3). Open the Eclipsed Region Train Station chest, then sweep all 19 chests in The Train Graveyard using Zap cranes and Smash. Trigger Necropolis 5’s 11 Wt / 100 Thunder switch to enter Secret Necropolis and defeat all four outer Murkrifts (Manticore, Korrigan, Reaver Mu, Red Cap) to spawn the 5th Nightmare Murkrift. Defeat Vampire Prime (Water/Light) for Cloud & Celes’s Medals/Jewels and clear Interventions #11–#12.',
+      bossQuickCards: [
+        {
+          boss: 'Vampire Prime',
+          weakness: 'Water, Light',
+          immuneOrResist: 'Resists / Absorbs Dark',
+          keyDropOrImprism: 'Vampire Prime Memento · Unlocks Cloud & Celes Medals/Jewels (Coliseum imprism: Light attacks)',
+          staggerOrBreak: 'Sweep Werebat escorts quickly, then burst Vampire Prime with Banish / Holy Torches & Watera',
+          killMoveWarning: 'HP-draining bites and status ailments (Confuse/Blind) snowball fast — keep Remedies & Smelling Salts ready',
+        },
+      ],
+      shopUnlocks: [
+        {
+          shopId: 'shop-05',
+          shopName: 'Girl’s Tearoom — Cloud & Celes Medals / Jewels',
+          trigger: 'Unlocks after defeating Vampire Prime (Ch. 17)',
+          currency: 'Arma Gems',
+          recommendedBuySummary:
+            'Buy both Cloud’s and Celes’s Champion Medals (4 Arma Gems total) — Omnislash is a top physical finisher.',
+          items: [
+            { item: 'Cloud’s Champion Medal', cost: '2 Arma Gems', recommended: true, note: 'High-damage Omnislash' },
+            { item: 'Celes’s Champion Medal', cost: '2 Arma Gems', recommended: true },
+            { item: 'Cloud & Celes Champion Jewels (Maxima)', cost: '2 Arma Gems each' },
+          ],
+        },
+      ],
       tactics: [
         'Maxima Collectible: Examine the white cat in Tometown’s back alley for Old Personal Posting 3 (3/5 for Y’shtola).',
         'Necropolis 4’s top Zap panel must be triggered TWICE: first Zap aligns the bridge to SW Phoenix Pinion ×3, second Zap opens the exit to Necropolis 5.',
@@ -454,6 +881,41 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       chestCount: 14,
       watchpointNote:
         'TWO WATCHPOINTS: (1) UNSTACK Lann before landing the killing blow on Quacho Queen for “Accursed Man-thing!”; (2) Later when clearing non-repeatable Intervention #27 “The Sunken Temple’s Secret,” open ALL 3 chests in Secret Quacheon 7 immediately!',
+      recoveryStatus: 'permanent',
+      recoveryLabel: 'Permanent One-Time Quest (int-27) · Quacho Queen Replayable via Reynn',
+      bossQuickCards: [
+        {
+          boss: 'Quacho Queen',
+          weakness: 'Thunder, Dark, Poison, Confuse, Death',
+          immuneOrResist: 'Resists Water & Ice',
+          keyDropOrImprism: 'Quacho Queen Memento · Unlocks Tidus Medal/Jewel (Coliseum imprism: restore HP)',
+          staggerOrBreak: 'WATCHPOINT TRIGGER: Unstack Lann BEFORE landing the final hit to earn “Accursed Man-thing!” (recoverable anytime by talking to her as Reynn)',
+          killMoveWarning: 'Water AoE & status pressure punish careless unstacking — drop her into deep red HP before unstacking Lann for the finisher',
+        },
+        {
+          boss: 'Tonberry King',
+          weakness: 'Thunder, Light, Confuse, Death',
+          immuneOrResist: 'Resists Dark',
+          keyDropOrImprism: 'Tonberry King Memento · Four Keys of Prophecy · Unlocks Shantotto Medal/Jewel',
+          staggerOrBreak: 'Focus Tonberry King directly with Thunder/Light rather than KO’ing Tonberry minions first',
+          killMoveWarning: 'Everyone’s Grudge deals devastating Dark revenge damage — 100 Dark Resistance (Floating Eye / Werebat / Mordskull / Undead Princess) completely nullifies it!',
+        },
+      ],
+      shopUnlocks: [
+        {
+          shopId: 'shop-05',
+          shopName: 'Girl’s Tearoom — Tidus & Shantotto Medals / Jewels',
+          trigger: 'Unlocks after defeating Quacho Queen & Tonberry King (Four Keys of Prophecy)',
+          currency: 'Arma Gems',
+          recommendedBuySummary:
+            'Buy both Tidus’s and Shantotto’s Champion Medals (4 Arma Gems total) toward “Canon Fodder.”',
+          items: [
+            { item: 'Tidus’s Champion Medal', cost: '2 Arma Gems', recommended: true },
+            { item: 'Shantotto’s Champion Medal', cost: '2 Arma Gems', recommended: true },
+            { item: 'Tidus & Shantotto Champion Jewels (Maxima)', cost: '2 Arma Gems each' },
+          ],
+        },
+      ],
       details:
         'Climb the gravity-defying seagrass walls through Quacheon 1–6 (no Field Support Abilities required; grab both Charmchimes for the Gimme Golems, open 11 chests, and clear the Quacheon 3 Mindflayer/Squidraken Murkrift with Reflect / Star Curtains). Defeat Quacho Queen in the throne room — unstack Lann for the finishing blow to earn “Accursed Man-thing!” (refightable anytime by talking to her as Reynn) — then follow the giant clamshell to Tonberry King (Thunder-weak; 100 Dark Resistance nullifies Everyone’s Grudge). Claim all Four Keys of Prophecy (“A Prophecy Fulfilled”), buy Tidus & Shantotto’s Medals/Jewels, and clear Intervention #13 (“Two Different Conversations”). Once Five Cogna Lords are cleared in Ch. 21, immediately clear non-repeatable Intervention #27 (“The Sunken Temple’s Secret”) and loot all 3 chests in Secret Quacheon 7 for 14/14 Sunken Temple chests.',
       tactics: [
@@ -481,6 +943,24 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       supportAbilities: ['Smash', 'Flutter'],
       details:
         'Open the Nonary Region exterior chest, show Ramuh, Shiva, and Ifrit at Besaid Shore for Miniventures #29–#31, then ascend The Crystal Tower (10 chests total) with Smash and Flutter. Activate the 3F Wind switch (9 Wt / 75 Wind) and 5F Earth switch (10 Wt / 75 Earth), defeat all 4 fixed Kuza Beast / Kuza Kit encounters (2F optional, 4F NE optional, 5F mandatory bridge, 1F descending stairs) to collect all 4 Clearcrysts for the 4 Ground Floor Gimme Golems, and unlock Secret Respite (Titan). Overcome Buer & Kraken (Water/Thunder/Light) and Asterius & Tiamat (Ice/Water/Wind) at the summit.',
+      bossQuickCards: [
+        {
+          boss: 'Buer & Kraken (Chamber of Fire & Water)',
+          weakness: 'Water, Thunder, Light (Kraken: Thunder, Light, Slow)',
+          immuneOrResist: 'Kraken resists Water; Buer resists Dark',
+          keyDropOrImprism: 'Buer Memento & Kraken Memento (Coliseum imprism: Confuse Buer, Poison Kraken)',
+          staggerOrBreak: 'Burn down one boss fast with Thundara / Banish chains to cut incoming AoE turns in half',
+          killMoveWarning: 'Dual-boss elemental AoE plus Blind/Confuse/Poison chains — keep Esuna and Remedies ready',
+        },
+        {
+          boss: 'Asterius & Tiamat (Chamber of Wind & Earth)',
+          weakness: 'Ice, Water, Wind (Asterius also Dark; Tiamat also Blind)',
+          immuneOrResist: 'Strong resistance to Fire & Earth',
+          keyDropOrImprism: 'Asterius Memento & Tiamat Memento (Coliseum imprism: Berserk Asterius, Oblivion Tiamat)',
+          staggerOrBreak: 'Sweep with Ice/Water/Wind AoE and land Blind/Oblivion on Tiamat to cut breath damage',
+          killMoveWarning: 'Asterius physical cleaves paired with Tiamat multi-element breaths can topple frail stacks in one turn',
+        },
+      ],
       tactics: [
         'On 4F, IGNORE the Green Crystal next to the NE Kuza Beast (Clearcryst 2/4) — take the eastern Red Crystal instead to advance!',
         'Titan inside Secret Respite has huge HP/Defense: trigger its Prismtunity with critical hits (Cross Slash via Kuza Beast or Helldiver) and bring a floating L Mirage to evade Gaia’s Wrath.',
@@ -519,6 +999,35 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       chestCount: 1,
       watchpointNote:
         'Temporary Town Lockout: Saronia Harbor, Agarthir, and other hubs close briefly during the world crisis — every single area reopens permanently after the True Ending.',
+      recoveryStatus: 'temporary-lockout',
+      recoveryLabel: 'Temporary Lockout · Zero Permanent Missables (Reopens Post-True Ending)',
+      bossQuickCards: [
+        {
+          boss: 'Brandelis',
+          safeBoss: 'The Bahamutian Sovereign',
+          weakness: 'No fixed elemental weakness; punish with consistent neutral/stacked burst & Champion Medals',
+          immuneOrResist: 'High status resistance',
+          keyDropOrImprism: '18 Arma Gems + Airship unlock (Unimprismable storyline boss)',
+          staggerOrBreak: 'Trade direct damage + steady healing rather than wasting turns building multi-buff setups',
+          killMoveWarning: 'Dispelga wipes long Protect/Shell/Haste buffs off both stacks — heal directly instead of over-buffing!',
+        },
+      ],
+      shopUnlocks: [
+        {
+          shopId: 'shop-05',
+          shopName: 'Girl’s Tearoom — Yuna, Terra & Y’shtola (“Canon Fodder” Bundle)',
+          trigger: 'Unlocks after receiving the Airship in Chapter 20 (Y’shtola requires all 5 white cats)',
+          currency: 'Arma Gems',
+          recommendedBuySummary:
+            'Buy Yuna & Terra’s Medals immediately to complete all 14 Base Champion Medals (28 Arma Gems total) for “Canon Fodder” — Yuna’s Sending Medal is clutch for endgame bosses!',
+          items: [
+            { item: 'Yuna’s Champion Medal', cost: '2 Arma Gems', recommended: true, note: 'Sending full-party heal/revive' },
+            { item: 'Terra’s Champion Medal', cost: '2 Arma Gems', recommended: true, note: 'Completes 14/14 Base Medals' },
+            { item: 'Yuna & Terra Champion Jewels (Maxima)', cost: '2 Arma Gems each' },
+            { item: 'Y’shtola’s Champion Jewel (Maxima)', cost: '2 Arma Gems', recommended: true, note: 'After 5th white cat in Balamb left wing' },
+          ],
+        },
+      ],
       details:
         'Cross the Ultima Gate to confront Brandelis (avoid stacking long buffs since Dispelga wipes them; win for 18 Arma Gems!) and regroup aboard Balamb Garden. Complete Miniventures #33–#34 (“A Plight for Sore Eyes” & “Research Assistant”), loot Balamb Garden’s deck chest to the right of the elevator, and examine the white cat in the left wing for Old Personal Posting 5 (unlocking Y’shtola’s Champion Jewel!). Unlocking the Airship makes Yuna and Terra’s Medals/Jewels purchasable — buying all 14 Base Medals (28 Arma Gems) earns “Canon Fodder.”',
       tactics: [
@@ -548,6 +1057,8 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       chestCount: 1,
       watchpointNote:
         'Sandstalker Maduin Memento: Win Quest #19 with 0 unit deaths (<20 total turns in Base / <20 player turns in Maxima — Maxima patched enemy turns out!).',
+      recoveryStatus: 'recoverable',
+      recoveryLabel: 'Recoverable · Free Quest #19 Replay (0 Arma Gems)',
       details:
         'Select “Airship Interior” from Sylver Square’s Gate and switch to Jiant form for the bridge chest. Take flight across Grymoire to clear all 6 Lv. 60 Airship Murkrifts (Southwest Void, Balamb Upper Sky, Ice Twin Peaks, Under Big Bridge, East of Dragon Scars Volcano, and Southwest of Valley Seven Lake) for “All in a Day’s Murk.” Clear Chapter 21 Interventions #14–#18 (unlocking “An Inseparable Pair” with Gilgamesh) and master Sandstalker in “The Five Cogna Lords: Figaro” for Maduin Memento and 10 total wins (“Magitek Knight”).',
       tactics: [
@@ -633,6 +1144,17 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       chestCount: 27,
       details:
         'Navigate the mapless pipe-and-cube labyrinth of Castle Exnine (Ordeals 1–10 + Ordeal 11 Boss Chamber, 0 chests) to open all 27 treasure chests — 12 of them are packed into Ordeal 8, including Chests #25–#27 behind the 11 Wt / 125 Ice Resistance Puzzle Switch. Activate all 3 entrance Warp Crystals (Ordeals 4, 7, and 10), defeat all 5 Auto-Reflect Carbuncles with physical attacks (claiming Carbuncle Memento on the 5th), imprism Yurugu once Tama departs in Ordeal 9, and defeat Segwarides, Pellinore, and Brandelis in Ordeal 11 to unlock “The End?” Save your cleared file after the credits.',
+      bossQuickCards: [
+        {
+          boss: 'Castle Exnine Finale: Auto-Reflect Carbuncles & Brandelis Group',
+          safeBoss: 'Castle Exnine Finale: Auto-Reflect Carbuncles & Ordeal 11 Bosses',
+          weakness: 'Carbuncles: Dark Physical (Eclipse Bite) · Segwarides: Light · Pellinore: Water, Dark',
+          immuneOrResist: 'All 5 Carbuncles carry permanent Auto-Reflect (magic bounces back!)',
+          keyDropOrImprism: 'Carbuncle Memento (5th Carbuncle) + Normal Ending clear save (“The End?”)',
+          staggerOrBreak: 'Physical attacks ONLY on Carbuncles; against Brandelis, summon XL Behemonster and trigger low-HP Revenge Blast for massive burst',
+          killMoveWarning: 'Ordeal 10 has a Warp Crystal ONLY (no Save Crystal) — warp back to entrance to save before the 5th Carbuncle and Ordeal 11!',
+        },
+      ],
       tactics: [
         'Mapless Orientation: After every random battle your party leader keeps facing their exact pre-battle direction, and pipes with flowing crystal souls always point forward toward the exit.',
         'Prep an 11+ Weight / 125+ Ice Resistance stack at Ordeal 7’s Save/Warp Crystal (or carry a Seraphone) for Ordeal 8’s switch — note Ordeal 10 has a Warp Crystal only (no Save Crystal; warp out to save before the 5th Carbuncle!).',
@@ -672,6 +1194,28 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       kind: 'watchpoint',
       watchpointNote:
         '41-INTERVENTION EX GATE: Complete ALL 41 Base Intervention Quests BEFORE telling Serafie “Yes” for Operation Salvation so EX Dungeons A, B, and C unlock right after the True Ending!',
+      recoveryStatus: 'recoverable',
+      recoveryLabel: 'Recoverable via Final-Boss Replay · Clear All 41 Now to Avoid Rematch',
+      shopUnlocks: [
+        {
+          shopId: 'shop-06',
+          shopName: 'Girl’s Tearoom — High-Tier Endgame Ability Seeds',
+          trigger: 'Unlocks after clearing all 41 Base Interventions & buying all 14 Base Champion Medals',
+          currency: 'Arma Gems',
+          recommendedBuySummary:
+            'Prioritize Dispel, Haste, and Reflect Seeds (4 Gems each), then Death (for EX Dungeon Z XP farming), Flare, and Ultima only for active endgame stacks. Never trade Arma Gems for Gil until all Medals & Jewels are bought!',
+          items: [
+            { item: 'Dispel / Haste / Reflect Seeds', cost: '4 Arma Gems each', recommended: true, note: 'Core endgame utility trio' },
+            { item: 'Death Seed', cost: '10 Arma Gems', recommended: true, note: 'One-shots EX Dungeon Z Behemoths (~95%)' },
+            { item: 'Flare / Holy / Meteor / Arise Seeds', cost: '10 Arma Gems each', recommended: true, note: 'Endgame superboss & Time Attack staples' },
+            { item: 'Ultima Seed', cost: '15 Arma Gems', recommended: true, note: 'Top AoE finisher for Time Attacks' },
+            { item: 'Quake / Bio / Regen / Bravery / Faith / Abyss Seeds', cost: '4 Arma Gems each' },
+            { item: 'Elemental Resistance+ Seeds (All 8 Elements)', cost: '1 Arma Gem each', note: 'Great for Maxima 6-Seal switches' },
+            { item: 'All Resistances+ Seed', cost: '20 Arma Gems' },
+            { item: 'Safety Bit / Stealth / Vigilance / First Strike / Status-Resist Seeds', cost: '10 Arma Gems each' },
+          ],
+        },
+      ],
       details:
         'Complete “Vestiges of Life” via Serafie to revive Tama, receive the Tamamohimé and Kyubi Mementos, and transfigure Tama for “Nine Lives.” Show Tama’s True Form at Besaid Shore (#32) and slay 6 Minotaurs in Big Bridge Segment 2 (#35) to complete all 35 Miniventures (“People Pleaser”). Finish the final two Base Tearoom quests — #35 “A Smidge of Micro-Envy” (Diva Serafie & Siren Mementos) and #41 “Cold, Hard Justice” (“It’s Just Justice”) — for “Transcender of Time,” plus optional Free DLC #42 “A Bridge’s Woes” (Omega God).',
       tactics: [
@@ -695,6 +1239,36 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       kind: 'boss',
       details:
         'Once all 41 Base Interventions are checked off, speak with Serafie and confirm Operation Salvation to initiate the climactic multi-phase True Ending showdown against Brandelis and Exnine Bahamut. Clear the finale to unlock “Turn Those Corners Up,” permanently reopen every previously locked town across Grymoire, unlock EX Dungeons A/B/C in the Girl’s Tearoom, and receive the reusable Maxima Treasure Tracker.',
+      bossQuickCards: [
+        {
+          boss: 'Exnine Bahamut',
+          safeBoss: 'The Exnine Final Boss',
+          weakness: 'During Megaflare countdown: −200 vulnerable to EVERY element except its most recently used element',
+          immuneOrResist: 'Becomes immune to its most recently used element',
+          keyDropOrImprism: 'True Ending (“Turn Those Corners Up”) · Reopens all towns · Unlocks EX Dungeons A/B/C & Maxima Treasure Tracker',
+          staggerOrBreak: 'Track its latest elemental attack and slam any opposite element at −200 weakness (or summon XL Behemonster Revenge Blast during countdown)',
+          killMoveWarning: 'Arcarmament 1-4-6 & Megaflare Cannon deal lethal party-wide bursts — carry Dispel, X-Potions, Mega-Ethers, and Yuna’s Sending Medal!',
+        },
+      ],
+      shopUnlocks: [
+        {
+          shopId: 'shop-04',
+          shopName: 'Chocolatte Mart — Full Postscript Selection',
+          trigger: 'Unlocks upon entering Postscript',
+          currency: 'Gil',
+          recommendedBuySummary:
+            'Stock X-Potions, Hi-Ethers, and Phoenix Pinions for Operation Salvation & EX Dungeons, plus Banishra Seed for fast Time Attack sweeps.',
+          items: [
+            { item: 'X-Potion', cost: '10,000 Gil', recommended: true, note: 'Full heal & instant-kills Hidden Dungeon Lich!' },
+            { item: 'Hi-Ether', cost: '3,000 Gil', recommended: true },
+            { item: 'Phoenix Pinion', cost: '5,000 Gil', recommended: true },
+            { item: 'Banishra Seed', cost: '30,000 Gil', recommended: true, note: 'Fast Light AoE for Time Attacks' },
+            { item: 'Half Mega-Potion / Half Mega-Ether', cost: '10,000 / 20,000 Gil' },
+            { item: 'Firaga / Blizzaga / Thundaga / Waterga / Aeroga / Curaga / Balancega Seeds', cost: '50,000 Gil each' },
+            { item: 'Slow Seed / Sleep Seed', cost: '20,000 / 30,000 Gil' },
+          ],
+        },
+      ],
       tactics: [
         'Bring Dispel, X-Potions, Mega-Ethers, Yuna’s Sending Medal, and XL Behemonster + Bahamut★.',
         'In Exnine Bahamut’s countdown phase, switch to elemental attacks opposite its last element or unleash Behemonster Revenge Blast before Megaflare Cannon.',
@@ -720,6 +1294,16 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       supportAbilities: ['Sizzle', 'Zap', 'Flutter', 'Chill'],
       details:
         'Step into the right-hand Tearoom portal (EX Dungeon A) IMMEDIATELY to open Chest #1 (EXP Boost Mirajewel!) and equip it permanently. Clear Castle Exnine’s postgame Secret Ordeal (Ordeal 11 purple crystal → Elasmos) for 17/17 Secret Areas (“Thirst for the Undiscovered”). Then sweep EX Dungeon A (10 chests, Sizzle, 10 Wt/100 Water switch, Shivver trio), EX Dungeon B (11 chests, Zap, Mimic Jackpot, Rairamuh trio), and EX Dungeon C (14 chests, Flutter/Chill, Gleefrit trio) to open EX Dungeon Z. Grab the 253rd chest (Girl’s Diary 14) in EX Z Area 6 for “Treasure Liberator,” and crush XG with Behemonster Revenge Blast for “Across the Unknown” and “Crossover Cogna.”',
+      bossQuickCards: [
+        {
+          boss: 'XG (EX Dungeon Z Pinnacle)',
+          weakness: 'Berserk; neutral high-potency XL Mega Mirage bursts',
+          immuneOrResist: 'High all-around resistances across Flight & Humanoid modes',
+          keyDropOrImprism: 'XG Memento & Standalone XL Mirage Board (“Across the Unknown” & “Crossover Cogna”)',
+          staggerOrBreak: 'Summon XL Behemonster, take hits down to low HP, and crush XG with Revenge Blast',
+          killMoveWarning: 'Mode-shift beam barrages hit hard — heal and refill AP before summoning Behemonster or Bahamut★',
+        },
+      ],
       tactics: [
         'Equip Stealth + EXP Boost + Treasure Hunter + Haste Mirajewels and slot Black Chocochick (Flee) to zip straight to EX chests and bosses.',
         'If “Treasure Liberator” does not pop after EX Dungeon Z’s chest, use the Maxima Treasure Tracker (No Signal / Faint Sound / Loud Sound) against the 38-area chest checklist.',
@@ -741,6 +1325,8 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       kind: 'watchpoint',
       watchpointNote:
         'Silver Stars COUNT (+1 per completed transfiguration line; Gold Stars are NOT required). Discard duplicate Mirajewels regularly so you never hit the 99-Mirajewel cap!',
+      recoveryStatus: 'inventory-cap',
+      recoveryLabel: 'Postgame Cleanup · Keep Mirajewels Below 99',
       details:
         'Camp beside the Wellspring Woods save crystal in EX Dungeon Z Area 6 with EXP Boost + Lure Mirajewels equipped (remove Stealth!). Power your two main endgame stacks (such as Ponini/Reynn/Holy Dragon + Zapt/Lann/Ramuh★) plus Behemonster and Bahamut★ to Lv. 99 while rotating 6 reserve Mirages through your party to master 100 Mirage Boards for “Legendary Caretaker” and cross 500 battles for “Battle Fanatic.”',
       tactics: [
@@ -761,6 +1347,24 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       kind: 'maxima',
       watchpointNote:
         'HARD 99-MIRAJEWEL CAP: Clear duplicate Mirajewels so you have open slots BEFORE fishing with Noctis or buying your final Champion Jewels!',
+      recoveryStatus: 'inventory-cap',
+      recoveryLabel: 'Inventory-Cap Trap (<99) · Zero Permanent Missables',
+      shopUnlocks: [
+        {
+          shopId: 'shop-05',
+          shopName: 'Girl’s Tearoom — Final Maxima Champion Jewels',
+          trigger: 'Unlocks as you clear Maxima Interventions #43–#45 (Noctis’s Jewel is earned by fishing, NOT bought)',
+          currency: 'Arma Gems',
+          recommendedBuySummary:
+            'Free inventory slots below the 99-Mirajewel hard cap BEFORE buying Cecil, Zack, and Serah’s Jewels or fishing with Noctis!',
+          items: [
+            { item: 'Cecil’s Champion Jewel (Maxima)', cost: '2 Arma Gems', recommended: true, note: 'After Intervention #43' },
+            { item: 'Zack’s Champion Jewel (Maxima)', cost: '2 Arma Gems', recommended: true, note: 'After Intervention #44' },
+            { item: 'Serah’s Champion Jewel (Maxima)', cost: '2 Arma Gems', recommended: true, note: 'After Intervention #45' },
+            { item: 'Noctis’s Champion Jewel (Maxima)', cost: 'Fishing Reward (20,000+ pts)', recommended: true, note: 'Not bought — earned on Besaid pier' },
+          ],
+        },
+      ],
       details:
         'Clear all three Maxima postgame Intervention Quests in sequence: #43 “Bloom in the Moonlight” (unlocks Cecil’s Jewel), #44 “SOLDIER Honor” (unlocks Zack’s Jewel), and #45 “Angel in the Flower Field” (unlocks Serah’s Jewel). Then visit Port Besaid’s Shore pier to fish with Noctis: score 10,000+ points cleanly to trigger the “!” Leviathan bite, mash all 4 face buttons (zero wrong-button penalty!) to land Leviathan (“Fishing Up a Dream”) and surge past 20,000 final points for Noctis’s Champion Jewel. Buy any remaining Jewels in Girl’s Tearoom to earn “Save the World.”',
       tactics: [
@@ -785,6 +1389,16 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       kind: 'maxima',
       details:
         'Ride The Crystal Tower’s red crystal to the former Ultima Gate to enter the Maxima Hidden Dungeon. Clear all four elemental crystal routes — Earth (imprism Daigoro/Gamit/Yojimbo in Watchplains, X-Potion kills Lich instantly!), Fire (Marilith — Water/Behemonster), Water (Kraken — Thunder/Light), and Wind (imprism Sylphine with Earth Hammers in Dragon Scars Room 1, then Tiamat). Enter the unlocked central route to face Garland alongside all Four Fiends for Garland’s Prismarium and “Cycle of Battle.”',
+      bossQuickCards: [
+        {
+          boss: 'Garland & The Four Fiends (Hidden Dungeon)',
+          weakness: 'Lich: X-Potion instant kill! · Marilith: Water · Kraken: Thunder, Light · Tiamat: Ice/Wind',
+          immuneOrResist: 'Each elemental Fiend resists/absorbs its home element',
+          keyDropOrImprism: 'Garland Prismarium (Standalone Mirage Board + Dark Resistance++ Mirajewel) & “Cycle of Battle”',
+          staggerOrBreak: 'Optimal kill order: (1) X-Potion + hit insta-kills Lich, (2) Behemonster Revenge Blast sweeps Marilith & Kraken, (3) Mega-Ether → Bahamut★ Megaflare finishes Tiamat & Garland',
+          killMoveWarning: 'Leaving Lich alive invites Death/Dark spikes while all four Fiends layer AoE — delete Lich on Turn 1!',
+        },
+      ],
       tactics: [
         'Route cheat sheet: Earth Room 1 = 2nd crystal in front of blocked door; Fire Room 1 = east then north back platform; Water Room 1 = left crystal; Wind Room 1 = right fork down ledges.',
         'Garland fight order: (1) X-Potion + attack to insta-kill Lich, (2) Behemonster Revenge Blast through Marilith & Kraken, (3) Mega-Ether → Bahamut★ to clear Tiamat and Megaflare Garland.',
@@ -804,6 +1418,17 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       kind: 'maxima',
       details:
         'Enter the purple portal beside The Crystal Tower stairs and inspect the sealed throne. Fly the Airship to all six “? ? ?” Elemental Seal Puzzle Switches (Fire 15 Wt/150, Earth 14 Wt/200, Thunder 14 Wt/175, Ice 14 Wt/150, Water 14 Wt/150, Wind 14 Wt/175 — exact Mirage combinations listed in the Puzzle Switches tab). Return to the throne to battle The Immortal Dark Dragon, earn the Initial Haste Mirajewel, and unlock “Dark Dragon.”',
+      bossQuickCards: [
+        {
+          boss: 'The Immortal Dark Dragon',
+          safeBoss: 'The Sealed Secret Dragon',
+          weakness: 'Neutral XL burst (Behemonster Revenge Blast & Bahamut★ Megaflare)',
+          immuneOrResist: 'High elemental resistance & heavy Phase 1 physical counters',
+          keyDropOrImprism: 'Initial Haste Mirajewel & “Dark Dragon”',
+          staggerOrBreak: 'Dispel Bravery immediately in Phase 1; during the clone phase, summon Lv. 99 Behemonster, defend to half HP, and wipe BOTH dragons simultaneously with Revenge Blast',
+          killMoveWarning: 'Clone phase demands synchronized AoE damage — killing one dragon early lets the survivor punish your party relentlessly!',
+        },
+      ],
       tactics: [
         'Dispel the dragon’s Bravery buffs immediately and expect heavy counterattacks during Phase 1.',
         'Once it summons a replica of itself, top off AP and summon Lv. 99 Behemonster — defend down to half HP, then sweep both dragons simultaneously with Revenge Blast (follow up with Bahamut★ Megaflare if needed).',
@@ -822,6 +1447,17 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       kind: 'maxima',
       details:
         'Read Serafie’s “Challenge from a God” rumor and walk into Nine Bean Coffee on Nine Wood Hills’ North Promenade to challenge Enna Kros, Tama, and Serafie. Tama can cast Timewalk exactly 8 times to revive fallen allies — burn through all 8 revives systematically by repeatedly KO’ing Ice/Dark-weak Serafie while chipping Enna Kros with Gravity and Flare, earning the Initial Regen Mirajewel and “Nicely Done.”',
+      bossQuickCards: [
+        {
+          boss: 'Enna Kros, Tama & Serafie (Nine Bean Coffee)',
+          safeBoss: 'Nine Bean Coffee Challenge (The Creator of Grymoire, Tama & Serafie)',
+          weakness: 'Serafie: Ice, Dark · All three vulnerable to Gravity (Nightmare)',
+          immuneOrResist: 'Enna Kros resists status ailments & elemental cheese',
+          keyDropOrImprism: 'Initial Regen Mirajewel & “Nicely Done”',
+          staggerOrBreak: 'Open with Haste + Gravity, then repeatedly KO Ice/Dark-weak Serafie to exhaust all 8 of Tama’s Timewalk revives before bursting Enna Kros with Bahamut★ Megaflare & Flare',
+          killMoveWarning: 'Tama’s Timewalk revives fallen allies exactly 8 times — drain all 8 charges on Serafie first so you never waste burst turns!',
+        },
+      ],
       tactics: [
         'Bring Nightmare (Gravity), Blizzara/Abyss/Flare Mirajewels & Seeds, Dispel, Haste, Megalixirs, and Lv. 99 Behemonster + Bahamut★.',
         'Open with Haste + Gravity to halve all three HP bars, focus Serafie with Ice/Dark and Behemonster Revenge Blast to drain all 8 Timewalks, then finish Enna Kros with Bahamut★ Megaflare and Flare.',
@@ -839,6 +1475,17 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       kind: 'maxima',
       details:
         'After defeating Garland, The Immortal Dark Dragon, and Nine Bean Coffee, read Serafie’s new rumor and enter the portal in Nine Wood Hills Plaza 99 to challenge Enhanced Brandelis and the rematch finale. Clear both phases to earn the Conserve AP Mirajewel (all AP costs −1!), “Bahamutian Redux,” and the Maxima Secret Ending.',
+      bossQuickCards: [
+        {
+          boss: 'Enhanced Brandelis (Plaza 99 Rematch)',
+          safeBoss: 'The Enhanced Bahamutian Sovereign (Plaza 99 Rematch)',
+          weakness: 'Gravity (Phase 1) · Low-HP Behemonster Revenge Blast (Phase 2)',
+          immuneOrResist: 'High status resistance & Dispel-requiring self-buffs',
+          keyDropOrImprism: 'Conserve AP Mirajewel (all AP costs −1!) · “Bahamutian Redux” & Maxima Secret Ending',
+          staggerOrBreak: 'Phase 1: Gravity + Dispel + X-Potions. Phase 2: On the 10-turn Megaflare Cannon countdown, Megalixir → summon Behemonster, self-attack to half HP, and chain Revenge Blasts',
+          killMoveWarning: 'Megaflare Cannon ends the 10-turn countdown with a devastating wipe — Behemonster’s Last Stand survives at 1 HP for a decisive final Revenge Blast!',
+        },
+      ],
       tactics: [
         'Phase 1: Open with Gravity, Dispel enemy buffs, and keep HP topped off with X-Potions.',
         'Phase 2: Once the 10-turn Megaflare Cannon countdown begins, Megalixir → summon Behemonster, self-attack down to half HP while the boss holds its fire, and chain Revenge Blasts (Last Stand lets you survive Megaflare Cannon for a decisive final blast).',

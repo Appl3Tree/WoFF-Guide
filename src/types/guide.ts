@@ -8,6 +8,15 @@ export type ScopeTag =
 
 export type GuidePlatform = 'ps4' | 'steam' | 'xbox' | 'switch';
 
+export type PlaystyleMode = 'story' | 'platinum' | '100%';
+
+export type RecoveryStatus =
+  | 'permanent'
+  | 'irreversible-shift'
+  | 'temporary-lockout'
+  | 'recoverable'
+  | 'inventory-cap';
+
 export type ActiveView =
   | 'hub'
   | 'walkthrough'
@@ -62,6 +71,65 @@ export interface MinigameQuickCue {
   value: string;
 }
 
+export interface BossQuickCard {
+  boss: string;
+  safeBoss?: string;
+  weakness: string;
+  immuneOrResist: string;
+  keyDropOrImprism: string;
+  staggerOrBreak: string;
+  killMoveWarning: string;
+}
+
+export interface WalkthroughShopUnlockItem {
+  item: string;
+  cost: string;
+  recommended?: boolean;
+  note?: string;
+}
+
+export interface WalkthroughShopUnlock {
+  shopId: string;
+  shopName: string;
+  trigger: string;
+  currency: 'Gil' | 'Arma Gems';
+  recommendedBuySummary: string;
+  temporaryNote?: string;
+  items: WalkthroughShopUnlockItem[];
+}
+
+export interface WalkthroughFieldNote {
+  title: string;
+  kind: 'encounter' | 'pickup' | 'npc' | 'rule';
+  badge?: string;
+  details: string;
+}
+
+export interface PreCutoffGateDefinition {
+  id: string;
+  volume: number;
+  stepId: string;
+  position: 'before' | 'after';
+  title: string;
+  subtitle: string;
+  recoveryStatus: RecoveryStatus;
+  recoveryLabel: string;
+  storyIds: string[];
+  platinumBaseIds: string[];
+  platinumMaximaIds?: string[];
+  hundredPercentIds: string[];
+  safeMessage: string;
+  warningSummary: string;
+}
+
+export interface CompanionMirrorSummary {
+  playstyle: PlaystyleMode;
+  focusMode: boolean;
+  currentLabel: string;
+  nextCutoff: string | null;
+  updatedAt: string;
+}
+
 export interface WalkthroughStep {
   id: string;
   volume: number;
@@ -75,6 +143,11 @@ export interface WalkthroughStep {
   chestCount?: number;
   supportAbilities?: SupportAbilityName[];
   watchpointNote?: string;
+  recoveryStatus?: RecoveryStatus;
+  recoveryLabel?: string;
+  bossQuickCards?: BossQuickCard[];
+  shopUnlocks?: WalkthroughShopUnlock[];
+  fieldNotes?: WalkthroughFieldNote[];
   linkedMirageIds?: string[];
   linkedInterventionIds?: string[];
   linkedMiniventureIds?: string[];
@@ -174,6 +247,8 @@ export interface InterventionQuest {
   rewards: string;
   trophyNote?: string;
   warningNote?: string;
+  recoveryStatus?: RecoveryStatus;
+  recoveryLabel?: string;
   tags: ScopeTag[];
 }
 
@@ -205,6 +280,8 @@ export interface ChestAreaEntry {
   puzzleSolution?: DungeonPuzzleSection[];
   notoriousChests?: string;
   revisitNote: string;
+  recoveryStatus?: RecoveryStatus;
+  recoveryLabel?: string;
   tags: ScopeTag[];
 }
 

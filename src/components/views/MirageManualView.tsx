@@ -68,7 +68,7 @@ function foldText(raw: string): string {
 }
 
 export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewProps) {
-  const { state, isChecked, toggleChecked, setHideCompleted } = useGuideProgress();
+  const { state, playstyle, isChecked, toggleChecked, setHideCompleted } = useGuideProgress();
   const spoilerSafe = state.preferences.spoilerSafe;
   const hideCompleted = state.preferences.hideCompleted;
 
@@ -87,8 +87,8 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
   const [boardVisibleCount, setBoardVisibleCount] = useState(PAGE_SIZE);
 
   const summary = useMemo(
-    () => getProgressSummary(state.checked, state.preferences.platform),
-    [state.checked, state.preferences.platform],
+    () => getProgressSummary(state.checked, state.preferences.platform, playstyle),
+    [state.checked, state.preferences.platform, playstyle],
   );
 
   // Handle incoming jumps to mir-*, board-*, or caretaker-planner
