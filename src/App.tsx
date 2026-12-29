@@ -623,7 +623,7 @@ export function App() {
               <p className="mb-2 text-center font-storybook text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 Quick Volume Jump
               </p>
-              <div className="grid grid-cols-5 gap-1">
+              <div className="flex flex-wrap justify-center gap-1.5">
                 {WALKTHROUGH_VOLUME_META.map((vol) => {
                   const isCurrentVol =
                     activeView === 'walkthrough' && state.preferences.activeVolume === vol.volume;
@@ -634,7 +634,7 @@ export function App() {
                       aria-label={`Jump to ${vol.shortLabel} (${vol.chapterSpan})`}
                       title={`${vol.shortLabel}: ${vol.chapterSpan}`}
                       onClick={() => navigateTo('walkthrough', vol.volume)}
-                      className={`woff-touch flex items-center justify-center rounded-lg border font-storybook text-xs font-bold transition-colors ${
+                      className={`woff-touch inline-flex items-center justify-center rounded-lg border px-3 font-storybook text-xs font-bold transition-colors ${
                         isCurrentVol ? 'woff-btn-active' : 'woff-btn-ghost'
                       }`}
                     >
