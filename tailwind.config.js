@@ -5,9 +5,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        storybook: ['Fraunces', 'Georgia', 'serif'],
-        display: ['Fraunces', 'Georgia', 'serif'],
-        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        storybook: ['Fredoka', 'Nunito', 'system-ui', 'sans-serif'],
+        display: ['Fredoka', 'Nunito', 'system-ui', 'sans-serif'],
+        sans: ['Nunito', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['Fira Code', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },

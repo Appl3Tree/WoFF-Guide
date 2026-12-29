@@ -20,6 +20,8 @@ import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
 import type { MirageRelease, MirageSize, SupportAbilityName } from '../../types/guide';
 import { PrismariumLineageSvg } from '../svg/PrismariumLineageSvg';
+import { StarlightPrismProgress } from '../svg/StarlightPrismProgress';
+import { MirageSizePin } from '../ui/MirageSizePin';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import {
@@ -265,7 +267,16 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
       {/* Header + Tabs */}
       <section className="woff-folio woff-gilt-rule p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="woff-chapter-ribbon">Mirage Stack Compendium</span>
+              <span className="inline-flex items-center gap-1">
+                <MirageSizePin size="S" />
+                <MirageSizePin size="M" />
+                <MirageSizePin size="L" />
+                <MirageSizePin size="XL" />
+              </span>
+            </div>
             <h2 className="font-storybook text-2xl font-bold text-[var(--text-primary)]">
               Mirage Manual &amp; Prismarium Mastery
             </h2>
@@ -274,23 +285,24 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
               field support abilities, and the 100-Board Legendary Caretaker planner.
             </p>
           </div>
-          <div className="rounded-lg border border-[var(--border-gilt)] bg-[var(--accent-royal-soft)] px-4 py-2.5 text-right">
-            <p className="font-storybook text-base font-bold tabular-nums text-[var(--accent-royal-strong)] sm:text-lg">
-              Base Manual: {summary.baseMiragesDone}/{summary.baseMiragesTotal} · Total:{' '}
+          <div className="woff-inset shrink-0 px-4 py-2.5 text-right">
+            <p className="font-mono text-sm font-medium tabular-nums text-[var(--accent-royal-strong)] sm:whitespace-nowrap sm:text-base">
+              Base {summary.baseMiragesDone}/{summary.baseMiragesTotal} · Total{' '}
               {summary.miragesDone}/{summary.miragesTotal}
             </p>
-            <p className="text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
-              Mastered Boards: {summary.boardsMasteredDone}/{summary.boardsGoalTarget} Goal (
+            <p className="mt-0.5 font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)] sm:whitespace-nowrap">
+              Boards: {summary.boardsMasteredDone}/{summary.boardsGoalTarget} Goal (
               {summary.boardsTotal} Total)
             </p>
           </div>
         </div>
 
-        <progress
+        <StarlightPrismProgress
           value={summary.miragesDone}
           max={summary.miragesTotal}
-          aria-label="Mirage Manual entries imprismed or highlighted"
-          className="woff-progress woff-progress-emerald mt-3"
+          ariaLabel="Mirage Manual entries imprismed or highlighted"
+          tone="mint"
+          className="mt-3.5"
         />
 
         {/* Collapsible Lineage Diagram */}
@@ -398,28 +410,41 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
             </div>
 
             <div className="grid gap-3 md:grid-cols-4">
-              {/* Size Filter */}
+              {/* Size Filter — Collectible Enamel Stack Pins */}
               <div>
                 <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                  Size
+                  Stack Size
                 </p>
                 <div className="flex flex-wrap gap-1" role="group" aria-label="Filter by size">
-                  {SIZES.map((sz) => (
-                    <button
-                      key={sz}
-                      type="button"
-                      aria-pressed={sizeFilter === sz}
-                      onClick={() => {
-                        setSizeFilter(sz);
-                        setVisibleCount(PAGE_SIZE);
-                      }}
-                      className={`woff-touch rounded-md border px-2.5 py-1 text-xs font-bold ${
-                        sizeFilter === sz ? 'woff-btn-active' : 'woff-btn-ghost'
-                      }`}
-                    >
-                      {sz}
-                    </button>
-                  ))}
+                  {SIZES.map((sz) => {
+                    const selected = sizeFilter === sz;
+                    const sizeToneClass =
+                      sz === 'S'
+                        ? 'woff-pin-s'
+                        : sz === 'M'
+                          ? 'woff-pin-m'
+                          : sz === 'L'
+                            ? 'woff-pin-l'
+                            : sz === 'XL'
+                              ? 'woff-pin-xl'
+                              : 'woff-btn-active';
+                    return (
+                      <button
+                        key={sz}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => {
+                          setSizeFilter(sz);
+                          setVisibleCount(PAGE_SIZE);
+                        }}
+                        className={`woff-touch rounded-full px-2.5 py-1 font-mono text-xs font-medium transition-transform ${
+                          selected ? `${sizeToneClass} ring-2 ring-[var(--book-outline)]` : 'woff-btn-ghost'
+                        }`}
+                      >
+                        {sz}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -507,7 +532,7 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-2 text-xs text-[var(--text-muted)]">
+            <div className="woff-stitch-t flex flex-wrap items-center justify-between gap-2 pt-2.5 text-xs text-[var(--text-muted)]">
               <span>
                 Showing <strong className="text-[var(--text-primary)]">{displayedMirages.length}</strong>{' '}
                 of <strong className="text-[var(--text-primary)]">{filteredMirages.length}</strong>{' '}
@@ -594,7 +619,8 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
         >
           <article id="caretaker-planner" className="woff-folio woff-gilt-rule space-y-4 p-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div>
+              <div className="space-y-1">
+                <span className="woff-chapter-ribbon">100-Board Silver Star Planner</span>
                 <h3 className="font-storybook text-xl font-bold text-[var(--text-primary)]">
                   Legendary Caretaker — {LEGENDARY_CARETAKER_TIPS.targetCount}-Board Mastery Planner
                 </h3>
@@ -603,22 +629,22 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
                   Boards — master any 100 to unlock Legendary Caretaker.
                 </p>
               </div>
-              <div className="rounded-lg border border-[var(--border-gilt)] bg-[var(--accent-prism-soft)] px-4 py-2 text-right">
-                <p className="font-storybook text-lg font-bold tabular-nums text-[var(--accent-prism-strong)]">
-                  Mastered Boards: {summary.boardsMasteredDone} / {summary.boardsGoalTarget} (Total{' '}
+              <div className="woff-inset shrink-0 px-4 py-2.5 text-right">
+                <p className="font-mono text-base font-medium tabular-nums text-[var(--accent-prism-strong)] sm:text-lg">
+                  {summary.boardsMasteredDone}/{summary.boardsGoalTarget} Boards (of{' '}
                   {summary.boardsTotal})
                 </p>
-                <p className="text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
+                <p className="font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
                   {summary.boardsPercent}% toward Legendary Caretaker
                 </p>
               </div>
             </div>
 
-            <progress
+            <StarlightPrismProgress
               value={Math.min(summary.boardsMasteredDone, summary.boardsGoalTarget)}
               max={summary.boardsGoalTarget}
-              aria-label="Mastered Mirage Boards toward 100-board Legendary Caretaker goal"
-              className="woff-progress woff-progress-prism"
+              ariaLabel="Mastered Mirage Boards toward 100-board Legendary Caretaker goal"
+              tone="gold"
             />
 
             <div className="grid gap-3.5 md:grid-cols-2">
@@ -770,7 +796,7 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
               </button>
             </div>
 
-            <p className="border-t border-[var(--border-subtle)] pt-2 text-xs text-[var(--text-muted)]">
+            <p className="woff-stitch-t pt-2.5 text-xs text-[var(--text-muted)]">
               Showing <strong className="text-[var(--text-primary)]">{displayedBoards.length}</strong>{' '}
               of <strong className="text-[var(--text-primary)]">{filteredBoards.length}</strong>{' '}
               matching Mirage Boards ({summary.boardsMasteredDone} mastered so far)
@@ -800,17 +826,17 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
                       />
                       <div className="min-w-0 flex-1 space-y-2">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="woff-badge-royal rounded-md px-2 py-0.5 text-[11px] font-bold">
+                          <span className="woff-badge-royal rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
                             Board #{String(board.number).padStart(3, '0')}
                           </span>
-                          <span className="woff-badge-prism rounded-md px-2 py-0.5 text-[11px] font-semibold">
+                          <span className="woff-badge-prism rounded-full px-2.5 py-0.5 text-[11px] font-bold">
                             {board.release}
                           </span>
-                          <span className="woff-badge-emerald rounded-md px-2 py-0.5 text-[11px] font-semibold">
-                            Mastery ~Lv. {board.masteryLevel}
+                          <span className="woff-badge-emerald rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
+                            ~Lv.{board.masteryLevel}
                           </span>
                           {board.isSuiGeneris && (
-                            <span className="woff-badge-rose rounded-md px-2 py-0.5 text-[11px] font-bold">
+                            <span className="woff-badge-rose rounded-full px-2.5 py-0.5 text-[11px] font-bold">
                               ★ Sui Generis
                             </span>
                           )}

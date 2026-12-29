@@ -16,6 +16,7 @@ import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText } from '../../lib/spoiler';
 import type { ActiveView, PuzzleSwitchEntry } from '../../types/guide';
 import { FieldActionsAndSwitchesSvg } from '../svg/FieldActionsAndSwitchesSvg';
+import { StarlightPrismProgress } from '../svg/StarlightPrismProgress';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import {
@@ -185,7 +186,8 @@ export function ChestsAndPuzzlesView({
       {/* Header + Live 253 Chest Meter + Collapsible Field Actions SVG */}
       <section className="woff-folio woff-gilt-rule p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
+          <div className="space-y-1">
+            <span className="woff-chapter-ribbon">Treasure Tracker &amp; Elemental Seals</span>
             <h2 className="font-storybook text-2xl font-bold text-[var(--text-primary)]">
               Treasure Chests &amp; Puzzle Switches
             </h2>
@@ -194,22 +196,22 @@ export function ChestsAndPuzzlesView({
               included) plus all 20 Weight &amp; Elemental Resistance switches.
             </p>
           </div>
-          <div className="rounded-lg border border-[var(--border-gilt)] bg-[var(--accent-prism-soft)] px-4 py-2.5 text-right">
-            <p className="font-storybook text-xl font-bold tabular-nums text-[var(--accent-prism-strong)]">
-              {summary.chestsOpened} / {summary.chestsTotal} Chests
+          <div className="woff-inset shrink-0 px-4 py-2.5 text-right">
+            <p className="font-mono text-xl font-medium tabular-nums text-[var(--accent-prism-strong)]">
+              {summary.chestsOpened}/{summary.chestsTotal} Chests
             </p>
-            <p className="text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
-              {summary.chestAreasDone} / {summary.chestAreasTotal} Areas Cleared (
-              {summary.chestsPercent}%)
+            <p className="font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
+              {summary.chestAreasDone}/{summary.chestAreasTotal} Areas ({summary.chestsPercent}%)
             </p>
           </div>
         </div>
 
-        <progress
+        <StarlightPrismProgress
           value={summary.chestsOpened}
           max={summary.chestsTotal}
-          aria-label="Treasure chests opened out of 253"
-          className="woff-progress woff-progress-prism mt-3"
+          ariaLabel="Treasure chests opened out of 253"
+          tone="gold"
+          className="mt-3.5"
         />
 
         <details className="woff-details group mt-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3">
@@ -486,16 +488,16 @@ export function ChestsAndPuzzlesView({
                 </button>
               </div>
 
-              <span className="woff-badge-emerald rounded-md px-2.5 py-1 text-xs font-bold tabular-nums">
-                Solved: {summary.switchesDone} / {summary.switchesTotal} (Seals: {summary.sealsDone}{' '}
-                / {summary.sealsTotal})
+              <span className="woff-badge-emerald rounded-full px-3 py-1 font-mono text-xs font-medium tabular-nums">
+                Solved {summary.switchesDone}/{summary.switchesTotal} · Seals {summary.sealsDone}/
+                {summary.sealsTotal}
               </span>
             </div>
-            <progress
+            <StarlightPrismProgress
               value={summary.switchesDone}
               max={summary.switchesTotal}
-              aria-label="Puzzle switches and Airship seals solved"
-              className="woff-progress woff-progress-emerald"
+              ariaLabel="Puzzle switches and Airship seals solved"
+              tone="mint"
             />
           </div>
 

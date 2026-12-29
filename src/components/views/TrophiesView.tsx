@@ -14,6 +14,7 @@ import { getProgressSummary } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText } from '../../lib/spoiler';
 import type { AchievementEntry, ActiveView, GuidePlatform } from '../../types/guide';
+import { StarlightPrismProgress } from '../svg/StarlightPrismProgress';
 import { SpoilerText } from '../ui/SpoilerText';
 import { scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
 import { WoffCheckbox } from '../ui/WoffCheckbox';
@@ -230,7 +231,8 @@ export function TrophiesView({
     <div className="space-y-6">
       <section className="woff-folio woff-gilt-rule space-y-4 p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
+          <div className="space-y-1">
+            <span className="woff-chapter-ribbon">Grymoire Hall of Honors</span>
             <div className="flex items-center gap-2">
               <Trophy
                 className="h-5 w-5 text-[var(--accent-prism-strong)]"
@@ -240,33 +242,33 @@ export function TrophiesView({
                 Achievements &amp; Trophies
               </h2>
             </div>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+            <p className="text-sm text-[var(--text-secondary)]">
               Platform-aware tracker: 49 Base on PS4/Vita &amp; Steam, 58 (1,000G) on Xbox One
               Maxima, and a 58-item completion checklist on Nintendo Switch.
             </p>
           </div>
 
-          <div className="rounded-lg border border-[var(--border-gilt)] bg-[var(--accent-prism-soft)] px-4 py-2.5 text-right">
-            <p className="font-storybook text-xl font-bold tabular-nums text-[var(--accent-prism-strong)]">
-              {summary.allAchievementsDone} / {summary.allAchievementsTotal}
+          <div className="woff-inset shrink-0 px-4 py-2.5 text-right">
+            <p className="font-mono text-xl font-medium tabular-nums text-[var(--accent-prism-strong)]">
+              {summary.allAchievementsDone}/{summary.allAchievementsTotal}
             </p>
-            <p className="text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
+            <p className="font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
               {platform === 'xbox'
-                ? `${earnedGamerscore.toLocaleString()} / 1,000G Gamerscore`
+                ? `${earnedGamerscore.toLocaleString()} / 1,000G`
                 : platform === 'switch'
                   ? `${summary.achievementsPercent}% Switch Checklist`
-                  : `${summary.achievementsDone} / ${summary.achievementsTotal} Core${
+                  : `${summary.achievementsDone}/${summary.achievementsTotal} Core${
                       summary.platinumDone ? ' · Platinum ★' : ''
                     }`}
             </p>
           </div>
         </div>
 
-        <progress
+        <StarlightPrismProgress
           value={summary.achievementsDone}
           max={summary.achievementsTotal}
-          aria-label="Platform trophy and achievement completion"
-          className="woff-progress woff-progress-prism"
+          ariaLabel="Platform trophy and achievement completion"
+          tone="gold"
         />
 
         {/* Platform Switcher */}

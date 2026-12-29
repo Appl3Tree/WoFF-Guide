@@ -9,6 +9,7 @@ import {
 } from 'react';
 import {
   Archive,
+  ArrowLeft,
   Award,
   BookOpen,
   Cloud,
@@ -365,29 +366,43 @@ export function App() {
     <div className="min-h-screen bg-[var(--bg-ground)] text-[var(--text-primary)]">
       <a
         href="#woff-main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-[var(--accent-royal)] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[var(--accent-royal-ink)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-xl focus:border-2 focus:border-[var(--book-outline)] focus:bg-[var(--accent-royal-btn)] focus:px-4 focus:py-2 focus:font-storybook focus:text-sm focus:font-bold focus:text-[var(--accent-royal-ink)]"
       >
         Skip to main content
       </a>
 
-      {/* Sticky Storybook Masthead + Bookmark-Ribbon Navigation */}
+      {/* Sticky Hardcover Storybook Masthead + Bookmark-Ribbon Navigation */}
       <header
         inert={effectiveOverlay !== 'none'}
-        className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-folio)] shadow-sm"
+        className="woff-masthead sticky top-0 z-40"
       >
-        {/* Narrow 60px Masthead */}
-        <div className="mx-auto flex h-[60px] max-w-7xl items-center justify-between gap-2 px-3 sm:px-5">
-          <div className="flex min-w-0 items-center gap-2.5">
+        {/* Storybook Masthead Row */}
+        <div className="mx-auto flex min-h-[64px] max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:flex-nowrap sm:px-5">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <a
+              href="https://appl3tree.github.io/FF-Guides/"
+              className="woff-hub-ribbon min-h-11 shrink-0"
+            >
+              <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>All Guides</span>
+            </a>
+
+            <span
+              aria-hidden="true"
+              className="hidden h-7 border-l-2 border-dashed border-[var(--border-subtle)] sm:inline-block"
+            />
+
             <h1 className="min-w-0 font-storybook text-base font-bold tracking-tight text-[var(--text-primary)] sm:text-lg">
               <button
                 type="button"
                 onClick={() => navigateTo('hub')}
                 title="Return to Storybook Hub"
-                className="woff-touch inline-flex max-w-full items-center gap-2.5 rounded-lg text-left"
+                className="woff-touch inline-flex max-w-full items-center gap-2 rounded-xl px-1 text-left"
               >
                 <PrismStackCrest size={34} className="shrink-0" />
                 <span className="truncate sm:hidden">WoFF</span>
-                <span className="hidden truncate sm:inline">
+                <span className="hidden truncate sm:inline lg:hidden">WoFF Codex</span>
+                <span className="hidden truncate lg:inline">
                   World of Final Fantasy · Storybook Codex
                 </span>
               </button>
@@ -395,7 +410,7 @@ export function App() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <span className="woff-badge-prism hidden rounded-full px-2.5 py-1 text-xs font-bold tabular-nums md:inline-flex">
+            <span className="woff-badge-prism hidden rounded-full px-3 py-1 font-mono text-xs font-medium tabular-nums md:inline-flex">
               {summary.overallPercent}% Complete
             </span>
 
@@ -407,7 +422,7 @@ export function App() {
             >
               <Search className="h-4 w-4 text-[var(--accent-royal-strong)]" aria-hidden="true" />
               <span className="hidden sm:inline">Search</span>
-              <kbd className="hidden rounded border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-muted)] xl:inline">
+              <kbd className="hidden rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-muted)] xl:inline">
                 Ctrl+K
               </kbd>
             </button>
@@ -433,9 +448,15 @@ export function App() {
               type="button"
               onClick={() => setTheme(isDark ? 'light' : 'dark')}
               aria-label={
-                isDark ? 'Switch to Sunlit Storybook Light theme' : 'Switch to Nine Wood Hills Twilight Dark theme'
+                isDark
+                  ? 'Switch to Nine Wood Hills Sunlit Storybook Light theme'
+                  : 'Switch to Twilight Library of Grymoire Dark theme'
               }
-              title={isDark ? 'Sunlit Storybook (Light)' : 'Nine Wood Hills Twilight (Dark)'}
+              title={
+                isDark
+                  ? 'Nine Wood Hills Sunlit Storybook (Light)'
+                  : 'Twilight Library of Grymoire (Dark)'
+              }
               className="woff-btn-ghost woff-touch inline-flex h-11 w-11 items-center justify-center"
             >
               {isDark ? (
@@ -459,10 +480,10 @@ export function App() {
           </div>
         </div>
 
-        {/* Desktop lg+ Single Horizontal Ruled Bookmark-Ribbon Nav Rail */}
-        <div className="hidden border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] lg:block">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-5">
-            <nav aria-label="Storybook sections" className="flex items-center gap-0.5 overflow-x-auto">
+        {/* Desktop lg+ Single Horizontal Stitched Bookmark-Ribbon Nav Rail */}
+        <div className="woff-stitch-t hidden bg-[var(--bg-elevated)] lg:block">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-5 py-1">
+            <nav aria-label="Storybook sections" className="flex items-center gap-1 overflow-x-auto">
               {NAV_TABS.map((tab) => {
                 const Icon = tab.icon;
                 const current = activeView === tab.id;
@@ -472,7 +493,7 @@ export function App() {
                     type="button"
                     aria-current={current ? 'page' : undefined}
                     onClick={() => navigateTo(tab.id)}
-                    className="woff-ribbon-tab woff-touch inline-flex shrink-0 items-center gap-1 px-2 py-2.5 text-xs font-bold xl:gap-1.5 xl:px-3.5"
+                    className="woff-ribbon-tab woff-touch inline-flex shrink-0 items-center gap-1 px-2.5 py-2 text-xs xl:gap-1.5 xl:px-3.5"
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>{tab.ribbonLabel}</span>
@@ -481,12 +502,12 @@ export function App() {
               })}
             </nav>
 
-            <div className="flex shrink-0 items-center gap-2 py-1">
+            <div className="flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 aria-pressed={spoilerSafe}
                 onClick={() => setSpoilerSafe(!spoilerSafe)}
-                className={`woff-touch inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-bold ${
+                className={`woff-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold ${
                   spoilerSafe ? 'woff-btn-active' : 'woff-btn-ghost'
                 }`}
               >
@@ -511,14 +532,14 @@ export function App() {
         </div>
 
         {/* Compact <lg Utility Strip */}
-        <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] lg:hidden">
+        <div className="woff-stitch-t bg-[var(--bg-elevated)] lg:hidden">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 sm:px-5">
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 aria-pressed={spoilerSafe}
                 onClick={() => setSpoilerSafe(!spoilerSafe)}
-                className={`woff-touch inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-bold ${
+                className={`woff-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold ${
                   spoilerSafe ? 'woff-btn-active' : 'woff-btn-ghost'
                 }`}
               >
@@ -538,7 +559,7 @@ export function App() {
                 <span>Backup</span>
               </button>
             </div>
-            <span className="text-xs font-bold tabular-nums text-[var(--text-secondary)]">
+            <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
               {summary.chestsOpened}/253 Chests · {summary.overallPercent}%
             </span>
           </div>
@@ -630,16 +651,16 @@ export function App() {
 
       <footer
         inert={effectiveOverlay !== 'none'}
-        className="mt-8 border-t border-[var(--border-subtle)] bg-[var(--bg-folio)] py-5 text-center text-xs text-[var(--text-muted)]"
+        className="woff-footer mt-10 py-5 text-center text-xs text-[var(--text-muted)]"
       >
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row">
-          <p>
-            World of Final Fantasy: Maxima · Illustrated Grymoire Storybook &amp; Prismarium Codex
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 sm:flex-row">
+          <p className="font-storybook text-sm font-semibold text-[var(--text-secondary)]">
+            World of Final Fantasy: Maxima · Grymoire Illustrated Storybook &amp; Mirage Stack Codex
           </p>
-          <p className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-secondary)]">
-            <Award className="h-3.5 w-3.5 text-[var(--accent-prism-strong)]" aria-hidden="true" />
+          <p className="woff-badge-prism inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-medium">
+            <Award className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
-              {summary.overallDone} / {summary.overallTotal} Tracked Milestones ({summary.overallPercent}%)
+              {summary.overallDone} / {summary.overallTotal} Milestones ({summary.overallPercent}%)
             </span>
           </p>
         </div>
@@ -660,9 +681,9 @@ export function App() {
             aria-modal="true"
             aria-label="Chapters and Storybook Navigation"
             tabIndex={-1}
-            className="flex h-full w-full max-w-xs flex-col border-l border-[var(--border-gilt)] bg-[var(--bg-folio)] shadow-xl"
+            className="flex h-full w-full max-w-xs flex-col border-l-2 border-[var(--book-outline)] bg-[var(--bg-folio)] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3.5">
+            <div className="flex items-center justify-between border-b-2 border-dashed border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3.5">
               <div className="flex items-center gap-2">
                 <PrismStackCrest size={28} />
                 <span className="font-storybook text-base font-bold text-[var(--text-primary)]">
@@ -705,10 +726,8 @@ export function App() {
                 })}
               </nav>
 
-              <div className="border-t border-[var(--border-subtle)] pt-4">
-                <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--accent-prism-strong)]">
-                  Jump to Walkthrough Volume
-                </p>
+              <div className="woff-stitch-t pt-4">
+                <p className="woff-chapter-ribbon mb-2.5">Jump to Volume</p>
                 <div className="space-y-1.5">
                   {WALKTHROUGH_VOLUME_META.map((vol) => (
                     <button

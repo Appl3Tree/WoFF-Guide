@@ -44,10 +44,10 @@ export function TrueEndingAndExFlowSvg() {
           y="4"
           width="1152"
           height="280"
-          rx="12"
+          rx="14"
           fill="var(--bg-elevated)"
-          stroke="var(--border-subtle)"
-          strokeWidth="1.5"
+          stroke="var(--book-outline)"
+          strokeWidth="2"
         />
 
         {/* STAGE 1 */}
@@ -75,7 +75,7 @@ export function TrueEndingAndExFlowSvg() {
           fill="var(--accent-royal-strong)"
           fontSize="12.5"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           1. Ch. 21 Castle Exnine
         </text>
@@ -85,7 +85,7 @@ export function TrueEndingAndExFlowSvg() {
           fill="var(--text-primary)"
           fontSize="12.5"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Normal Ending Clear
         </text>
@@ -94,7 +94,7 @@ export function TrueEndingAndExFlowSvg() {
           y="94"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           • Clear Castle Exnine finale
         </text>
@@ -103,7 +103,7 @@ export function TrueEndingAndExFlowSvg() {
           y="115"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           • Save cleared game data
         </text>
@@ -112,7 +112,7 @@ export function TrueEndingAndExFlowSvg() {
           y="136"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           • Reload &amp; answer “No!”
         </text>
@@ -153,7 +153,7 @@ export function TrueEndingAndExFlowSvg() {
           fill="var(--accent-rose-strong)"
           fontSize="12.5"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           2. Postscript &amp; 41-Quest Gate
         </text>
@@ -163,7 +163,7 @@ export function TrueEndingAndExFlowSvg() {
           fill="var(--text-primary)"
           fontSize="12.5"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           7 Pleiades + Vestiges of Life
         </text>
@@ -173,7 +173,7 @@ export function TrueEndingAndExFlowSvg() {
           fill="var(--accent-rose-strong)"
           fontSize="11.5"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           • ALL 41 Base Interventions
         </text>
@@ -182,7 +182,7 @@ export function TrueEndingAndExFlowSvg() {
           y="115"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           • Finish BEFORE Serafie “Yes”
         </text>
@@ -191,7 +191,7 @@ export function TrueEndingAndExFlowSvg() {
           y="136"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           • Unlocks EX A / B / C at once
         </text>
@@ -232,7 +232,7 @@ export function TrueEndingAndExFlowSvg() {
           fill="var(--accent-prism-strong)"
           fontSize="12.5"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           3. True Ending &amp; EX Tier
         </text>
@@ -242,7 +242,7 @@ export function TrueEndingAndExFlowSvg() {
           fill="var(--text-primary)"
           fontSize="12.5"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Operation Salvation Cleared
         </text>
@@ -251,7 +251,7 @@ export function TrueEndingAndExFlowSvg() {
           y="94"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           • 3-Mirage Stacks unlocked
         </text>
@@ -260,7 +260,7 @@ export function TrueEndingAndExFlowSvg() {
           y="115"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           • EX Dungeons A, B, C &amp; Z
         </text>
@@ -269,7 +269,7 @@ export function TrueEndingAndExFlowSvg() {
           y="136"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           • All towns reopen permanently
         </text>
@@ -310,7 +310,7 @@ export function TrueEndingAndExFlowSvg() {
           fill="var(--accent-emerald-strong)"
           fontSize="12.5"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           4. Maxima Postgame
         </text>
@@ -320,7 +320,7 @@ export function TrueEndingAndExFlowSvg() {
           fill="var(--text-primary)"
           fontSize="12.5"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Superbosses &amp; Secret Ending
         </text>
@@ -329,7 +329,7 @@ export function TrueEndingAndExFlowSvg() {
           y="94"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           • Hidden Dungeon &amp; 6 Seals
         </text>
@@ -338,7 +338,7 @@ export function TrueEndingAndExFlowSvg() {
           y="115"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           • Sealed Dragon &amp; Creator
         </text>
@@ -347,7 +347,7 @@ export function TrueEndingAndExFlowSvg() {
           y="136"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           • Secret Ending &amp; Time Attacks
         </text>
@@ -369,7 +369,7 @@ export function TrueEndingAndExFlowSvg() {
           fill="var(--accent-rose-strong)"
           fontSize="13"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           41-Intervention Gate (Saves a Full Final-Boss Replay)
         </text>
@@ -378,7 +378,7 @@ export function TrueEndingAndExFlowSvg() {
           y="230"
           fill="var(--text-primary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Clear all 41 Base Intervention Quests (82 Arma Gems) before telling Serafie “Yes” for
         </text>
@@ -387,7 +387,7 @@ export function TrueEndingAndExFlowSvg() {
           y="250"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Operation Salvation. EX Dungeons A, B &amp; C open at once; Free DLC quest is optional.
         </text>
@@ -409,7 +409,7 @@ export function TrueEndingAndExFlowSvg() {
           fill="var(--accent-royal-strong)"
           fontSize="13"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Zero Permanent Missables + Maxima Treasure Tracker
         </text>
@@ -418,7 +418,7 @@ export function TrueEndingAndExFlowSvg() {
           y="230"
           fill="var(--text-primary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Every town, chest, Murkrift, Mirage, and Miniventure remains accessible after True Ending.
         </text>
@@ -427,7 +427,7 @@ export function TrueEndingAndExFlowSvg() {
           y="250"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Use the postgame Treasure Tracker radar to pinpoint any missed chests out of all 253.
         </text>

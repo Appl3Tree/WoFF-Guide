@@ -20,6 +20,7 @@ import { ALL_CHAMPION_IDS, ALL_COLISEUM_IDS } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText } from '../../lib/spoiler';
 import type { ColiseumBoutEntry } from '../../types/guide';
+import { StarlightPrismProgress } from '../svg/StarlightPrismProgress';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import {
@@ -195,6 +196,7 @@ export function ArenaAndMinigamesView({
     <div className="space-y-6">
       {/* Header & Tabs */}
       <section className="woff-folio woff-gilt-rule p-5">
+        <span className="woff-chapter-ribbon mb-1.5">Champion Summons &amp; Arena</span>
         <h2 className="font-storybook text-2xl font-bold text-[var(--text-primary)]">
           Champions, Coliseum &amp; Minigames
         </h2>
@@ -477,16 +479,18 @@ export function ArenaAndMinigamesView({
                   <span>{hideCompleted ? 'Hiding Cleared' : 'Hide Cleared'}</span>
                 </button>
               </div>
-              <span className="woff-badge-royal rounded-md px-2.5 py-1 text-xs font-bold tabular-nums">
-                Cleared: {coliseumDone} / {COLISEUM_BOUTS.length}
+              <span className="woff-badge-royal rounded-full px-3 py-1 font-mono text-xs font-medium tabular-nums">
+                Cleared {coliseumDone}/{COLISEUM_BOUTS.length}
               </span>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-2">
-              <progress
+            <div className="woff-stitch-t flex flex-wrap items-center justify-between gap-2 pt-2.5">
+              <StarlightPrismProgress
                 value={coliseumDone}
                 max={COLISEUM_BOUTS.length}
-                aria-label="Coliseum bouts cleared"
-                className="woff-progress max-w-xs"
+                ariaLabel="Coliseum bouts cleared"
+                tone="sky"
+                size="sm"
+                className="max-w-xs"
               />
               <span className="text-xs text-[var(--text-muted)]">
                 Showing{' '}

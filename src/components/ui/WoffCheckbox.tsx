@@ -10,7 +10,7 @@ interface WoffCheckboxProps {
 }
 
 /**
- * Storybook sapphire Prismarium check stamp with a genuine 44x44px accessible
+ * Tactile hardcover Grymoire Prismarium check stamp with a genuine 44x44px accessible
  * native <input type="checkbox"> hit target for touch, keyboard, and screen readers.
  */
 export const WoffCheckbox = memo(function WoffCheckbox({
@@ -33,13 +33,13 @@ export const WoffCheckbox = memo(function WoffCheckbox({
       />
       <span
         aria-hidden="true"
-        className={`pointer-events-none inline-flex h-6 w-6 items-center justify-center rounded-md border-2 transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--accent-royal)] ${
+        className={`pointer-events-none inline-flex h-6 w-6 items-center justify-center rounded-lg border-2 transition-colors peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--focus-ring)] ${
           checked
-            ? 'border-[var(--accent-royal-strong)] bg-[var(--accent-royal)] text-[var(--accent-royal-ink)]'
-            : 'border-[var(--border-control)] bg-[var(--bg-folio)] text-transparent peer-hover:border-[var(--accent-royal)]'
+            ? 'border-[var(--book-outline)] bg-[var(--accent-royal-btn)] text-[var(--accent-royal-ink)] shadow-[1.5px_1.5px_0_0_var(--book-edge)]'
+            : 'border-[var(--border-control)] bg-[var(--bg-folio)] text-transparent shadow-[1.5px_1.5px_0_0_var(--book-edge)] peer-hover:border-[var(--accent-prism)]'
         }`}
       >
-        <Check className="h-3.5 w-3.5 stroke-[3]" />
+        <Check className="h-3.5 w-3.5 stroke-[3.2]" />
       </span>
     </span>
   );

@@ -22,6 +22,7 @@ import type {
   PuzzleSwitchEntry,
   SecretAreaEntry,
 } from '../../types/guide';
+import { MirageSizePin } from '../ui/MirageSizePin';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 
 export const MirageDossierBody = memo(function MirageDossierBody({
@@ -32,23 +33,24 @@ export const MirageDossierBody = memo(function MirageDossierBody({
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="woff-badge-royal rounded-md px-2 py-0.5 font-bold">
-          #{String(mirage.manualNumber).padStart(3, '0')} · Size {mirage.size}
+        <span className="woff-badge-muted rounded-full px-2 py-0.5 font-mono text-[11px] font-medium">
+          #{String(mirage.manualNumber).padStart(3, '0')}
         </span>
-        <span className="woff-badge-prism rounded-md px-2 py-0.5 font-semibold">
+        <MirageSizePin size={mirage.size} showWord />
+        <span className="woff-badge-prism rounded-full px-2.5 py-0.5 font-bold">
           {mirage.release}
         </span>
-        <span className="woff-badge-muted rounded-md px-2 py-0.5 font-medium">
+        <span className="woff-badge-muted rounded-full px-2 py-0.5 font-semibold">
           {mirage.family}
         </span>
         {mirage.isSuiGeneris && (
-          <span className="woff-badge-rose rounded-md px-2 py-0.5 font-bold">
+          <span className="woff-badge-rose rounded-full px-2.5 py-0.5 font-bold">
             ★ Sui Generis
           </span>
         )}
         {mirage.masteryLevel !== undefined && (
-          <span className="woff-badge-emerald rounded-md px-2 py-0.5 font-semibold">
-            Mastery ~Lv. {mirage.masteryLevel}
+          <span className="woff-badge-emerald rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
+            Mastery ~Lv.{mirage.masteryLevel}
           </span>
         )}
       </div>
@@ -128,7 +130,7 @@ export const MirageDossierBody = memo(function MirageDossierBody({
       )}
 
       {mirage.notes && (
-        <p className="border-t border-[var(--border-subtle)] pt-1.5 leading-relaxed">
+        <p className="woff-stitch-t pt-2 leading-relaxed">
           <SpoilerText text={mirage.notes} />
         </p>
       )}
@@ -144,19 +146,19 @@ export const InterventionDossierBody = memo(function InterventionDossierBody({
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="woff-badge-royal rounded-md px-2 py-0.5 font-bold">
+        <span className="woff-badge-royal rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
           #{quest.number} · {quest.release}
         </span>
-        <span className="woff-badge-prism rounded-md px-2 py-0.5 font-semibold">
+        <span className="woff-badge-prism rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
           {quest.costArmaGems} Arma {quest.costArmaGems === 1 ? 'Gem' : 'Gems'}
         </span>
         {quest.trueEndingRequired && (
-          <span className="woff-badge-emerald rounded-md px-2 py-0.5 font-semibold">
+          <span className="woff-badge-emerald rounded-full px-2.5 py-0.5 font-bold">
             41-Quest EX Gate
           </span>
         )}
         {!quest.repeatable && (
-          <span className="woff-badge-rose rounded-md px-2 py-0.5 font-bold">
+          <span className="woff-badge-rose rounded-full px-2.5 py-0.5 font-bold">
             Non-Repeatable
           </span>
         )}
@@ -267,24 +269,24 @@ export const ChestAreaDossierBody = memo(function ChestAreaDossierBody({
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="woff-badge-prism rounded-md px-2 py-0.5 font-bold">
+        <span className="woff-badge-prism rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
           {area.chestCount} {area.chestCount === 1 ? 'Chest' : 'Chests'}
         </span>
-        <span className="woff-badge-muted rounded-md px-2 py-0.5 font-medium">
+        <span className="woff-badge-muted rounded-full px-2.5 py-0.5 font-semibold">
           Vol. {area.volume} · {area.chapterRange}
         </span>
         {area.mimicCount > 0 && (
-          <span className="woff-badge-rose rounded-md px-2 py-0.5 font-semibold">
+          <span className="woff-badge-rose rounded-full px-2.5 py-0.5 font-bold">
             {area.mimicCount} {area.mimicCount === 1 ? 'Mimic' : 'Mimics'} (Counts!)
           </span>
         )}
         {area.jiantRequired && (
-          <span className="woff-badge-royal rounded-md px-2 py-0.5 font-bold">
+          <span className="woff-badge-royal rounded-full px-2.5 py-0.5 font-bold">
             Jiant Form Required
           </span>
         )}
         {area.supportRequired?.map((ab) => (
-          <span key={ab} className="woff-badge-emerald rounded-md px-2 py-0.5 font-semibold">
+          <span key={ab} className="woff-badge-emerald rounded-full px-2.5 py-0.5 font-bold">
             {ab}
           </span>
         ))}
@@ -312,7 +314,7 @@ export const ChestAreaDossierBody = memo(function ChestAreaDossierBody({
             </ol>
           </div>
         ) : (
-          <details className="woff-details group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-2.5">
+          <details className="woff-details woff-inset group p-2.5">
             <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 font-semibold text-[var(--text-primary)]">
               <span className="inline-flex items-center gap-1.5">
                 <Gift
@@ -326,7 +328,7 @@ export const ChestAreaDossierBody = memo(function ChestAreaDossierBody({
                 aria-hidden="true"
               />
             </summary>
-            <ol className="mt-2 list-decimal space-y-1 border-t border-[var(--border-subtle)] pl-5 pt-2 leading-relaxed">
+            <ol className="woff-stitch-t mt-2 list-decimal space-y-1 pl-5 pt-2 leading-relaxed">
               {area.chestItems.map((entry, idx) => (
                 <li key={idx}>
                   <SpoilerText text={entry} />
@@ -362,13 +364,13 @@ export const MurkriftDossierBody = memo(function MurkriftDossierBody({
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="woff-badge-rose rounded-md px-2 py-0.5 font-bold">
+        <span className="woff-badge-rose rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
           Lv. {murk.recommendedLevel}
         </span>
-        <span className="woff-badge-royal rounded-md px-2 py-0.5 font-semibold">
+        <span className="woff-badge-royal rounded-full px-2.5 py-0.5 font-bold">
           {murk.scope}
         </span>
-        <span className="woff-badge-muted rounded-md px-2 py-0.5">
+        <span className="woff-badge-muted rounded-full px-2 py-0.5 font-mono text-[11px]">
           #{murk.number}
         </span>
       </div>
@@ -395,7 +397,7 @@ export const MurkriftDossierBody = memo(function MurkriftDossierBody({
       </dl>
 
       {murk.unlockNote && (
-        <p className="border-t border-[var(--border-subtle)] pt-1.5">
+        <p className="woff-stitch-t pt-2">
           <SpoilerText text={murk.unlockNote} />
         </p>
       )}
@@ -530,17 +532,17 @@ export const AchievementDossierBody = memo(function AchievementDossierBody({
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="woff-badge-prism rounded-md px-2 py-0.5 font-bold">
+        <span className="woff-badge-prism rounded-full px-2.5 py-0.5 font-bold">
           {achievement.psGrade ?? 'Maxima Exclusive'}
         </span>
-        <span className="woff-badge-royal rounded-md px-2 py-0.5 font-semibold">
+        <span className="woff-badge-royal rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
           {achievement.xboxGamerscore}G Xbox
         </span>
-        <span className="woff-badge-muted rounded-md px-2 py-0.5">
+        <span className="woff-badge-muted rounded-full px-2 py-0.5 font-semibold">
           {achievement.release}
         </span>
         {achievement.watchpoint && (
-          <span className="woff-badge-rose rounded-md px-2 py-0.5 font-bold">
+          <span className="woff-badge-rose rounded-full px-2.5 py-0.5 font-bold">
             Watchpoint
           </span>
         )}
@@ -585,16 +587,16 @@ export const PuzzleSwitchDossierBody = memo(function PuzzleSwitchDossierBody({
     <div className="space-y-1.5 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
         <span
-          className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
+          className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
             sw.scope === 'Maxima Airship Seal' ? 'woff-badge-royal' : 'woff-badge-prism'
           }`}
         >
           {sw.scope}
         </span>
-        <span className="woff-badge-rose rounded-md px-2 py-0.5 text-[11px] font-bold">
-          Weight {sw.minWeight}+
+        <span className="woff-badge-rose rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
+          Wt {sw.minWeight}+
         </span>
-        <span className="woff-badge-emerald rounded-md px-2 py-0.5 text-[11px] font-bold">
+        <span className="woff-badge-emerald rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
           {sw.element} {sw.minResistance}+
         </span>
       </div>

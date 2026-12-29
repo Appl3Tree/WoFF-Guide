@@ -23,6 +23,7 @@ import {
 } from '../../data/questsAndExploration';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
+import { StarlightPrismProgress } from '../svg/StarlightPrismProgress';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import {
@@ -258,6 +259,7 @@ export function QuestsAndExplorationView({
     <div className="space-y-6">
       {/* Section Header & WAI-ARIA Tabs */}
       <section className="woff-folio woff-gilt-rule p-5">
+        <span className="woff-chapter-ribbon mb-1.5">Tearoom &amp; Rift Atlas</span>
         <h2 className="font-storybook text-2xl font-bold text-[var(--text-primary)]">
           Quests, Murkrifts &amp; Secret Exploration
         </h2>
@@ -374,19 +376,21 @@ export function QuestsAndExplorationView({
                 <h3 className="font-storybook text-sm font-bold text-[var(--accent-royal-strong)]">
                   41 Base Interventions Pre-Boss Gate
                 </h3>
-                <span className="woff-badge-royal rounded-md px-2 py-0.5 text-xs font-bold tabular-nums">
-                  {counts.baseInterventions} / 41 Base
+                <span className="woff-badge-royal rounded-full px-2.5 py-0.5 font-mono text-xs font-medium tabular-nums">
+                  {counts.baseInterventions}/41 Base
                 </span>
               </div>
               <p className="mt-1 text-xs text-[var(--text-primary)]">
                 Finish all 41 Base Intervention Quests BEFORE telling Serafie “Yes” for Operation
                 Salvation so EX Dungeons A, B, and C open immediately after the True Ending.
               </p>
-              <progress
+              <StarlightPrismProgress
                 value={counts.baseInterventions}
                 max={41}
-                aria-label="Base Intervention Quests cleared"
-                className="woff-progress mt-2"
+                ariaLabel="Base Intervention Quests cleared"
+                tone={counts.baseInterventions >= 41 ? 'mint' : 'sky'}
+                size="sm"
+                className="mt-2.5"
               />
             </div>
 

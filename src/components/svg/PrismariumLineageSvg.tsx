@@ -30,10 +30,10 @@ export function PrismariumLineageSvg() {
           y="4"
           width="1152"
           height="288"
-          rx="12"
+          rx="14"
           fill="var(--bg-elevated)"
-          stroke="var(--border-subtle)"
-          strokeWidth="1.5"
+          stroke="var(--book-outline)"
+          strokeWidth="2"
         />
 
         {/* COLUMN 1 — FIRE LINEAGE */}
@@ -61,7 +61,7 @@ export function PrismariumLineageSvg() {
           fill="var(--accent-rose-strong)"
           fontSize="13"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Fire Starter Lineage (Nether Nebula &amp; EX C)
         </text>
@@ -81,7 +81,7 @@ export function PrismariumLineageSvg() {
           fill="var(--text-primary)"
           fontSize="12"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Fritt → Affrite → Ifrit / Ifreeta
         </text>
@@ -101,7 +101,7 @@ export function PrismariumLineageSvg() {
           fill="var(--accent-rose-strong)"
           fontSize="12"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           EX C: Weeglee → Gleed → Gleefrit
         </text>
@@ -110,7 +110,7 @@ export function PrismariumLineageSvg() {
           y="164"
           fill="var(--text-secondary)"
           fontSize="11"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Standalone ★ boards: Ifrit★ &amp; Ifreeta★ (separate entries)
         </text>
@@ -140,7 +140,7 @@ export function PrismariumLineageSvg() {
           fill="var(--accent-royal-strong)"
           fontSize="13"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Ice Starter Lineage (Nether Nebula &amp; EX A)
         </text>
@@ -160,7 +160,7 @@ export function PrismariumLineageSvg() {
           fill="var(--text-primary)"
           fontSize="12"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Bablizz → Mishiva → Shiva / Shivalry
         </text>
@@ -180,7 +180,7 @@ export function PrismariumLineageSvg() {
           fill="var(--accent-royal-strong)"
           fontSize="12"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           EX A: Brrblizz → Shivverina → Shivver
         </text>
@@ -189,7 +189,7 @@ export function PrismariumLineageSvg() {
           y="164"
           fill="var(--text-secondary)"
           fontSize="11"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Standalone ★ boards: Shiva★ &amp; Shivalry★ (separate entries)
         </text>
@@ -219,7 +219,7 @@ export function PrismariumLineageSvg() {
           fill="var(--accent-prism-strong)"
           fontSize="13"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Thunder Starter Lineage (Nether Nebula &amp; EX B)
         </text>
@@ -239,7 +239,7 @@ export function PrismariumLineageSvg() {
           fill="var(--text-primary)"
           fontSize="12"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Zapt → Zaphr → Ramuh / Ramewl
         </text>
@@ -259,7 +259,7 @@ export function PrismariumLineageSvg() {
           fill="var(--accent-prism-strong)"
           fontSize="12"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           EX B: Joult → Voultr → Rairamuh
         </text>
@@ -268,7 +268,7 @@ export function PrismariumLineageSvg() {
           y="164"
           fill="var(--text-secondary)"
           fontSize="11"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Standalone ★ boards: Ramuh★ &amp; Ramewl★ (separate entries)
         </text>
@@ -290,7 +290,7 @@ export function PrismariumLineageSvg() {
           fill="var(--accent-prism-strong)"
           fontSize="13"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Silver Star Counts for 100-Board Mastery
         </text>
@@ -299,7 +299,7 @@ export function PrismariumLineageSvg() {
           y="246"
           fill="var(--text-primary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Master every SP node in one transfiguration line for +1 Silver Star toward Legendary
         </text>
@@ -308,7 +308,7 @@ export function PrismariumLineageSvg() {
           y="265"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Caretaker. Gold Stars (100% full genus sync) are optional; prioritize Lv. 45–60 ★ lines.
         </text>
@@ -330,7 +330,7 @@ export function PrismariumLineageSvg() {
           fill="var(--accent-emerald-strong)"
           fontSize="13"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           EX Dungeon Z Area 6 — Fastest Lv. 99 Farm
         </text>
@@ -339,7 +339,7 @@ export function PrismariumLineageSvg() {
           y="246"
           fill="var(--text-primary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Equip EXP Boost (EX Dungeon A Chest #1) &amp; Lure Mirajewels beside the Area 6 crystal.
         </text>
@@ -348,7 +348,7 @@ export function PrismariumLineageSvg() {
           y="265"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Rotate 6 reserve Mirages in your active party; keep Mirajewel inventory below 99!
         </text>

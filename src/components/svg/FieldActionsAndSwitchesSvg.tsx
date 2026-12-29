@@ -48,10 +48,10 @@ export function FieldActionsAndSwitchesSvg() {
           y="4"
           width="1152"
           height="264"
-          rx="12"
+          rx="14"
           fill="var(--bg-elevated)"
-          stroke="var(--border-subtle)"
-          strokeWidth="1.5"
+          stroke="var(--book-outline)"
+          strokeWidth="2"
         />
 
         {/* Top Section Label */}
@@ -61,7 +61,7 @@ export function FieldActionsAndSwitchesSvg() {
           fill="var(--text-primary)"
           fontSize="12.5"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           7 Field Support Abilities (Keep One of Each Handy in Your Prism Case)
         </text>
@@ -95,7 +95,7 @@ export function FieldActionsAndSwitchesSvg() {
                 fill={ab.text}
                 fontSize="12"
                 fontWeight="700"
-                fontFamily="Plus Jakarta Sans, sans-serif"
+                fontFamily="Nunito, system-ui, sans-serif"
               >
                 {ab.name}
               </text>
@@ -105,7 +105,7 @@ export function FieldActionsAndSwitchesSvg() {
                 fill="var(--text-primary)"
                 fontSize="10.5"
                 fontWeight="600"
-                fontFamily="Plus Jakarta Sans, sans-serif"
+                fontFamily="Nunito, system-ui, sans-serif"
               >
                 {ab.role}
               </text>
@@ -114,7 +114,7 @@ export function FieldActionsAndSwitchesSvg() {
                 y="105"
                 fill="var(--text-secondary)"
                 fontSize="10"
-                fontFamily="Plus Jakarta Sans, sans-serif"
+                fontFamily="Nunito, system-ui, sans-serif"
               >
                 {ab.mirages}
               </text>
@@ -139,7 +139,7 @@ export function FieldActionsAndSwitchesSvg() {
           fill="var(--accent-prism-strong)"
           fontSize="12.5"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           Base Dungeon Switch Highs (14 Total)
         </text>
@@ -148,7 +148,7 @@ export function FieldActionsAndSwitchesSvg() {
           y="186"
           fill="var(--text-primary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           • Heaviest: Wt 14 · Water 25 (Windswept Mire)
         </text>
@@ -157,7 +157,7 @@ export function FieldActionsAndSwitchesSvg() {
           y="209"
           fill="var(--text-primary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           • Highest Resist: 150 Fire · Wt 12 (Valley Seven)
         </text>
@@ -166,7 +166,7 @@ export function FieldActionsAndSwitchesSvg() {
           y="232"
           fill="var(--text-secondary)"
           fontSize="11.5"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           • Exnine Ordeal 8: 125 Ice · Wt 11 (3 Chests)
         </text>
@@ -188,7 +188,7 @@ export function FieldActionsAndSwitchesSvg() {
           fill="var(--accent-royal-strong)"
           fontSize="12.5"
           fontWeight="700"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Nunito, system-ui, sans-serif"
         >
           All 6 Maxima Airship Elemental Seals (Unseal the Crystal Tower Throne)
         </text>
@@ -214,7 +214,7 @@ export function FieldActionsAndSwitchesSvg() {
                 fill={seal.text}
                 fontSize="11.5"
                 fontWeight="700"
-                fontFamily="Plus Jakarta Sans, sans-serif"
+                fontFamily="Nunito, system-ui, sans-serif"
               >
                 {seal.label}:
               </text>
@@ -224,7 +224,7 @@ export function FieldActionsAndSwitchesSvg() {
                 fill="var(--text-primary)"
                 fontSize="11.5"
                 fontWeight="600"
-                fontFamily="Plus Jakarta Sans, sans-serif"
+                fontFamily="Nunito, system-ui, sans-serif"
               >
                 {seal.req}
               </text>

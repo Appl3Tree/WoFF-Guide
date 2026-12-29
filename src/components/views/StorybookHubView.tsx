@@ -30,7 +30,12 @@ import {
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { parseRouteBookmark } from '../../lib/storage';
 import type { ActiveView, GuidePlatform } from '../../types/guide';
+import {
+  StarlightPrismProgress,
+  type PrismProgressTone,
+} from '../svg/StarlightPrismProgress';
 import { TrueEndingAndExFlowSvg } from '../svg/TrueEndingAndExFlowSvg';
+import { MirageSizePin } from '../ui/MirageSizePin';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { handleTabListKeyDown } from '../ui/tabListNav';
@@ -125,7 +130,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
     max: number;
     view: ActiveView;
     anchorId?: string;
-    progressClass?: string;
+    tone?: PrismProgressTone;
   }[] = [
     {
       label: 'Story Walkthrough',
@@ -133,6 +138,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       value: summary.storyDone,
       max: summary.storyTotal,
       view: 'walkthrough',
+      tone: 'sky',
     },
     {
       label: 'Mirage Manual',
@@ -140,7 +146,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       value: summary.miragesDone,
       max: summary.miragesTotal,
       view: 'mirages',
-      progressClass: 'woff-progress-emerald',
+      tone: 'mint',
     },
     {
       label: 'Mastered Boards',
@@ -149,7 +155,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       max: summary.boardsGoalTarget,
       view: 'mirages',
       anchorId: 'caretaker-planner',
-      progressClass: 'woff-progress-prism',
+      tone: 'gold',
     },
     {
       label: 'Treasure Chests',
@@ -157,7 +163,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       value: summary.chestsOpened,
       max: summary.chestsTotal,
       view: 'chests',
-      progressClass: 'woff-progress-prism',
+      tone: 'gold',
     },
     {
       label: 'Puzzle Switches & Seals',
@@ -166,7 +172,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       max: summary.switchesTotal,
       view: 'chests',
       anchorId: 'chests-tab-switches',
-      progressClass: 'woff-progress-emerald',
+      tone: 'mint',
     },
     {
       label: 'Intervention Quests',
@@ -175,6 +181,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       max: summary.interventionsTotal,
       view: 'quests',
       anchorId: 'quests-tab-interventions',
+      tone: 'sky',
     },
     {
       label: 'Miniventures',
@@ -183,6 +190,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       max: summary.miniventuresTotal,
       view: 'quests',
       anchorId: 'quests-tab-miniventures',
+      tone: 'sky',
     },
     {
       label: 'Murkrifts',
@@ -191,7 +199,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       max: summary.murkriftsTotal,
       view: 'quests',
       anchorId: 'quests-tab-murkrifts',
-      progressClass: 'woff-progress-emerald',
+      tone: 'rose',
     },
     {
       label: 'Secret Areas',
@@ -200,7 +208,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       max: summary.secretAreasTotal,
       view: 'quests',
       anchorId: 'quests-tab-secrets',
-      progressClass: 'woff-progress-emerald',
+      tone: 'mint',
     },
     {
       label: 'Champions',
@@ -208,7 +216,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       value: summary.championsDone,
       max: summary.championsTotal,
       view: 'arena',
-      progressClass: 'woff-progress-prism',
+      tone: 'gold',
     },
     {
       label: 'Coliseum Bouts',
@@ -217,6 +225,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       max: summary.coliseumTotal,
       view: 'arena',
       anchorId: 'arena-tab-coliseum',
+      tone: 'sky',
     },
     {
       label:
@@ -237,7 +246,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       value: summary.achievementsDone,
       max: summary.achievementsTotal,
       view: 'trophies',
-      progressClass: 'woff-progress-prism',
+      tone: 'gold',
     },
   ];
 
@@ -246,13 +255,19 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       {/* Primary Adventure CTA + 41-Intervention Pre-Boss Gate Banner */}
       <section className="woff-folio woff-gilt-rule p-5 sm:p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="woff-badge-prism rounded-full px-3 py-0.5 text-xs font-bold uppercase tracking-wider">
-                Grymoire Illustrated Storybook &amp; Prismarium Codex
+              <span className="woff-chapter-ribbon">
+                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Grymoire Illustrated Storybook</span>
               </span>
-              <span className="woff-badge-emerald rounded-full px-2.5 py-0.5 text-xs font-semibold">
+              <span className="woff-badge-emerald rounded-full px-2.5 py-0.5 text-xs font-bold">
                 Zero Permanent Missables
+              </span>
+              <span className="inline-flex items-center gap-1" aria-label="Mirage Stack tiers S, M, L">
+                <MirageSizePin size="S" />
+                <MirageSizePin size="M" />
+                <MirageSizePin size="L" />
               </span>
             </div>
             <h2 className="font-storybook text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
@@ -312,12 +327,11 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                   Postscript 41-Intervention Pre-Boss Gate
                 </h3>
                 <span
-                  className={`rounded-md px-2 py-0.5 text-xs font-bold tabular-nums ${
+                  className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-medium tabular-nums ${
                     gateCleared ? 'woff-badge-emerald' : 'woff-badge-rose'
                   }`}
                 >
                   {summary.baseInterventionsDone} / {BASE_INTERVENTION_COUNT} Base Interventions
-                  cleared
                 </span>
               </div>
               <p className="text-xs text-[var(--text-secondary)] sm:text-sm">
@@ -325,13 +339,12 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                   ? 'All 41 Base Intervention Quests are cleared — EX Dungeons A, B, and C unlock immediately upon completing Operation Salvation!'
                   : 'Complete all 41 Base Intervention Quests (82 Arma Gems) BEFORE telling Serafie “Yes” for Operation Salvation so EX Dungeons A, B, and C open immediately without re-fighting the final boss.'}
               </p>
-              <progress
+              <StarlightPrismProgress
                 value={summary.baseInterventionsDone}
                 max={BASE_INTERVENTION_COUNT}
-                aria-label="Base Intervention Quests cleared toward the 41-quest gate"
-                className={`woff-progress mt-1.5 max-w-md ${
-                  gateCleared ? 'woff-progress-emerald' : 'woff-progress-prism'
-                }`}
+                ariaLabel="Base Intervention Quests cleared toward the 41-quest gate"
+                tone={gateCleared ? 'mint' : 'rose'}
+                className="mt-2 max-w-md"
               />
             </div>
           </div>
@@ -362,8 +375,8 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                   Chronological play-along volumes from Nine Wood Hills to Maxima Endgame
                 </p>
               </div>
-              <span className="woff-badge-royal rounded-full px-3 py-1 text-xs font-bold tabular-nums">
-                {summary.storyDone} / {summary.storyTotal} Steps ({summary.storyPercent}%)
+              <span className="woff-badge-royal rounded-full px-3 py-1 font-mono text-xs font-medium tabular-nums">
+                {summary.storyDone}/{summary.storyTotal} ({summary.storyPercent}%)
               </span>
             </div>
 
@@ -380,23 +393,21 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                 return (
                   <article
                     key={vol.volume}
-                    className={`rounded-lg border p-4 transition-colors ${
+                    className={`rounded-xl border-2 p-4 transition-colors ${
                       isActive
                         ? 'border-[var(--accent-royal)] bg-[var(--accent-royal-soft)]'
                         : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)]'
                     }`}
                   >
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                      <div className="min-w-0 flex-1 space-y-1">
+                      <div className="min-w-0 flex-1 space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="woff-badge-prism rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider">
-                            {vol.volumeCode}
-                          </span>
-                          <span className="text-xs font-semibold text-[var(--text-muted)]">
+                          <span className="woff-chapter-ribbon">{vol.volumeCode}</span>
+                          <span className="text-xs font-bold text-[var(--text-muted)]">
                             {vol.chapterSpan}
                           </span>
                           {isComplete && (
-                            <span className="woff-badge-emerald rounded-md px-2 py-0.5 text-[11px] font-bold">
+                            <span className="woff-badge-emerald rounded-full px-2.5 py-0.5 text-[11px] font-bold">
                               Cleared
                             </span>
                           )}
@@ -414,8 +425,8 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                       </div>
 
                       <div className="flex shrink-0 flex-row items-center justify-between gap-3 sm:flex-col sm:items-end">
-                        <span className="text-xs font-bold tabular-nums text-[var(--text-primary)]">
-                          {volDone} / {vol.stepCount} steps
+                        <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-primary)]">
+                          {volDone}/{vol.stepCount} steps
                         </span>
                         <button
                           type="button"
@@ -428,13 +439,13 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                       </div>
                     </div>
 
-                    <progress
+                    <StarlightPrismProgress
                       value={volDone}
                       max={vol.stepCount}
-                      aria-label={`${vol.shortLabel} completion`}
-                      className={`woff-progress mt-3 ${
-                        isComplete ? 'woff-progress-emerald' : ''
-                      }`}
+                      ariaLabel={`${vol.shortLabel} completion`}
+                      tone={isComplete ? 'mint' : 'sky'}
+                      size="sm"
+                      className="mt-3"
                     />
                   </article>
                 );
@@ -541,16 +552,17 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                   Click any ledger row to open its tracker
                 </p>
               </div>
-              <span className="font-storybook text-2xl font-bold tabular-nums text-[var(--accent-royal-strong)]">
+              <span className="font-mono text-2xl font-medium tabular-nums text-[var(--accent-royal-strong)]">
                 {summary.overallPercent}%
               </span>
             </div>
 
-            <progress
+            <StarlightPrismProgress
               value={summary.overallDone}
               max={summary.overallTotal}
-              aria-label="Overall Grymoire completion percentage"
-              className="woff-progress mb-4"
+              ariaLabel="Overall Grymoire completion percentage"
+              tone="gold"
+              className="mb-4"
             />
 
             <div className="space-y-2.5">
@@ -563,15 +575,17 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-bold text-[var(--text-primary)]">{row.label}</span>
-                    <span className="font-semibold tabular-nums text-[var(--text-secondary)]">
+                    <span className="font-mono text-[11px] font-medium tabular-nums text-[var(--text-secondary)]">
                       {row.detail}
                     </span>
                   </div>
-                  <progress
+                  <StarlightPrismProgress
                     value={row.value}
                     max={row.max}
-                    aria-label={`${row.label} progress`}
-                    className={`woff-progress mt-2 ${row.progressClass ?? ''}`}
+                    ariaLabel={`${row.label} progress`}
+                    tone={row.tone ?? 'sky'}
+                    size="sm"
+                    className="mt-2"
                   />
                 </button>
               ))}
@@ -667,8 +681,8 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                   8 Critical Watchpoints
                 </h2>
               </div>
-              <span className="woff-badge-prism rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums">
-                {reviewedSet.size} / {CRITICAL_WATCHPOINTS.length} reviewed
+              <span className="woff-badge-prism rounded-full px-2.5 py-0.5 font-mono text-xs font-medium tabular-nums">
+                {reviewedSet.size}/{CRITICAL_WATCHPOINTS.length} reviewed
               </span>
             </div>
 

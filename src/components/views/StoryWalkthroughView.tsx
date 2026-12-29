@@ -17,6 +17,7 @@ import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
 import { ALL_SCOPES, parseRouteBookmark } from '../../lib/storage';
 import type { GuidePlatform, ScopeTag, WalkthroughStep } from '../../types/guide';
+import { StarlightPrismProgress } from '../svg/StarlightPrismProgress';
 import { ScopeFilterBar } from '../ui/scopeFilter';
 import { matchesScope } from '../ui/scopeUtils';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
@@ -441,7 +442,7 @@ export function StoryWalkthroughView({
 
             {/* ZERO-REDIRECT INLINE COLLAPSIBLE DOSSIERS */}
             {hasInlineDossiers && (
-              <div className="space-y-2.5 border-t border-[var(--border-subtle)] pt-3">
+              <div className="woff-stitch-t space-y-2.5 pt-3">
                 <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
                   In-Place Milestones &amp; Dossiers (Expand Inline — Zero Redirects)
                 </p>
@@ -933,7 +934,7 @@ export function StoryWalkthroughView({
             })}
           </nav>
 
-          <div className="mt-4 border-t border-[var(--border-subtle)] pt-3">
+          <div className="woff-stitch-t mt-4 pt-3">
             <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Steps in {activeVolume.shortLabel}
             </p>
@@ -996,10 +997,8 @@ export function StoryWalkthroughView({
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="woff-badge-prism rounded-md px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider">
-                  {activeVolume.volumeCode}
-                </span>
-                <span className="text-xs font-semibold text-[var(--text-muted)]">
+                <span className="woff-chapter-ribbon">{activeVolume.volumeCode}</span>
+                <span className="text-xs font-bold text-[var(--text-muted)]">
                   {activeVolume.chapterSpan} · {activeVolume.regions}
                 </span>
               </div>
@@ -1015,19 +1014,20 @@ export function StoryWalkthroughView({
               </p>
             </div>
 
-            <div className="text-right">
-              <p className="font-storybook text-xl font-bold tabular-nums text-[var(--accent-royal-strong)]">
-                {volumeDoneCount} / {activeVolume.steps.length}
+            <div className="woff-inset shrink-0 px-3.5 py-2 text-right">
+              <p className="font-mono text-xl font-medium tabular-nums text-[var(--accent-royal-strong)]">
+                {volumeDoneCount}/{activeVolume.steps.length}
               </p>
-              <p className="text-xs text-[var(--text-muted)]">steps done</p>
+              <p className="text-xs font-semibold text-[var(--text-muted)]">steps done</p>
             </div>
           </div>
 
-          <progress
+          <StarlightPrismProgress
             value={volumeDoneCount}
             max={activeVolume.steps.length}
-            aria-label={`${activeVolume.shortLabel} walkthrough progress`}
-            className="woff-progress mt-3"
+            ariaLabel={`${activeVolume.shortLabel} walkthrough progress`}
+            tone={volumeDoneCount === activeVolume.steps.length ? 'mint' : 'sky'}
+            className="mt-3.5"
           />
 
           {activeVolume.watchpointBanner && (
@@ -1043,7 +1043,7 @@ export function StoryWalkthroughView({
           )}
 
           {/* Filter Bar */}
-          <div className="mt-4 space-y-3 border-t border-[var(--border-subtle)] pt-4">
+          <div className="woff-stitch-t mt-4 space-y-3 pt-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"

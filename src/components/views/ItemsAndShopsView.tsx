@@ -243,6 +243,7 @@ export function ItemsAndShopsView({
   return (
     <div className="space-y-6">
       <section className="woff-folio woff-gilt-rule p-5">
+        <span className="woff-chapter-ribbon mb-1.5">Chocolatte’s Emporium &amp; Jewels</span>
         <h2 className="font-storybook text-2xl font-bold text-[var(--text-primary)]">
           Mirajewels, Items, Ability Seeds &amp; Shops
         </h2>
