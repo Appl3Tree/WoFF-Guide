@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  AlertTriangle,
   Award,
   Eye,
   EyeOff,
   Gamepad2,
   Search,
-  Sparkles,
   Swords,
   X,
 } from 'lucide-react';
@@ -29,7 +27,7 @@ import {
   type NavigationRequest,
 } from '../ui/tabListNav';
 import { WoffCheckbox } from '../ui/WoffCheckbox';
-import { ChampionDossierBody } from './entryBodies';
+import { ChampionDossierBody, MinigameDossierBody } from './entryBodies';
 
 interface ArenaAndMinigamesViewProps {
   pendingNav: NavigationRequest | null;
@@ -141,15 +139,19 @@ export function ArenaAndMinigamesView({
 
   const indexedMinigames = useMemo(
     () =>
-      MINIGAMES.map((mg) => ({
-        mg,
-        foldedHaystack: fold(
-          cleanSpoilerText(
-            `${mg.name} ${mg.championTheme} ${mg.unlockQuest} ${mg.replayLocation} ${mg.rules} ${mg.trophyRequirement} ${mg.mementoOrJewelRequirement ?? ''} ${mg.baseVsMaximaNote ?? ''} ${mg.strategyTips.join(' ')}`,
-            spoilerSafe,
+      MINIGAMES.map((mg) => {
+        const cueText =
+          mg.quickCues?.map((cue) => `${cue.label} ${cue.value}`).join(' ') ?? '';
+        return {
+          mg,
+          foldedHaystack: fold(
+            cleanSpoilerText(
+              `${mg.name} ${mg.championTheme} ${mg.unlockQuest} ${mg.replayLocation} ${mg.rules} ${mg.trophyRequirement} ${mg.mementoOrJewelRequirement ?? ''} ${mg.baseVsMaximaNote ?? ''} ${cueText} ${mg.strategyTips.join(' ')}`,
+              spoilerSafe,
+            ),
           ),
-        ),
-      })),
+        };
+      }),
     [spoilerSafe],
   );
 
@@ -649,75 +651,7 @@ export function ArenaAndMinigamesView({
                 </div>
               </div>
 
-              <dl className="grid gap-2 text-xs text-[var(--text-secondary)] sm:grid-cols-2 sm:text-sm">
-                <div>
-                  <dt className="font-bold text-[var(--text-primary)]">Unlock</dt>
-                  <dd>
-                    <SpoilerText text={mg.unlockQuest} />
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-bold text-[var(--text-primary)]">Best Replay Spot</dt>
-                  <dd>
-                    <SpoilerText text={mg.replayLocation} />
-                  </dd>
-                </div>
-                <div className="sm:col-span-2">
-                  <dt className="font-bold text-[var(--text-primary)]">Rules</dt>
-                  <dd>
-                    <SpoilerText text={mg.rules} />
-                  </dd>
-                </div>
-                <div className="sm:col-span-2">
-                  <dt className="font-bold text-[var(--text-primary)]">Trophy Goal</dt>
-                  <dd className="font-semibold text-[var(--accent-royal-strong)]">
-                    <SpoilerText text={mg.trophyRequirement} />
-                  </dd>
-                </div>
-              </dl>
-
-              {mg.mementoOrJewelRequirement && (
-                <div className="woff-callout-prism flex items-start gap-2.5 p-3 text-xs text-[var(--text-primary)] sm:text-sm">
-                  <Sparkles
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-prism-strong)]"
-                    aria-hidden="true"
-                  />
-                  <p className="font-medium">
-                    <SpoilerText text={mg.mementoOrJewelRequirement} />
-                  </p>
-                </div>
-              )}
-
-              {mg.baseVsMaximaNote && (
-                <div className="woff-callout-rose flex items-start gap-2.5 p-3 text-xs text-[var(--text-primary)] sm:text-sm">
-                  <AlertTriangle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-rose-strong)]"
-                    aria-hidden="true"
-                  />
-                  <p className="font-semibold">
-                    <SpoilerText text={mg.baseVsMaximaNote} />
-                  </p>
-                </div>
-              )}
-
-              <div className="woff-inset space-y-1.5 p-3.5">
-                <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-emerald-strong)]">
-                  Winning Strategy
-                </p>
-                <ul className="space-y-1.5 text-xs text-[var(--text-secondary)] sm:text-sm">
-                  {mg.strategyTips.map((tip, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-emerald)]"
-                      />
-                      <span>
-                        <SpoilerText text={tip} />
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <MinigameDossierBody minigame={mg} />
             </article>
             ))
           )}

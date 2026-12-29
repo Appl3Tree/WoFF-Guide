@@ -66,6 +66,7 @@ export function ChestsAndPuzzlesView({
   const [query, setQuery] = useState('');
   const [jiantOnly, setJiantOnly] = useState(false);
   const [mimicsOnly, setMimicsOnly] = useState(false);
+  const [puzzlesOnly, setPuzzlesOnly] = useState(false);
   const [volumeFilter, setVolumeFilter] = useState<'All' | number>('All');
 
   const [switchScope, setSwitchScope] = useState<'All' | 'Base' | 'Maxima Airship Seal'>('All');
@@ -91,6 +92,7 @@ export function ChestsAndPuzzlesView({
         setActiveTab('chests');
         setJiantOnly(false);
         setMimicsOnly(false);
+        setPuzzlesOnly(false);
         setVolumeFilter('All');
       }
       setQuery('');
@@ -108,15 +110,21 @@ export function ChestsAndPuzzlesView({
 
   const indexedChestAreas = useMemo(
     () =>
-      CHEST_AREAS.map((area) => ({
-        area,
-        foldedHaystack: fold(
-          cleanSpoilerText(
-            `${area.area} ${area.chapterRange} ${area.subAreaBreakdown} ${area.chestItems.join(' ')} ${area.notoriousChests ?? ''} ${area.revisitNote} ${area.supportRequired?.join(' ') ?? ''}`,
-            spoilerSafe,
+      CHEST_AREAS.map((area) => {
+        const puzzleText =
+          area.puzzleSolution
+            ?.map((sec) => `${sec.heading} ${sec.warning ?? ''} ${sec.steps.join(' ')}`)
+            .join(' ') ?? '';
+        return {
+          area,
+          foldedHaystack: fold(
+            cleanSpoilerText(
+              `${area.area} ${area.chapterRange} ${area.subAreaBreakdown} ${area.chestItems.join(' ')} ${puzzleText} ${area.notoriousChests ?? ''} ${area.revisitNote} ${area.supportRequired?.join(' ') ?? ''}`,
+              spoilerSafe,
+            ),
           ),
-        ),
-      })),
+        };
+      }),
     [spoilerSafe],
   );
 
@@ -126,7 +134,7 @@ export function ChestsAndPuzzlesView({
         sw,
         foldedHaystack: fold(
           cleanSpoilerText(
-            `${sw.location} ${sw.scope} ${sw.element} ${sw.unlocks} ${sw.recommendedMirages ?? ''} weight ${sw.minWeight} ${sw.minResistance}`,
+            `${sw.location} ${sw.scope} ${sw.element} ${sw.unlocks} ${sw.recommendedMirages ?? ''} ${sw.routeNote ?? ''} weight ${sw.minWeight} ${sw.minResistance}`,
             spoilerSafe,
           ),
         ),
@@ -141,6 +149,7 @@ export function ChestsAndPuzzlesView({
         if (hideCompleted && isChecked(area.id)) return false;
         if (jiantOnly && !area.jiantRequired) return false;
         if (mimicsOnly && area.mimicCount === 0) return false;
+        if (puzzlesOnly && !(area.puzzleSolution && area.puzzleSolution.length > 0)) return false;
         if (volumeFilter !== 'All' && area.volume !== volumeFilter) return false;
         if (tokens.length === 0) return true;
         return tokens.every((t) => foldedHaystack.includes(t));
@@ -153,6 +162,7 @@ export function ChestsAndPuzzlesView({
     isChecked,
     jiantOnly,
     mimicsOnly,
+    puzzlesOnly,
     volumeFilter,
     tokens,
   ]);
@@ -192,8 +202,9 @@ export function ChestsAndPuzzlesView({
               Treasure Chests &amp; Puzzle Switches
             </h2>
             <p className="text-sm text-[var(--text-secondary)]">
-              All 253 trophy-counting chests across 38 areas (Mimics &amp; Jiant town ledges
-              included) plus all 20 Weight &amp; Elemental Resistance switches.
+              All 253 trophy-counting chests across 38 areas (with inline step-by-step puzzle
+              routes for all 12 puzzle dungeons, Mimics &amp; Jiant town ledges) plus all 20 Weight
+              &amp; Elemental Resistance switches.
             </p>
           </div>
           <div className="woff-inset shrink-0 px-4 py-2.5 text-right">
@@ -289,7 +300,7 @@ export function ChestsAndPuzzlesView({
               onChange={(e) => setQuery(e.target.value)}
               placeholder={
                 activeTab === 'chests'
-                  ? 'Search area, Ghost Ship, Quacheon 7, Jiant, Mimic, EX Dungeon…'
+                  ? 'Search area, Pyrefly, Slip 3, Clearcryst, Dazzledisk, Carbuncle, Jiant, Mimic…'
                   : 'Search dungeon, Fire, Earth, Weight 14, Airship Seal, recommended Mirage…'
               }
               aria-label="Filter chests and switches"
@@ -335,6 +346,16 @@ export function ChestsAndPuzzlesView({
               }`}
             >
               Jiant-Only Town Chests (9 / 8 Towns)
+            </button>
+            <button
+              type="button"
+              aria-pressed={puzzlesOnly}
+              onClick={() => setPuzzlesOnly((prev) => !prev)}
+              className={`woff-touch rounded-lg border px-3 py-1.5 text-xs font-bold ${
+                puzzlesOnly ? 'woff-btn-active' : 'woff-btn-ghost'
+              }`}
+            >
+              Puzzle Dungeons (12)
             </button>
             <button
               type="button"
@@ -555,6 +576,14 @@ export function ChestsAndPuzzlesView({
                               Suggested Stack:{' '}
                             </strong>
                             <SpoilerText text={sw.recommendedMirages} />
+                          </p>
+                        )}
+                        {sw.routeNote && (
+                          <p className="text-xs text-[var(--text-secondary)]">
+                            <strong className="text-[var(--text-primary)]">
+                              Exact Location:{' '}
+                            </strong>
+                            <SpoilerText text={sw.routeNote} />
                           </p>
                         )}
                       </div>

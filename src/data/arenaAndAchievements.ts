@@ -1880,15 +1880,22 @@ export const MINIGAMES: MinigameEntry[] = [
     "championTheme": "Terra (L · 3 HP), Shelke (M · 2 HP) & Vivi (S · 1 HP)",
     "release": "Base",
     "unlockQuest": "Intervention Quest #19: The Five Cogna Lords: Figaro (Chapter 21)",
-    "replayLocation": "Twins’ Room Game Console (trophy wins) or Girl’s Tearoom Quest #19 (for Maduin Memento!)",
-    "rules": "A 5×5 tactical fog-of-war board (Minesweeper meets Battleship). Place L (3 HP), M (2 HP), and S (1 HP) units, then alternate moving horizontally/vertically or striking an adjacent square. 'Resist' warns an enemy sits in a neighboring tile; a clean miss clears all adjacent tiles.",
+    "replayLocation": "Girl’s Tearoom Quest #19 ONLY for Maduin Memento (0 Arma Gems on replays) · Twins’ Room Console for 10-win trophy",
+    "rules": "A 5×5 tactical fog-of-war board (Minesweeper meets Battleship). Both sides place L (3 HP), M (2 HP), and S (1 HP) units, then alternate moving along a row/column or attacking one of the 8 squares surrounding a unit (units cannot shoot their own tile).",
     "trophyRequirement": "Win 10 total games of Sandstalker (across Quest #19 and/or the Twins’ Room) for 'Magitek Knight'.",
-    "mementoOrJewelRequirement": "Maduin Memento: MUST be earned by winning inside Intervention Quest 'The Five Cogna Lords: Figaro' with 0 player unit casualties inside the turn limit (replayable for 0 Arma Gems in Girl’s Tearoom).",
+    "mementoOrJewelRequirement": "Maduin Memento: MUST be earned inside Intervention Quest #19 ('The Five Cogna Lords: Figaro') with 0 unit deaths inside the turn limit — the Twins’ Room console NEVER awards Maduin Memento!",
     "baseVsMaximaNote": "Base vs. Maxima Patch: Base counts enemy turns too (<20 total turns = 10 player turns, 0 deaths). Maxima explicitly patched enemy turns out of the counter (<20 player turns, 0 deaths) — far more forgiving!",
+    "quickCues": [
+      { "label": "Primary Opening", "value": "B2 Terra (3 HP) · D4 Shelke (2 HP) · A5 Vivi (1 HP)" },
+      { "label": "Alt Formations", "value": "B2 / E2 / E5 (corner sweep) or B2 / C3 / D4 (center diagonal)" },
+      { "label": "Maduin Reset Rule", "value": "Reset immediately on any unit death, >4 misses/moves, or spawn overlap" }
+    ],
     "strategyTips": [
-      "Opening formation (columns A–E, rows 1–5): place L (Terra) on B2, M (Shelke) on D4, and S (Vivi) safely on corner A5 to cover almost the entire board while shielding Vivi.",
-      "Track enemy moves on scratch paper: whenever an enemy unit takes non-lethal damage, it immediately flees as far as it can on its next turn.",
-      "If you lose a unit while hunting Maduin Memento, forfeit/reset right away to save time."
+      "Draw a 5×5 paper grid (rows A–E top-to-bottom, columns 1–5 left-to-right) and log every move literally: 'move right 4' from A1 puts that enemy on exact square A5.",
+      "Place Terra (L, 3 HP) on B2, Shelke (M, 2 HP) on D4, and Vivi (S, 1 HP) on corner A5 (alternates: B2/E2/E5 firing A1, D1, E4 first, or center diagonal B2/C3/D4). NEVER move 1-HP Vivi — keep him parked in a corner firing only; move only Terra or Shelke if chased.",
+      "Read all 4 board cues accurately: 'Miss' clears that tile AND all 8 surrounding squares; 'Resist' means that tile is empty but at least 1 enemy sits adjacent; 'Hit' deducts 1 HP on that exact tile; an enemy attacking tile X MUST be standing adjacent to X.",
+      "Exploit AI targeting & retreat rules: once the AI hits one of your units, it focuses that square relentlessly until 0 HP (relocate Terra/Shelke or finish the attacker). Wounded enemies flee X squares away on their next turn, and reverse direction (left↔right or up↔down) if hit again.",
+      "Maduin Memento fast-reset rule (Quest #19 only): moving spends your turn and hands the AI a free shot. If you miss/move more than 4 times in Base (≤10 player turns), lose any unit, or an enemy spawns directly on your square (~1 in 3 games), restart right away."
     ],
     "tags": [
       "base",
@@ -1901,12 +1908,20 @@ export const MINIGAMES: MinigameEntry[] = [
     "championTheme": "Lightning (FFXIII)",
     "release": "Base",
     "unlockQuest": "Intervention Quest #20: The Five Cogna Lords: Cornelia, Part I (Chapter 21)",
-    "replayLocation": "Twins’ Room Game Console or Girl’s Tearoom Quest #20",
-    "rules": "Sprint along the Nether Nebula track as Lightning and defeat popping Bablizz, Fritt, and Zaphr Mirages with their matching color-coded face button before colliding (misses knock Lightning backward and waste seconds).",
-    "trophyRequirement": "Reach the final chamber in under 1:00 (60 seconds) for 'The Fast and the Nebulous'.",
+    "replayLocation": "Twins’ Room Game Console (instant reset, zero cutscenes) or Girl’s Tearoom Quest #20",
+    "rules": "Sprint down the Nether Nebula course as Lightning and defeat popping Bablizz, Fritt, and Zaphr Mirages with their matching color-coded face button before colliding (wrong presses knock Lightning backward and burn clock).",
+    "trophyRequirement": "Reach the final chamber in under 1:00 (60 seconds) for 'The Fast and the Nebulous' (extra scene check: 1:10).",
+    "quickCues": [
+      { "label": "PlayStation Buttons", "value": "Cross = Bablizz · Circle = Fritt · Triangle = Zaphr" },
+      { "label": "Xbox / PC Buttons", "value": "A = Bablizz · B = Fritt · Y = Zaphr" },
+      { "label": "Pause-Buffer Trick", "value": "Timer FREEZES while paused — pause on pop-in to ID calmly (~0:49 clear!)" }
+    ],
     "strategyTips": [
-      "Slightly ease off the analog stick right as a Mirage pops up so you never mistime a button press — a clean run with minor pauses easily finishes in ~0:50–0:55.",
-      "Memorize the 3-button mapping in the first 5 seconds; avoiding knockbacks saves far more time than blind full-speed sprinting."
+      "Replay on the Twins’ Room console for instant resets with zero story cutscenes.",
+      "Learn each Mirage’s distinct audio cue: Bablizz, Fritt, and Zaphr each play a unique sound slightly BEFORE popping onto the track — reacting to audio is consistently faster than waiting for the visual spawn.",
+      "Memorize the 3-button mapping immediately: Bablizz = Cross (PS) / A (Xbox & PC), Fritt = Circle (PS) / B (Xbox & PC), Zaphr = Triangle (PS) / Y (Xbox & PC) — check on-screen prompts on Switch where A/B swap.",
+      "Easy Pause-Buffer Method: the countdown timer freezes while paused! Tap Pause the instant a Mirage appears, confirm its button cleanly, unpause, and hit the match for a zero-knockback ~0:49–0:54 clear.",
+      "If running unpaused, ease off the left stick slightly on each sound cue — avoiding knockbacks saves far more time than blind sprinting. Up to 1–3 mistakes can still clear <1:00; restart after 3–4 knockbacks."
     ],
     "tags": [
       "base"
@@ -1918,12 +1933,19 @@ export const MINIGAMES: MinigameEntry[] = [
     "championTheme": "Tifa & Snow",
     "release": "Base",
     "unlockQuest": "Intervention Quest #23: The Five Cogna Lords: Tometown, Part I (Chapter 21)",
-    "replayLocation": "Twins’ Room Game Console (strongly recommended for trophy)",
-    "rules": "Kick popping Cactuars, Conductors (+10s timer & 250–500 pts), and Gigantuars (500–1,000 pts) from four lanes before time expires.",
+    "replayLocation": "Twins’ Room Game Console (strongly recommended — fairer timing & instant retries)",
+    "rules": "Kick popping Cactuars, Conductors (+10s timer & bonus pts), and Gigantaurs (500–1,000 pts) across the lanes within the 1:30 timer while preserving your 3 lives (missing a kick costs 1 life).",
     "trophyRequirement": "Score 5,000+ points in a single run for 'Zip Zip WHACK!'.",
+    "quickCues": [
+      { "label": "Strict Priority", "value": "Conductor → Gigantaur → Cactuar" },
+      { "label": "Run Limits", "value": "1:30 starting timer · 3 lives (every whiff costs 1 life)" },
+      { "label": "Conductor Rule", "value": "Vanishes immediately after your VERY FIRST hit/move — always strike him first!" }
+    ],
     "strategyTips": [
-      "The story Intervention version has an ultra-tight reaction window — just land one kick to advance the plot, then farm 5,000+ pts in the Twins’ Room where reaction timing is much fairer.",
-      "Favor the fast low-startup kick button and prioritize Cactuar Conductors first to keep extending the clock."
+      "Skip grinding during the story Intervention (its reaction window is brutally tight) — land one kick to clear Quest #23, then farm 5,000+ points on the Twins’ Room console where timing is much fairer.",
+      "Follow strict target priority on every wave: Conductor → Gigantaur → Cactuar. The Conductor grants bonus time & points and disappears immediately after your very first move, so kick him first whenever he pops up.",
+      "Protect all 3 lives: every missed kick costs a life (3 misses ends the run early). Favor the fast low-startup kick and never swing blindly at empty lanes.",
+      "Expect mild spawn RNG: some 1:30 rounds simply won’t spawn enough Conductors and Gigantaurs to reach 5,000 points — reset cleanly and retry until a high-value Conductor/Gigantaur streak rolls in."
     ],
     "tags": [
       "base"
@@ -1935,12 +1957,19 @@ export const MINIGAMES: MinigameEntry[] = [
     "championTheme": "Tidus & Valefor",
     "release": "Base",
     "unlockQuest": "Intervention Quest #25: The Five Cogna Lords: Port Besaid (Chapter 21)",
-    "replayLocation": "Twins’ Room Game Console (recommended for trophy)",
-    "rules": "Aim and launch Blitzballs from Valefor to shoot down incoming Einhänder drone formations across the Besaid sky.",
+    "replayLocation": "Twins’ Room Game Console (instant retries, zero cutscenes)",
+    "rules": "Aim and launch Blitzballs from Valefor to shoot down incoming Einhänder drone waves across the Besaid sky; letting an attacking Einhänder strike you costs 1 life.",
     "trophyRequirement": "Score 3,000+ points in a single run for 'Blitzball Ace'.",
+    "quickCues": [
+      { "label": "Wave Pattern", "value": "Fixed repeating wave script — memorize safe vs. risky shots" },
+      { "label": "Pass Penalty", "value": "ZERO penalty for letting non-threatening drones pass!" },
+      { "label": "Top Scorer", "value": "Grey Einhänder drones = 500 pts each" }
+    ],
     "strategyTips": [
-      "Prioritize the high-value grey Einhänder drones (500 points each) whenever they enter the screen.",
-      "Lead fast-moving formations slightly ahead of their flight path and use the Twins’ Room console for instant retries."
+      "Replay via the Twins’ Room console for instant restarts without story cutscenes.",
+      "Learn the fixed repeating wave pattern: enemy formations always follow the same sequence, so after 2–3 runs you can pre-aim your cursor where easy targets enter.",
+      "There is ZERO penalty for letting non-threatening Einhänders fly past — only take safe, high-confidence shots or intercept drones directly lined up to hit you (taking a hit costs 1 life).",
+      "Focus fire on the high-value grey Einhänder drones (500 points each) and lead fast-moving formations slightly ahead of their flight path to clear 3,000+ comfortably."
     ],
     "tags": [
       "base"
@@ -1957,6 +1986,11 @@ export const MINIGAMES: MinigameEntry[] = [
     "trophyRequirement": "Hook and land Leviathan for 'Fishing Up a Dream' (10G Xbox / Maxima Checklist).",
     "mementoOrJewelRequirement": "Awards Noctis’s Champion Jewel directly at 20,000+ final points (ensure Mirajewel inventory < 99!).",
     "baseVsMaximaNote": "10,000 vs. 20,000 Reconciliation: Reaching 10,000+ points during a run triggers the '!' Leviathan bite; successfully reeling in Leviathan adds the huge catch bonus that pushes your final score past 20,000 points — unlocking BOTH 'Fishing Up a Dream' and Noctis’s Champion Jewel in the same run!",
+    "quickCues": [
+      { "label": "Inventory Watchpoint", "value": "Keep Mirajewel inventory < 99 before starting!" },
+      { "label": "Leviathan Trigger", "value": "10,000+ pts → '!' bite → 20,000+ final pts" },
+      { "label": "Leviathan Reel-In", "value": "Mash ALL 4 face buttons — ZERO wrong-button penalty!" }
+    ],
     "strategyTips": [
       "Discard duplicate Mirajewels first so your inventory sits safely under the 99-Mirajewel cap.",
       "Focus on accuracy over speed until 10,000 pts because wrong presses penalize your score.",

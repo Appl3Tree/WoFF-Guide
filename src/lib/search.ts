@@ -160,6 +160,10 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
 
   // 4. Chest Areas (38 = 253 Chests), Murkrifts (19), Secret Areas (17) & Puzzle Switches (20)
   for (const area of CHEST_AREAS) {
+    const puzzleKeywords =
+      area.puzzleSolution
+        ?.map((sec) => `${sec.heading} ${sec.warning ?? ''} ${sec.steps.join(' ')}`)
+        .join(' ') ?? '';
     add(
       'chests',
       area.id,
@@ -167,7 +171,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       `Vol. ${area.volume} · ${area.chapterRange}${area.jiantRequired ? ' · Jiant Form' : ''}${area.mimicCount > 0 ? ` · ${area.mimicCount} Mimic${area.mimicCount > 1 ? 's' : ''}` : ''}`,
       'Treasure Chests',
       area.tags,
-      `${area.subAreaBreakdown} ${area.chestItems.join(' ')} ${area.notoriousChests ?? ''} ${area.revisitNote} ${area.supportRequired?.join(' ') ?? ''} Treasure Liberator 253`,
+      `${area.subAreaBreakdown} ${area.chestItems.join(' ')} ${puzzleKeywords} ${area.notoriousChests ?? ''} ${area.revisitNote} ${area.supportRequired?.join(' ') ?? ''} Treasure Liberator 253`,
     );
   }
   for (const murk of MURKRIFTS) {
@@ -202,7 +206,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       `${sw.scope} · ${sw.unlocks}`,
       sw.scope === 'Maxima Airship Seal' ? 'Maxima Seal' : 'Puzzle Switch',
       sw.tags,
-      `${sw.element} weight ${sw.minWeight} resistance ${sw.minResistance} ${sw.recommendedMirages ?? ''}`,
+      `${sw.element} weight ${sw.minWeight} resistance ${sw.minResistance} ${sw.recommendedMirages ?? ''} ${sw.routeNote ?? ''}`,
     );
   }
 
@@ -241,6 +245,8 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
     );
   }
   for (const mg of MINIGAMES) {
+    const cueKeywords =
+      mg.quickCues?.map((cue) => `${cue.label} ${cue.value}`).join(' ') ?? '';
     add(
       'arena',
       mg.id,
@@ -248,7 +254,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       `${mg.championTheme} · ${mg.trophyRequirement}`,
       'Minigame',
       mg.tags,
-      `${mg.unlockQuest} ${mg.replayLocation} ${mg.rules} ${mg.mementoOrJewelRequirement ?? ''} ${mg.baseVsMaximaNote ?? ''} ${mg.strategyTips.join(' ')}`,
+      `${mg.unlockQuest} ${mg.replayLocation} ${mg.rules} ${mg.mementoOrJewelRequirement ?? ''} ${mg.baseVsMaximaNote ?? ''} ${cueKeywords} ${mg.strategyTips.join(' ')}`,
     );
   }
 

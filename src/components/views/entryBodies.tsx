@@ -15,7 +15,9 @@ import type {
   ChampionEntry,
   ChestAreaEntry,
   ColiseumBoutEntry,
+  DungeonPuzzleSection,
   InterventionQuest,
+  MinigameEntry,
   MiniventureEntry,
   MirageEntry,
   MurkriftEntry,
@@ -261,10 +263,58 @@ export const MiniventureDossierBody = memo(function MiniventureDossierBody({
   );
 });
 
+export const DungeonPuzzleGuideBody = memo(function DungeonPuzzleGuideBody({
+  sections,
+}: {
+  sections: DungeonPuzzleSection[];
+}) {
+  return (
+    <div className="space-y-3 text-xs text-[var(--text-secondary)]">
+      {sections.map((section, secIdx) => (
+        <div
+          key={section.heading}
+          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-folio)] p-3"
+        >
+          <div className="flex items-center gap-2">
+            <span className="woff-badge-royal rounded-md px-2 py-0.5 font-mono text-[11px] font-bold">
+              Phase {secIdx + 1}
+            </span>
+            <h4 className="font-storybook text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+              <SpoilerText text={section.heading} />
+            </h4>
+          </div>
+
+          {section.warning && (
+            <div className="woff-callout-rose mt-2 flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
+              <AlertTriangle
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-rose-strong)]"
+                aria-hidden="true"
+              />
+              <p className="font-semibold">
+                <SpoilerText text={section.warning} />
+              </p>
+            </div>
+          )}
+
+          <ol className="mt-2 list-decimal space-y-1.5 pl-5 leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+            {section.steps.map((stepText, stepIdx) => (
+              <li key={stepIdx}>
+                <SpoilerText text={stepText} />
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  );
+});
+
 export const ChestAreaDossierBody = memo(function ChestAreaDossierBody({
   area,
+  includePuzzleGuide = true,
 }: {
   area: ChestAreaEntry;
+  includePuzzleGuide?: boolean;
 }) {
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
@@ -298,6 +348,30 @@ export const ChestAreaDossierBody = memo(function ChestAreaDossierBody({
           <SpoilerText text={area.subAreaBreakdown} />
         </p>
       </div>
+
+      {includePuzzleGuide && area.puzzleSolution && area.puzzleSolution.length > 0 && (
+        <details className="woff-details woff-callout-royal group p-2.5">
+          <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 font-storybook text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+            <span className="inline-flex items-center gap-1.5">
+              <Compass
+                className="h-4 w-4 shrink-0 text-[var(--accent-royal-strong)]"
+                aria-hidden="true"
+              />
+              <span>
+                Step-by-Step Dungeon &amp; Puzzle Route ({area.puzzleSolution.length}{' '}
+                {area.puzzleSolution.length === 1 ? 'Phase' : 'Phases'})
+              </span>
+            </span>
+            <ChevronDown
+              className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          <div className="woff-stitch-t mt-2.5 pt-2.5">
+            <DungeonPuzzleGuideBody sections={area.puzzleSolution} />
+          </div>
+        </details>
+      )}
 
       {area.chestItems.length > 0 &&
         (area.chestItems.length <= 4 ? (
@@ -610,6 +684,12 @@ export const PuzzleSwitchDossierBody = memo(function PuzzleSwitchDossierBody({
           <SpoilerText text={sw.recommendedMirages} />
         </p>
       )}
+      {sw.routeNote && (
+        <p className="text-[var(--text-secondary)]">
+          <strong className="text-[var(--text-primary)]">Exact Location: </strong>
+          <SpoilerText text={sw.routeNote} />
+        </p>
+      )}
     </div>
   );
 });
@@ -668,6 +748,181 @@ export const ColiseumBoutDossierBody = memo(function ColiseumBoutDossierBody({
           </p>
         </div>
       )}
+    </div>
+  );
+});
+
+const SANDSTALKER_ROWS = ['A', 'B', 'C', 'D', 'E'] as const;
+const SANDSTALKER_COLS = [1, 2, 3, 4, 5] as const;
+const SANDSTALKER_PRIMARY_UNITS: Readonly<
+  Record<string, { badge: string; label: string }>
+> = {
+  B2: { badge: 'woff-pin-l', label: 'Terra (3)' },
+  D4: { badge: 'woff-pin-m', label: 'Shelke (2)' },
+  A5: { badge: 'woff-pin-s', label: 'Vivi (1)' },
+};
+
+const SandstalkerGridReference = memo(function SandstalkerGridReference() {
+  return (
+    <div className="woff-inset space-y-2 p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-royal-strong)]">
+          5×5 Tactical Board Reference (B2 / D4 / A5 Spread)
+        </p>
+        <span className="text-[11px] font-medium text-[var(--text-muted)]">
+          Rows A–E · Columns 1–5 (move right 4 from A1 = A5)
+        </span>
+      </div>
+      <div className="overflow-x-auto pb-1">
+        <table
+          aria-label="Sandstalker 5 by 5 opening grid"
+          className="w-full min-w-[340px] border-collapse text-center font-mono text-[11px]"
+        >
+          <thead>
+            <tr>
+              <th scope="col" className="p-1 text-[var(--text-muted)]">
+                Row \ Col
+              </th>
+              {SANDSTALKER_COLS.map((col) => (
+                <th
+                  key={col}
+                  scope="col"
+                  className="p-1 font-bold text-[var(--text-primary)]"
+                >
+                  {col}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {SANDSTALKER_ROWS.map((row) => (
+              <tr key={row}>
+                <th
+                  scope="row"
+                  className="p-1 font-bold text-[var(--text-primary)]"
+                >
+                  {row}
+                </th>
+                {SANDSTALKER_COLS.map((col) => {
+                  const coord = `${row}${col}`;
+                  const unit = SANDSTALKER_PRIMARY_UNITS[coord];
+                  return (
+                    <td
+                      key={coord}
+                      className="border border-[var(--border-subtle)] bg-[var(--bg-folio)] p-1.5"
+                    >
+                      <div className="font-semibold text-[var(--text-muted)]">
+                        {coord}
+                      </div>
+                      {unit && (
+                        <span
+                          className={`${unit.badge} mt-0.5 inline-block rounded px-1.5 py-0.5 font-sans text-[10px] font-bold`}
+                        >
+                          {unit.label}
+                        </span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+});
+
+export const MinigameDossierBody = memo(function MinigameDossierBody({
+  minigame,
+}: {
+  minigame: MinigameEntry;
+}) {
+  return (
+    <div className="space-y-3">
+      <dl className="grid gap-2 text-xs text-[var(--text-secondary)] sm:grid-cols-2 sm:text-sm">
+        <div>
+          <dt className="font-bold text-[var(--text-primary)]">Unlock</dt>
+          <dd>
+            <SpoilerText text={minigame.unlockQuest} />
+          </dd>
+        </div>
+        <div>
+          <dt className="font-bold text-[var(--text-primary)]">Best Replay Spot</dt>
+          <dd>
+            <SpoilerText text={minigame.replayLocation} />
+          </dd>
+        </div>
+        <div className="sm:col-span-2">
+          <dt className="font-bold text-[var(--text-primary)]">Rules</dt>
+          <dd>
+            <SpoilerText text={minigame.rules} />
+          </dd>
+        </div>
+        <div className="sm:col-span-2">
+          <dt className="font-bold text-[var(--text-primary)]">Trophy Goal</dt>
+          <dd className="font-semibold text-[var(--accent-royal-strong)]">
+            <SpoilerText text={minigame.trophyRequirement} />
+          </dd>
+        </div>
+      </dl>
+
+      {minigame.mementoOrJewelRequirement && (
+        <div className="woff-callout-prism flex items-start gap-2.5 p-3 text-xs text-[var(--text-primary)] sm:text-sm">
+          <Sparkles
+            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-prism-strong)]"
+            aria-hidden="true"
+          />
+          <p className="font-medium">
+            <SpoilerText text={minigame.mementoOrJewelRequirement} />
+          </p>
+        </div>
+      )}
+
+      {minigame.baseVsMaximaNote && (
+        <div className="woff-callout-rose flex items-start gap-2.5 p-3 text-xs text-[var(--text-primary)] sm:text-sm">
+          <AlertTriangle
+            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-rose-strong)]"
+            aria-hidden="true"
+          />
+          <p className="font-semibold">
+            <SpoilerText text={minigame.baseVsMaximaNote} />
+          </p>
+        </div>
+      )}
+
+      {minigame.quickCues && minigame.quickCues.length > 0 && (
+        <div className="grid gap-2 sm:grid-cols-3">
+          {minigame.quickCues.map((cue) => (
+            <div
+              key={cue.label}
+              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5 text-xs"
+            >
+              <p className="font-bold uppercase tracking-wider text-[var(--accent-prism-strong)]">
+                {cue.label}
+              </p>
+              <p className="mt-1 font-medium leading-snug text-[var(--text-primary)]">
+                <SpoilerText text={cue.value} />
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {minigame.id === 'mg-01' && <SandstalkerGridReference />}
+
+      <div className="woff-inset space-y-2 p-3.5">
+        <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-emerald-strong)]">
+          Step-by-Step 100% Trophy Strategy
+        </p>
+        <ol className="list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+          {minigame.strategyTips.map((tip, idx) => (
+            <li key={idx}>
+              <SpoilerText text={tip} />
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   );
 });

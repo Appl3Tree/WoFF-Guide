@@ -461,6 +461,44 @@ check(
   saronia?.chestCount === 20 && saronia?.mimicCount === 3,
   `Saronia Docks (chest-11) must have 20 chests and 3 Mimics, got ${saronia?.chestCount}/${saronia?.mimicCount}`,
 );
+const EXPECTED_PUZZLE_DUNGEON_IDS = [
+  'chest-04',
+  'chest-06',
+  'chest-09',
+  'chest-17',
+  'chest-20',
+  'chest-21',
+  'chest-22',
+  'chest-24',
+  'chest-28',
+  'chest-30',
+  'chest-31',
+  'chest-32',
+];
+const actualPuzzleIds = chestAreas
+  .filter((c) => Array.isArray(c.puzzleSolution) && c.puzzleSolution.length > 0)
+  .map((c) => c.id);
+equal(
+  actualPuzzleIds,
+  EXPECTED_PUZZLE_DUNGEON_IDS,
+  '12 puzzle dungeons must carry non-empty step-by-step puzzleSolution routes',
+);
+for (const area of chestAreas) {
+  for (const sec of area.puzzleSolution ?? []) {
+    check(
+      Boolean(sec.heading) && Array.isArray(sec.steps) && sec.steps.length > 0,
+      `Chest area ${area.id} (${area.area}): invalid puzzleSolution section "${sec.heading}"`,
+    );
+  }
+}
+check(
+  !chestAreas.find((c) => c.id === 'chest-28')?.supportRequired?.includes('Zap'),
+  'Sunken Temple (chest-28) must not list erroneous Zap supportRequired',
+);
+check(
+  !allSteps.find((s) => s.id === 'vol3-04')?.supportAbilities?.includes('Zap'),
+  'Sunken Temple (vol3-04) must not list erroneous Zap supportAbilities',
+);
 
 const murkrifts = guide.MURKRIFTS;
 check(murkrifts.length === 19, `Expected 19 Murkrifts, got ${murkrifts.length}`);
@@ -633,6 +671,9 @@ for (const step of allSteps) {
   }
   for (const id of step.linkedColiseumIds ?? []) {
     check(coliseumIds.has(id), `Step ${step.id}: invalid linkedColiseumId "${id}"`);
+  }
+  for (const id of step.linkedMinigameIds ?? []) {
+    check(minigameIds.has(id), `Step ${step.id}: invalid linkedMinigameId "${id}"`);
   }
   trackLinks(step.id, 'linkedInterventionId', step.linkedInterventionIds, interventionIds, seenInts);
   trackLinks(step.id, 'linkedMiniventureId', step.linkedMiniventureIds, miniventureIds, seenMinis);

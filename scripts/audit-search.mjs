@@ -258,6 +258,12 @@ for (const [query, expectedView, expectedTitlePart] of [
   ['Chocolatte', 'items', 'Chocolatte Mart'],
   ['Her Jiggly Highness', 'quests', 'Her Jiggly Highness'],
   ['The Sunken Temple', 'quests', 'Sunken Temple'],
+  ['Pyrefly', 'chests', 'Pyreglow Forest'],
+  ['Slip 3', 'chests', 'Icicle Ridge'],
+  ['Dazzledisk', 'chests', 'Mako Reactor 0'],
+  ['Clearcryst', 'chests', 'Crystal Tower'],
+  ['Carbuncle', 'chests', 'Castle Exnine'],
+  ['Pause-Buffer', 'arena', 'Nebula Storm'],
   ['Speedster', 'trophies', 'Speedster'],
   ['Legendary Caretaker', 'trophies', 'Legendary Caretaker'],
   ['True Grymoirian', 'trophies', 'True Grymoirian'],
@@ -275,5 +281,5 @@ for (const [query, expectedView, expectedTitlePart] of [
 }
 
 finish(
-  `safe=${safe.length} items (0 spoiler leaks, guarded terms intact), full=${full.length} items, 7 views & 26 relevance queries verified`,
+  `safe=${safe.length} items (0 spoiler leaks, guarded terms intact), full=${full.length} items, 7 views & 32 relevance queries verified`,
 );

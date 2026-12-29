@@ -8,6 +8,7 @@ import {
   Compass,
   Eye,
   EyeOff,
+  Gamepad2,
   PackageOpen,
   Sparkles,
   Swords,
@@ -30,6 +31,7 @@ import {
   CHEST_AREA_BY_ID,
   COLISEUM_BY_ID,
   INTERVENTION_BY_ID,
+  MINIGAME_BY_ID,
   MINIVENTURE_BY_ID,
   MIRAGE_BY_ID,
   MURKRIFT_BY_ID,
@@ -41,7 +43,9 @@ import {
   ChampionDossierBody,
   ChestAreaDossierBody,
   ColiseumBoutDossierBody,
+  DungeonPuzzleGuideBody,
   InterventionDossierBody,
+  MinigameDossierBody,
   MiniventureDossierBody,
   MirageDossierBody,
   MurkriftDossierBody,
@@ -255,6 +259,12 @@ export function StoryWalkthroughView({
     const linkedColiseum = (step.linkedColiseumIds ?? [])
       .map((id) => COLISEUM_BY_ID.get(id))
       .filter((x): x is NonNullable<typeof x> => Boolean(x));
+    const linkedMinigames = (step.linkedMinigameIds ?? [])
+      .map((id) => MINIGAME_BY_ID.get(id))
+      .filter((x): x is NonNullable<typeof x> => Boolean(x));
+    const linkedPuzzleAreas = linkedChests.filter(
+      (area) => area.puzzleSolution && area.puzzleSolution.length > 0,
+    );
     const linkedAchievements = (step.linkedAchievementIds ?? [])
       .map((id) => ACHIEVEMENT_BY_ID.get(id))
       .filter(
@@ -319,6 +329,7 @@ export function StoryWalkthroughView({
       visibleSwitches.length > 0 ||
       visibleChamps.length > 0 ||
       visibleColiseum.length > 0 ||
+      linkedMinigames.length > 0 ||
       visibleAchs.length > 0 ||
       linkedMirages.length > 0 ||
       foldedItemCount > 0;
@@ -419,6 +430,36 @@ export function StoryWalkthroughView({
               </div>
             )}
 
+            {linkedPuzzleAreas.map((puzzleArea) => (
+              <details
+                key={`puzzle-${puzzleArea.id}`}
+                className="woff-details woff-callout-royal group p-3"
+              >
+                <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 font-storybook text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+                  <span className="inline-flex flex-wrap items-center gap-1.5">
+                    <Compass
+                      className="h-4 w-4 shrink-0 text-[var(--accent-royal-strong)]"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Step-by-Step Dungeon &amp; Puzzle Route: {puzzleArea.area}
+                    </span>
+                    <span className="woff-badge-prism rounded px-1.5 py-0.5 font-sans text-[10px] font-bold">
+                      {puzzleArea.puzzleSolution?.length ?? 0}{' '}
+                      {(puzzleArea.puzzleSolution?.length ?? 0) === 1 ? 'Phase' : 'Phases'}
+                    </span>
+                  </span>
+                  <ChevronDown
+                    className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <div className="woff-stitch-t mt-2.5 pt-2.5">
+                  <DungeonPuzzleGuideBody sections={puzzleArea.puzzleSolution ?? []} />
+                </div>
+              </details>
+            ))}
+
             {step.tactics && step.tactics.length > 0 && (
               <div className="woff-inset space-y-1.5 p-3">
                 <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-prism-strong)]">
@@ -488,7 +529,7 @@ export function StoryWalkthroughView({
                         />
                       </summary>
                       <div className="border-t border-[var(--border-subtle)] px-2 pb-2 pt-2.5">
-                        <ChestAreaDossierBody area={area} />
+                        <ChestAreaDossierBody area={area} includePuzzleGuide={false} />
                       </div>
                     </details>
                   </div>
@@ -763,6 +804,34 @@ export function StoryWalkthroughView({
                       </div>
                     </details>
                   </div>
+                ))}
+
+                {/* Trophy Minigame Strategies */}
+                {linkedMinigames.map((mg) => (
+                  <details
+                    key={mg.id}
+                    className="woff-details group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5"
+                  >
+                    <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 px-1.5 py-1.5 text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+                      <span className="inline-flex flex-wrap items-center gap-1.5">
+                        <Gamepad2
+                          className="h-4 w-4 shrink-0 text-[var(--accent-emerald-strong)]"
+                          aria-hidden="true"
+                        />
+                        <span>Minigame Trophy Guide: {mg.name}</span>
+                        <span className="woff-badge-prism rounded px-1.5 py-0.5 text-[10px] font-bold">
+                          {mg.release}
+                        </span>
+                      </span>
+                      <ChevronDown
+                        className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+                        aria-hidden="true"
+                      />
+                    </summary>
+                    <div className="mt-2 border-t border-[var(--border-subtle)] px-1.5 pb-1 pt-2.5">
+                      <MinigameDossierBody minigame={mg} />
+                    </div>
+                  </details>
                 ))}
 
                 {/* Achievements */}

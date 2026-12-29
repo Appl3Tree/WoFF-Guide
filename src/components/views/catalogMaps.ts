@@ -2,6 +2,7 @@
 import {
   CHAMPIONS,
   COLISEUM_BOUTS,
+  MINIGAMES,
   WOFF_ACHIEVEMENTS,
 } from '../../data/arenaAndAchievements';
 import { MIRAGE_MANUAL } from '../../data/mirageManual';
@@ -19,6 +20,7 @@ import type {
   ChestAreaEntry,
   ColiseumBoutEntry,
   InterventionQuest,
+  MinigameEntry,
   MiniventureEntry,
   MirageEntry,
   MurkriftEntry,
@@ -60,6 +62,10 @@ export const CHAMPION_BY_ID: ReadonlyMap<string, ChampionEntry> = new Map(
 
 export const COLISEUM_BY_ID: ReadonlyMap<string, ColiseumBoutEntry> = new Map(
   COLISEUM_BOUTS.map((b) => [b.id, b]),
+);
+
+export const MINIGAME_BY_ID: ReadonlyMap<string, MinigameEntry> = new Map(
+  MINIGAMES.map((m) => [m.id, m]),
 );
 
 export const ACHIEVEMENT_BY_ID: ReadonlyMap<string, AchievementEntry> = new Map(

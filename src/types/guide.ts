@@ -51,6 +51,17 @@ export type SupportAbilityName =
   | 'Joyride'
   | 'Stroll';
 
+export interface DungeonPuzzleSection {
+  heading: string;
+  warning?: string;
+  steps: string[];
+}
+
+export interface MinigameQuickCue {
+  label: string;
+  value: string;
+}
+
 export interface WalkthroughStep {
   id: string;
   volume: number;
@@ -73,6 +84,7 @@ export interface WalkthroughStep {
   linkedSwitchIds?: string[];
   linkedChampionIds?: string[];
   linkedColiseumIds?: string[];
+  linkedMinigameIds?: string[];
   linkedAchievementIds?: string[];
   tags: ScopeTag[];
 }
@@ -190,6 +202,7 @@ export interface ChestAreaEntry {
   supportRequired?: SupportAbilityName[];
   subAreaBreakdown: string;
   chestItems: string[];
+  puzzleSolution?: DungeonPuzzleSection[];
   notoriousChests?: string;
   revisitNote: string;
   tags: ScopeTag[];
@@ -231,6 +244,7 @@ export interface PuzzleSwitchEntry {
   minResistance: number;
   unlocks: string;
   recommendedMirages?: string;
+  routeNote?: string;
   tags: ScopeTag[];
 }
 
@@ -276,6 +290,7 @@ export interface MinigameEntry {
   trophyRequirement: string;
   mementoOrJewelRequirement?: string;
   baseVsMaximaNote?: string;
+  quickCues?: MinigameQuickCue[];
   strategyTips: string[];
   tags: ScopeTag[];
 }

@@ -59,10 +59,10 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       chestCount: 9,
       supportAbilities: ['Smash', 'Flutter', 'Sizzle'],
       details:
-        'Delve through The Nether Nebula, imprism Copper Gnome, Mini Golem, Mandragora, and Floating Eye, and grab the Libra Mirajewel chest. Solve both Cavern 3 Earth Puzzle Switches (5 Wt / 50 Earth and 5 Wt / 75 Earth) using Copper Gnome and Mini Golem, claim your first starter Mirage (Fritt, Bablizz, or Zapt), and revisit Cavern 4’s southern Secret Area once you have Smash, Flutter, and Sizzle to imprism the remaining two starters and open the final two chests.',
+        'Delve through The Nether Nebula, imprism Copper Gnome, Mini Golem, Mandragora, and Floating Eye, grab the Cavern 1 Libra Mirajewel chest, and collect Cavern 2’s Sleekstone for the Gimme Golem. Solve both Cavern 3 Earth Puzzle Switches (5 Wt / 50 Earth with a single Copper Gnome; 5 Wt / 75 Earth with Copper Gnome + Chocochick or Mini Golem for Earth Hammer & Phoenix Down), claim your first starter Mirage (Fritt, Bablizz, or Zapt), and revisit Cavern 4’s southern Secret Area once you have Smash, Flutter, and Sizzle to imprism the remaining two starters and open the final two chests.',
       tactics: [
-        'You do not miss the two unchosen starters — wild Fritt, Bablizz, and Zapt all spawn together inside Cavern 4’s Secret Area.',
-        'Copper Gnome learns Smash and Floating Eye learns Flutter early, making Cavern 4 accessible as soon as you unlock their nodes.',
+        'A single Copper Gnome (M) alone satisfies Cavern 3 Switch 1 (5 Wt / 50 Earth); add Chocochick or Mini Golem on Switch 2 (5 Wt / 75 Earth) to grab the Earth Hammer for Cornelia Miniventure #1.',
+        'You do not miss the two unchosen starters — wild Fritt, Bablizz, and Zapt all spawn together inside Cavern 4’s Secret Area once you have Smash (Copper Gnome → Mythril Giant), Flutter (Floating Eye), and Sizzle.',
         'Stacking two Fire/Ice/Thunder nodes across a tower upgrades spells to -ra tier, and three nodes unlock -ga tier.',
       ],
       linkedMirageIds: ['mir-028', 'mir-032', 'mir-037', 'mir-040', 'mir-044', 'mir-051', 'mir-058'],
@@ -104,9 +104,9 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       chestCount: 9,
       supportAbilities: ['Sizzle', 'Flutter'],
       details:
-        'Unlock the Girl’s Tearoom in Nine Wood Hills to begin Intervention Quests and Champion Medals. Purchase Warrior of Light’s Champion Medal (2 Arma Gems) right away, clear “The Girl Who Forgot Her Name,” then equip Warrior of Light’s Medal before “Where Art Thou, Smoochy-Poo?” so Oversoul lands the killing blow on Princess Goblin★ for “Love Tap.” In Pyreglow Forest, clear the Lv. 12 Sharqual Murkrift in Branch 2 for “Sweet Revenge,” follow the pyreflies through Branch 5 for Magic Jar and the Secret Area chest, and loot the Forest Lake chest.',
+        'Unlock the Girl’s Tearoom in Nine Wood Hills to begin Intervention Quests and Champion Medals. Purchase Warrior of Light’s Champion Medal (2 Arma Gems) right away, clear “The Girl Who Forgot Her Name,” then equip Warrior of Light’s Medal before “Where Art Thou, Smoochy-Poo?” so Oversoul lands the killing blow on Princess Goblin★ for “Love Tap.” In Pyreglow Forest, burn Sizzle vines in Branches 2 and 4, clear the Lv. 12 Sharqual Murkrift in Branch 2 for “Sweet Revenge,” follow the Branch 5 pyrefly maze (SW → NW → NE → NW) for Magic Jar and Girl’s Diary Entry 2, and loot the Forest Lake chest.',
       tactics: [
-        'Bring an Elixir to Magic Jar in Branch 5’s Secret Area to trigger its Prismtunity (or defeat it for its Memento).',
+        'Exact Branch 5 Pyrefly Maze exits (hinted in Occult Fan, Issue 1): Southwest → Northwest → Northeast → Northwest. Bring an Elixir to imprism Magic Jar (or defeat it with physical / Dark hits for its Memento).',
         'Imprism Babyhemoth and Moogle here — Babyhemoth evolves into XL Behemonster, your ultimate postgame boss-melter.',
         'Revisit Branch 2’s Sharqual Murkrift around Lv. 14+ with Thunder/Fire spells for an easy “Sweet Revenge” pop.',
       ],
@@ -132,8 +132,9 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
         'Reach the Ice Region and switch to Jiant form at Sherlotta’s Solace to open the inn’s chest (and examine the white cat in the corner in Maxima for Old Personal Posting 1). Ascend Icicle Ridge, imprism White Nakk, Quachacho, Baby Paleberry, and Ice Bat (plus Ponini in Maxima), clear the Slip 4 Flan Murkrift, defeat Grandfenrir, and return with an 11+ Weight / 100+ Earth Resistance stack for Slip 3’s Secret Area (Holy Dragon).',
       tactics: [
         'Maxima Collectible: Examine the white cat inside Sherlotta’s Solace for Old Personal Posting 1 (1/5 for Y’shtola’s Champion Jewel).',
+        'Expand the inline Icicle Ridge Puzzle Solution below for exact Slip 1, Slip 2, Slip 3 Form 1, irreversible 11 Wt / 100 Earth switch (+ Smash), and Slip 3 Form 2 cardinal slide sequences.',
         'Grandfenrir and its White Nakk pack are weak to Fire — bring Fritt/Bomb Fragments and keep both stacks healed.',
-        'Icicle Ridge’s Secret Slip hosts Holy Dragon, one of the strongest Light-element L Mirages for endgame Coliseum Time Attacks.',
+        'Icicle Ridge’s Secret Slip hosts Holy Dragon (return Lv. 30+ with Light attacks for Prismtunity), one of the strongest Light-element L Mirages for endgame Coliseum Time Attacks.',
       ],
       linkedMirageIds: ['mir-065', 'mir-109', 'mir-113', 'mir-120', 'mir-141', 'mir-222', 'mir-231'],
       linkedChestAreaIds: ['chest-08', 'chest-09'],
@@ -250,10 +251,11 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       chestCount: 4,
       supportAbilities: ['Chill'],
       details:
-        'Navigate The Windswept Mire, imprism Flan, Water Toad, Nut Eater, and Malboro, and defeat Golden Flan (weak to every element — unleash elemental chains) to unlock Snow’s Champion Medal and Jewel. Step onto Fen 2’s Puzzle Switch with a 14+ Weight / 25+ Water Resistance stack to enter Secret Fen, home to Flan Princess and Malboro Menace.',
+        'In Fen 1, imprism the golden Lucky Toad (mandatory — it cannot be KO’d) to uncurse Snow, who provides Chill across Fen 2’s ice bridges. Imprism Flan, Water Toad, Nut Eater, and Malboro, defeat Golden Flan (weak to every element — unleash elemental chains) to unlock Snow’s Champion Medal and Jewel, and bring your own Chill Mirage for Fen 3’s western chest after Snow leaves. Step onto Fen 2’s Puzzle Switch (west of the Save Crystal) with a 14+ Weight / 25+ Water Resistance stack to enter Secret Fen, home to Flan Princess and Malboro Menace.',
       tactics: [
         'Imprism a Flan here and keep it in your active party for the next chapter so “Her Jiggly Highness” triggers immediately at Caravan.',
-        'Flan Princess’s Prismtunity requires facing her with only one active party member (unstack or use a single stack / defeat her for the Memento).',
+        'Bring your own Chill Mirage for Fen 3’s western Remedy ×2 bridge once Snow departs after Golden Flan.',
+        'Secret Fen (return Lv. 40–45): For Flan Princess, KO Malboro Menace first, unstack, and KO your own party down to 1 active twin (bring Tranquilizers for Berserk). For Malboro Menace, inflict Oblivion with Lethean Chimes.',
         'Clear your 10th Intervention Quest in the Girl’s Tearoom whenever ready to unlock “Time Tamperer.”',
       ],
       linkedMirageIds: ['mir-021', 'mir-029', 'mir-031', 'mir-123', 'mir-124', 'mir-148', 'mir-224'],
@@ -302,8 +304,9 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
         'Examine the white cat at the foot of Figaro Castle in Maxima for Old Personal Posting 2 (2/5 for Y’shtola). Navigate all four Ophian sectors of the Underground Prison (17 chests total), stock supplies at the Underground Prison Shop if needed, glide across Ophian 4’s eastern Flutter gap for Secret Ophian (Mist Dragon + 2 chests), and defeat Death Machine with Thunder and Water attacks to unlock Squall’s Medal and Jewel. After Chapter 14, revisit Phantom Sands Toil 6 to clear the Chrome Giant Murkrift.',
       tactics: [
         'Maxima Collectible: Examine the white cat at the foot of Figaro Castle for Old Personal Posting 2 (2/5).',
-        'Imprism Searcher and Magitek Armor inside the Underground Prison — their line unlocks Death Machine and War Machine.',
-        'Death Machine is vulnerable to Thunder and Water; bring Lightning Marbles or Zapt/Ramuh stacks.',
+        'Zero random encounters here — stay out of patrolling Searchers’ vision cones (hide in Ophian 3’s west circle trash bin) and imprism a Searcher on Ophian 1’s east stairs immediately for Zap.',
+        'Return to Ophian 4 with Flutter after regaining Mirage powers in Ch. 15 for Secret Ophian — throw an X-Potion, Mega-Potion, or Elixir at Mist Dragon to trigger its Prismtunity.',
+        'Death Machine is vulnerable to Thunder and Water; use the Electro/Lightning Marbles looted behind the prison force fields.',
       ],
       linkedMirageIds: ['mir-140', 'mir-157', 'mir-158', 'mir-159'],
       linkedChestAreaIds: ['chest-20'],
@@ -320,13 +323,13 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       region: 'Desert Region',
       kind: 'boss',
       chestCount: 9,
-      supportAbilities: ['Zap'],
+      supportAbilities: ['Zap', 'Flutter'],
       details:
-        'Claim Figaro Castle’s Miniventures (“The Battle for Teatime I” & “Picking Up the Slacker’s Slack”) and Caravan’s “Bizzy-izzyness III,” then infiltrate Mako Reactor 0. Open all 9 chests (including 2 Mimics that count toward 253), defeat the Sector 4 Mythril Giant Murkrift (cast Protect/Shell on a Giant to imprism), fulfill the Sector 4 Gimme Golem timed run to reach Secret Sector (Gigantuar & Gigantrot), and defeat the Black Mages to unlock Shelke’s Medal and Jewel.',
+        'Claim Figaro Castle’s Miniventures (“The Battle for Teatime I” & “Picking Up the Slacker’s Slack”) and Caravan’s “Bizzy-izzyness III,” then infiltrate Mako Reactor 0 with Zap and Flutter. Open all 9 chests (including 2 Mimic Jackpots that count toward 253), defeat the Sector 4 Lv. 35 Mythril Giant Murkrift for the Dazzledisk, solve the four-terminal generator (South 1 → East → West 3 → North), disable the 15-minute meltdown at Sector 4’s East Gimme Golem switch to permanently unlock Secret Sector (Gigantuar & Gigantrot), and defeat the Black Mages to unlock Shelke’s Medal and Jewel.',
       tactics: [
-        'Gigantuar’s Mirage Board awards the Treasure Hunter Mirajewel (boosts drop rates for rare items and Spellstones).',
-        'Bring a Zap Mirage to operate Mako Reactor 0’s elevators and power switches smoothly.',
-        'Shelke’s Champion Jewel grants innate Dispel to Reynn, saving a Mirajewel slot in late-game boss fights.',
+        'During the 15:00 meltdown escape, ALWAYS use the Sector 4 East switch past the Dazzledisk Gimme Golem — shutting off the timer at Sector 3’s Save Crystal forces you to redo the entire meltdown sequence later for Secret Sector!',
+        'Sector 4 four-terminal order (terminal 3 hides west of terminal 1): South (1) → East → West (3) → North → Main Generator.',
+        'Gigantuar’s Mirage Board awards the Treasure Hunter Mirajewel (boosts drop rates for rare items and Spellstones), and Shelke’s Champion Jewel grants innate Dispel to Reynn.',
       ],
       linkedMirageIds: ['mir-097', 'mir-099', 'mir-117', 'mir-143', 'mir-168', 'mir-225'],
       linkedMiniventureIds: ['mini-09', 'mini-12', 'mini-15'],
@@ -369,11 +372,11 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       kind: 'boss',
       chestCount: 8,
       details:
-        'Sweep Caravan (“Bizzy-izzyness IV & V” — remember Fire Spellstones are farmable from Buer, Nightmare Bombs, and Ifreeta!) and Figaro (“Battle for Teatime II & III”). Storm Big Bridge, defeat every standing Mythril Giant in Segments 3 and 4 to unseal the left Secret Tower in Segment 4 (Iron Giant + Stealth Mirajewel!), defeat Gilgamesh to unlock Bartz’s Medal and Jewel, and clear Intervention #10 (“A Friendship Forged in Figaro”).',
+        'Sweep Caravan (“Bizzy-izzyness IV & V” — remember Fire Spellstones are farmable from Buer, Nightmare Bombs, and Ifreeta!) and Figaro (“Battle for Teatime II & III”). Storm Big Bridge: at the top of Segment 2, walk all the way down the long west side path for Elixir and the Stealth Mirajewel! Across Segments 3 and 4, defeat every standing Mythril Giant so Iron Giant crashes down left of Segment 4’s Save Crystal to unseal Secret Tower, defeat Gilgamesh to unlock Bartz’s Medal and Jewel, and clear Intervention #10 (“A Friendship Forged in Figaro”).',
       tactics: [
-        'Do NOT miss the Stealth Mirajewel on Big Bridge — paired with Black Chocochick’s Flee, it lets you sprint cleanly through postgame EX Dungeons and the Hidden Dungeon.',
-        'Imprism Magic Pot (give it an Elixir) and Baby Tonberry on Big Bridge (plus Devil Wolf in Maxima).',
-        'Big Bridge Segment 2 is the sole spawn point for Minotaurs needed later in Postscript Miniventure #35.',
+        'Do NOT miss the Stealth Mirajewel at the bottom of Segment 2’s long west side path — paired with Black Chocochick’s Flee, it lets you sprint cleanly through postgame EX Dungeons and the Hidden Dungeon.',
+        'Cast Protect, Shell, or Haste (or throw Protect/Shell Stones) on Iron Giant inside Segment 4’s Secret Tower to trigger its Prismtunity.',
+        'Imprism Magic Pot (give it an Elixir) and Baby Tonberry on Big Bridge (plus Devil Wolf in Maxima); Segment 2 is also the sole spawn point for Minotaurs in Postscript Miniventure #35.',
       ],
       linkedMirageIds: ['mir-033', 'mir-034', 'mir-073', 'mir-101', 'mir-110', 'mir-166', 'mir-169', 'mir-173', 'mir-234'],
       linkedInterventionIds: ['int-10'],
@@ -396,8 +399,8 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
         'In Tometown of the Ancients, switch to Jiant form inside the Library of the Ancients for its chest (also examine Largebuncle in Maxima and the white cat in Tometown’s back alley for Old Personal Posting 3). Open the Eclipsed Region Train Station chest, then sweep all 19 chests in The Train Graveyard using Zap cranes. Trigger Necropolis 5’s 11 Wt / 100 Thunder switch to enter Secret Necropolis and defeat all four outer Murkrifts (Manticore, Korrigan, Reaver Mu, Red Cap) to spawn the 5th Nightmare Murkrift. Defeat Vampire Prime (Water/Light) for Cloud & Celes’s Medals/Jewels and clear Interventions #11–#12.',
       tactics: [
         'Maxima Collectible: Examine the white cat in Tometown’s back alley for Old Personal Posting 3 (3/5 for Y’shtola).',
-        'Nightmare’s Gravity ability and Vampire’s Light/Water weaknesses are huge assets for Maxima superbosses later.',
-        'Clear all 5 Secret Necropolis Murkrifts in one sweep so only Sunken Temple + the 6 Airship rifts remain.',
+        'Necropolis 4’s top Zap panel must be triggered TWICE: first Zap aligns the bridge to SW Phoenix Pinion ×3, second Zap opens the exit to Necropolis 5.',
+        'Save at Necropolis 5’s crystal before entering the 5th Secret Necropolis Murkrift (Nightmare Lv. 35) — bring a Dark attack for its one-shot Prismtunity; Nightmare’s Gravity is huge for Maxima superbosses!',
       ],
       linkedMirageIds: ['mir-018', 'mir-036', 'mir-082', 'mir-118', 'mir-119', 'mir-121', 'mir-176', 'mir-243'],
       linkedInterventionIds: ['int-11', 'int-12'],
@@ -449,15 +452,14 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       region: 'Besaid Region',
       kind: 'watchpoint',
       chestCount: 14,
-      supportAbilities: ['Zap'],
       watchpointNote:
         'TWO WATCHPOINTS: (1) UNSTACK Lann before landing the killing blow on Quacho Queen for “Accursed Man-thing!”; (2) Later when clearing non-repeatable Intervention #27 “The Sunken Temple’s Secret,” open ALL 3 chests in Secret Quacheon 7 immediately!',
       details:
-        'Descend through Quacheon 1–6 (11 chests + Quacheon 3 Mindflayer/Squidraken Murkrift), defeat Tonberry King (Thunder/Light), and face Quacho Queen in the throne room — unstack Lann for the finishing blow to earn “Accursed Man-thing!” (refightable anytime by talking to her as Reynn). Claim all Four Keys of Prophecy (“A Prophecy Fulfilled”), buy Tidus & Shantotto’s Medals/Jewels, and clear Intervention #13 (“Two Different Conversations”). Once Five Cogna Lords are cleared in Ch. 21, immediately clear non-repeatable Intervention #27 (“The Sunken Temple’s Secret”) and loot all 3 chests in Secret Quacheon 7 for 14/14 Sunken Temple chests.',
+        'Climb the gravity-defying seagrass walls through Quacheon 1–6 (no Field Support Abilities required; grab both Charmchimes for the Gimme Golems, open 11 chests, and clear the Quacheon 3 Mindflayer/Squidraken Murkrift with Reflect / Star Curtains). Defeat Quacho Queen in the throne room — unstack Lann for the finishing blow to earn “Accursed Man-thing!” (refightable anytime by talking to her as Reynn) — then follow the giant clamshell to Tonberry King (Thunder-weak; 100 Dark Resistance nullifies Everyone’s Grudge). Claim all Four Keys of Prophecy (“A Prophecy Fulfilled”), buy Tidus & Shantotto’s Medals/Jewels, and clear Intervention #13 (“Two Different Conversations”). Once Five Cogna Lords are cleared in Ch. 21, immediately clear non-repeatable Intervention #27 (“The Sunken Temple’s Secret”) and loot all 3 chests in Secret Quacheon 7 for 14/14 Sunken Temple chests.',
       tactics: [
         'Unstack Lann cleanly when Quacho Queen drops into red HP and finish her with Lann’s solo attack or item for “Accursed Man-thing!”',
-        'During non-repeatable Intervention #27 (“The Sunken Temple’s Secret”), Phase 1 Shantotto (360k HP) ends automatically after several turns — defeating her grants optional one-time victory dialogue, then Cenchos opens Quacheon 7 permanently.',
-        'Imprism Miney in The Sunken Temple and grab the Curaga Mirajewel chest inside the dungeon.',
+        '100 Dark Resistance (Floating Eye, Undead Princess, Mordskull, Deathskull, Werebat) completely nullifies Tonberry King’s Everyone’s Grudge.',
+        'During non-repeatable Intervention #27 (“The Sunken Temple’s Secret”), Phase 1 Shantotto (360k HP) ends automatically after several turns — defeating her grants optional one-time victory dialogue, then Cenchos opens Quacheon 7 permanently (loot Curaga Mirajewel + both Seeds immediately!).',
       ],
       linkedMirageIds: ['mir-107', 'mir-111', 'mir-112', 'mir-129', 'mir-130', 'mir-133', 'mir-156', 'mir-181', 'mir-214', 'mir-215'],
       linkedInterventionIds: ['int-13', 'int-27'],
@@ -476,11 +478,13 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       region: 'Nonary Region',
       kind: 'boss',
       chestCount: 11,
+      supportAbilities: ['Smash', 'Flutter'],
       details:
-        'Open the Nonary Region exterior chest, show Ramuh, Shiva, and Ifrit at Besaid Shore for Miniventures #29–#31, then ascend The Crystal Tower (10 chests total). Activate the 3F Wind switch (9 Wt / 75 Wind) and 5F Earth switch (10 Wt / 75 Earth), defeat every Kuza Kit and Kuza Beast in the tower to collect the Gimme Golem items, and unlock the Ground Floor Secret Basement. Overcome Buer & Kraken (Water/Thunder/Light) and Asterius & Tiamat (Ice/Water/Wind) at the summit.',
+        'Open the Nonary Region exterior chest, show Ramuh, Shiva, and Ifrit at Besaid Shore for Miniventures #29–#31, then ascend The Crystal Tower (10 chests total) with Smash and Flutter. Activate the 3F Wind switch (9 Wt / 75 Wind) and 5F Earth switch (10 Wt / 75 Earth), defeat all 4 fixed Kuza Beast / Kuza Kit encounters (2F optional, 4F NE optional, 5F mandatory bridge, 1F descending stairs) to collect all 4 Clearcrysts for the 4 Ground Floor Gimme Golems, and unlock Secret Respite (Titan). Overcome Buer & Kraken (Water/Thunder/Light) and Asterius & Tiamat (Ice/Water/Wind) at the summit.',
       tactics: [
-        'Keep the tower’s purple Warp Crystals in mind — postgame Maxima superbosses (Hidden Dungeon and the 6-Seal dragon) both launch from Crystal Tower.',
-        'Imprism Titan, Unicorn, Mindflayer, Water Golem, Wind Toad, and Paleberry while climbing to cross 75% Manual completion (“Mirage Scholar”).',
+        'On 4F, IGNORE the Green Crystal next to the NE Kuza Beast (Clearcryst 2/4) — take the eastern Red Crystal instead to advance!',
+        'Titan inside Secret Respite has huge HP/Defense: trigger its Prismtunity with critical hits (Cross Slash via Kuza Beast or Helldiver) and bring a floating L Mirage to evade Gaia’s Wrath.',
+        'Keep the tower’s Warp Crystals in mind — postgame Maxima superbosses (Hidden Dungeon and the 6-Seal dragon) both launch from Crystal Tower, and imprisming tower Mirages pushes you past 75% Manual completion (“Mirage Scholar”).',
       ],
       linkedMirageIds: [
         'mir-038',
@@ -555,6 +559,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       linkedInterventionIds: ['int-14', 'int-15', 'int-16', 'int-17', 'int-18', 'int-19'],
       linkedChestAreaIds: ['chest-34'],
       linkedMurkriftIds: ['murk-14', 'murk-15', 'murk-16', 'murk-17', 'murk-18', 'murk-19'],
+      linkedMinigameIds: ['mg-01'],
       linkedAchievementIds: ['ach-23', 'ach-35', 'ach-46'],
       tags: ['base', 'watchpoint'],
     },
@@ -568,12 +573,13 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       details:
         'Finish the remaining Five Cogna Lords Intervention Quests (#20–#25): Cornelia Part I (Nebula Storm — finish under 1:00 for “The Fast and the Nebulous”), Cornelia Part II (Omega — bring Dispel + Thunder), Nibelheim (Supraltima Weapon — HP persists across rounds), Tometown Part I (Whack-a-Cactuar — farm 5,000+ pts in the Twins’ Room for “Zip Zip WHACK!”), Tometown Part II (War Machine — Thunder/Water), and Port Besaid (Einhänder Invasion — farm 3,000+ pts in the Twins’ Room for “Blitzball Ace”). Clearing all five reveals Castle Exnine (“The Final Reckoning”).',
       tactics: [
-        'Twins’ Room Console lets you retry Nebula Storm, Whack-a-Cactuar (fairer reaction timing!), and Einhänder Invasion instantaneously with zero cutscenes.',
+        'Twins’ Room Console lets you retry Nebula Storm (timer freezes when paused!), Whack-a-Cactuar (fairer timing; Conductor → Gigantaur → Cactuar), and Einhänder Invasion (fixed wave pattern; zero penalty for ignoring safe drones) instantaneously with zero cutscenes.',
         'Bring Dispel against Omega to strip Reflect/Haste/Berserk, then hit hard with Thunder.',
         'Supraltima Weapon keeps its damaged HP if time runs out — unleash Champions and XL Mega Mirages.',
       ],
       linkedMirageIds: ['mir-162', 'mir-189', 'mir-194', 'mir-195', 'mir-213'],
       linkedInterventionIds: ['int-20', 'int-21', 'int-22', 'int-23', 'int-24', 'int-25'],
+      linkedMinigameIds: ['mg-02', 'mg-03', 'mg-04'],
       linkedAchievementIds: ['ach-08', 'ach-27', 'ach-47', 'ach-48', 'ach-49'],
       tags: ['base'],
     },
@@ -607,6 +613,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       details:
         'Enter Agarthir Cathedral (imprism Magna Roader Purple outside so you can transfigure all three Roader colors!), examine the central altar, and ascend The Chainroad. Collect all 5 teleport-link chests and step south from exterior Ascent 5 to trigger the lower panel into Secret Ascent — defeating or imprisming Paleberry King (weak to Fire/Dark; critical hit for Prismtunity) awards ~1.1 million EXP and its Memento!',
       tactics: [
+        'Avoid ambush Touch Pads by taking RIGHT on Ascent 2 link 2 and RIGHT on Ascent 3/4 link 3; on Exterior 2 (Ascent 5), head south first for Secret Ascent, then skip the first upper pad and take the second to enter Final Ascent.',
         'Paleberry King’s ~1.1M EXP spike catapults your entire active party straight into Castle Exnine readiness.',
         'Imprism Trihyde, Lucky Toad, Manticore, Security Eye, and Entom Guard along the links to keep your Manual moving.',
       ],
@@ -625,11 +632,11 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       kind: 'boss',
       chestCount: 27,
       details:
-        'Navigate the pipe-and-cube labyrinth of Castle Exnine (Ordeals 1–11) to open all 27 treasure chests — 12 of them are packed into Ordeal 8, including Chests #25–#27 behind the 11 Wt / 125 Ice Resistance Puzzle Switch. Defeat all 5 Auto-Reflect Carbuncles with physical attacks (claiming Carbuncle Memento on the 5th), imprism Yurugu once Tama departs in Ordeal 9, and defeat Segwarides, Pellinore, and Brandelis in Ordeal 11 to unlock “The End?” Save your cleared file after the credits.',
+        'Navigate the mapless pipe-and-cube labyrinth of Castle Exnine (Ordeals 1–10 + Ordeal 11 Boss Chamber, 0 chests) to open all 27 treasure chests — 12 of them are packed into Ordeal 8, including Chests #25–#27 behind the 11 Wt / 125 Ice Resistance Puzzle Switch. Activate all 3 entrance Warp Crystals (Ordeals 4, 7, and 10), defeat all 5 Auto-Reflect Carbuncles with physical attacks (claiming Carbuncle Memento on the 5th), imprism Yurugu once Tama departs in Ordeal 9, and defeat Segwarides, Pellinore, and Brandelis in Ordeal 11 to unlock “The End?” Save your cleared file after the credits.',
       tactics: [
-        'Bring an 11+ Weight / 125+ Ice Resistance stack before leaving Ordeal 7’s Warp Crystal so you can claim all 27 chests in a single climb.',
-        'Carbuncles carry permanent Reflect — stick to physical strikes or bounce magic off your own Star Curtain.',
-        'Summon XL Behemonster and unleash Revenge Blast at low HP to shred Brandelis quickly.',
+        'Mapless Orientation: After every random battle your party leader keeps facing their exact pre-battle direction, and pipes with flowing crystal souls always point forward toward the exit.',
+        'Prep an 11+ Weight / 125+ Ice Resistance stack at Ordeal 7’s Save/Warp Crystal (or carry a Seraphone) for Ordeal 8’s switch — note Ordeal 10 has a Warp Crystal only (no Save Crystal; warp out to save before the 5th Carbuncle!).',
+        'Carbuncles carry permanent Reflect — stick to physical strikes (Dark physical like Eclipse Bite melts them); summon XL Behemonster and unleash Revenge Blast at low HP to shred Brandelis.',
       ],
       linkedMirageIds: ['mir-003', 'mir-019', 'mir-072', 'mir-161', 'mir-163', 'mir-180', 'mir-186', 'mir-187'],
       linkedChestAreaIds: ['chest-32'],
@@ -765,6 +772,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       linkedInterventionIds: ['int-43', 'int-44', 'int-45'],
       linkedChampionIds: ['champ-15', 'champ-16', 'champ-17', 'champ-18'],
       linkedColiseumIds: ['col-100', 'col-101'],
+      linkedMinigameIds: ['mg-05'],
       linkedAchievementIds: ['ach-50', 'ach-54'],
       tags: ['maxima', 'postgame', 'watchpoint'],
     },

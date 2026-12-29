@@ -1277,6 +1277,32 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Secret Cavern 4 (winding left path — Smash/Flutter/Sizzle): Mega-Ether ×2",
       "Secret Cavern 4 (winding left path — Smash/Flutter/Sizzle): Mega Phoenix ×2"
     ],
+    "puzzleSolution": [
+      {
+        "heading": "Cavern 2 — Sleekstone & Gimme Golem",
+        "steps": [
+          "Climb the first two ramps from the Cavern 2 entrance and open the northern chest for the Sleekstone key item.",
+          "Proceed up the second slope and hand the Sleekstone to the blocking Gimme Golem to open the upper cliff tier.",
+          "Sweep east/south for Potion ×3, drop to the middle ledge for the north Potion chest, then exit southeast to Cavern 3."
+        ]
+      },
+      {
+        "heading": "Cavern 3 — Earth Puzzle Switches 1 & 2",
+        "steps": [
+          "Switch 1 (Mandatory — 5 Wt / 50 Earth): Follow the south path to the first switch. A single Copper Gnome (M) alone satisfies both Wt 5 and Earth Res 50 and raises the rock bridge to the central platform.",
+          "Switch 2 (Optional — 5 Wt / 75 Earth): Cross to the central platform and head east to the second switch. Pair Copper Gnome + Chocochick or Mini Golem to raise the north bridge.",
+          "Loot the north platform chests for Phoenix Down and the Earth Hammer (completes Cornelia Miniventure #1 'Best Helm in the Realm')."
+        ]
+      },
+      {
+        "heading": "Cavern 4 — Secret Area (Wild Fritt, Bablizz & Zapt)",
+        "steps": [
+          "Return once you have Smash (Copper Gnome → Mythril Giant), Flutter (Floating Eye), and Sizzle (Black Nakk / Cockatrice / Fritt).",
+          "From Cavern 3, take the southern route past the rubble and glide across the gap into Cavern 4’s Secret Area.",
+          "Clear the ice/vine barriers with Sizzle to loot Mega-Ether ×2 and Mega Phoenix ×2 and encounter all three starter Mirages (Fritt, Bablizz, and Zapt) in the wild."
+        ]
+      }
+    ],
     "notoriousChests": "Cavern 4 Secret Area requires both Smash and Flutter (plus Sizzle for ice barriers) to claim the final chests and starter trio.",
     "revisitNote": "Revisit once you have Smash, Flutter, and Sizzle Mirages.",
     "tags": [
@@ -1335,7 +1361,26 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Branch 4 (left path dead end): HP+ Seed",
       "Secret Branch 5 (pyrefly maze, behind Magic Jar): Girl’s Diary, Entry 2"
     ],
-    "notoriousChests": "Follow the glowing pyreflies in Branch 5 without taking a wrong turn to reach Magic Jar and the Secret Area chest.",
+    "puzzleSolution": [
+      {
+        "heading": "Branches 2 & 4 — Sizzle Vine Shortcuts",
+        "steps": [
+          "Branch 2: Immediately west of the Branch 2 entrance, burn the blocking vines with Sizzle (Black Nakk, Cockatrice, or Fritt) to reveal the hidden Thunder Seed chest.",
+          "Branch 4: From the central platform, check the west dead end for the HP+ Seed chest.",
+          "Branch 4 North Path: Burn the vine blockade to the north with Sizzle, then take the northwest exit into the Branch 5 mist maze."
+        ]
+      },
+      {
+        "heading": "Branch 5 — Pyrefly Mist Maze & Magic Jar",
+        "steps": [
+          "Follow the glowing pyrefly cues (hinted in Occult Fan, Issue 1) through the exact four-exit sequence: Southwest → Northwest → Northeast → Northwest.",
+          "Open the Secret Area chest for Girl’s Diary, Entry 2.",
+          "Approach the Magic Jar: throw an Elixir at it to trigger its Prismtunity for direct capture, or defeat it with physical / Dark attacks (e.g., Floating Eye’s Channel Element: Dark) to claim its Memento.",
+          "Completing the maze permanently marks the correct waypoints on your map for quick backtracking to Branch 4’s eastern Save Crystal."
+        ]
+      }
+    ],
+    "notoriousChests": "Follow the glowing pyreflies in Branch 5 without taking a wrong turn (SW → NW → NE → NW) to reach Magic Jar and the Secret Area chest.",
     "revisitNote": "Always accessible via World Map.",
     "tags": [
       "base"
@@ -1403,7 +1448,44 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Secret Slip (past 11 Wt / 100 Earth switch & Holy Dragon): Elixir",
       "Slip 4 (down-right path from previous platform): Ether ×3"
     ],
-    "notoriousChests": "Requires a 11+ Weight / 100+ Earth Resistance stack on the Slip 3 Puzzle Switch to reach Holy Dragon and the secret chest.",
+    "puzzleSolution": [
+      {
+        "heading": "Slip 1 — Ice Slide (Enter from North)",
+        "steps": [
+          "To Sizzle chest (Potion ×3): Down → Left → Up → Right, then use Sizzle on the encased chest.",
+          "To south platform chest (Blizzard Seed): Left → Down → Left → Down → Right → Down. (Alternate start from north directly to the south platform: Right → Down → Left → Down, then Up → Right for the Sizzle chest.)",
+          "To exit to Slip 2: Up → Right → Down → Right → Up → Right."
+        ]
+      },
+      {
+        "heading": "Slip 2 — Ice Slide & Squishsparkly Loop (Enter from South)",
+        "steps": [
+          "First pass from south entrance to platform: Up → Right → Up → Right → Down.",
+          "Optional Sizzle chest (Defense+ Mirajewel): Before leaving the platform, slide Down → Left, Sizzle the chest, then slide Right → Up back to the platform.",
+          "Take the exit, loot the Squishsparkly chest, hand it to the Gimme Golem, and follow the forced-battle loop around to the northern entrance of Slip 2.",
+          "Exit pass from northern entrance: Down → Left → Down → Right → Down."
+        ]
+      },
+      {
+        "heading": "Slip 3 — Form 1 & Puzzle Switch (Enter from South)",
+        "warning": "Irreversible transformation: activating the Slip 3 Puzzle Switch (11 Wt / 100 Earth, Smash required) permanently changes Slip 3 into Form 2.",
+        "steps": [
+          "Fast route from south entrance to the Save Crystal / exit: Left → Up → Left → Up → Right → Up → Left → Up → Right → Up → Right → Up → Right → Up. (Alternate shortcut: Left → Up → Left → Down → Right → Up → Right → Up → Right → Up.)",
+          "From the Save Crystal platform back to the Puzzle Switch: Down → Left → Down → Left → Down → Left, then climb up to the switch.",
+          "Smash the boulder (Mythril Giant or Sky Dragon) and trigger the switch (11 Wt / 100 Earth — e.g., Copper Gnome + Mandragora + any L Mirage with 0+ Earth Res) to unlock Slip 3 Form 2 and the Secret Slip."
+        ]
+      },
+      {
+        "heading": "Slip 3 — Form 2 & Secret Slip (Holy Dragon)",
+        "steps": [
+          "From the newly created Form 2 platform to the bottom platform: Down → Left → Down → Right.",
+          "From the bottom platform to the Sizzle chest (Elixir): Up → Right → Up → Right → Up, then Sizzle the chest.",
+          "From the Elixir chest to the exit: Left → Up → Right → Up.",
+          "Secret Slip (NE of Slip 3): Hosts Holy Dragon (return around Lv. 30+ with Light attacks for Prismtunity and high Light Resistance)."
+        ]
+      }
+    ],
+    "notoriousChests": "Requires Smash + an 11+ Weight / 100+ Earth Resistance stack on the Slip 3 Puzzle Switch (permanently shifts Slip 3 to Form 2) to reach the Elixir chest and Secret Slip (Holy Dragon).",
     "revisitNote": "Revisit with high Earth Resistance Mirages.",
     "tags": [
       "base"
@@ -1614,7 +1696,32 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Fen 2 (south past ambush): Remedy",
       "Secret Fen (across bridge / past 14 Wt / 25 Water switch): Remedy ×2"
     ],
-    "notoriousChests": "Press the 14+ Weight / 25+ Water Resistance switch in Fen 2 to unlock Secret Fen (Flan Princess & Malboro Menace).",
+    "puzzleSolution": [
+      {
+        "heading": "Fen 1 — Mandatory Lucky Toad Capture",
+        "steps": [
+          "Walk east from the shoreline to meet the cursed toad, then speak with the golden Lucky Toad just ahead to start a mandatory battle.",
+          "Do not try to KO it — Lucky Toad cannot die and MUST be imprismed to lift the curse and recruit Snow (who provides Chill while in your party)."
+        ]
+      },
+      {
+        "heading": "Fen 2 — Chill Ice Bridges & 14 Wt / 25 Water Switch",
+        "steps": [
+          "First Chill icon (NE of entrance): Before crossing north, veer west into the swamp (flan ambush) for the Chimeric Wing ×4 chest, then freeze and cross the bridge north.",
+          "East Chill icon: Freeze the eastern crossing to reach the small island chest (Aero Seed), then return to the center.",
+          "North Chill icon: Freeze and cross north through a flan ambush to reach the Save Crystal.",
+          "West of the Save Crystal: Grab the Remedy chest and press the Puzzle Switch (14 Wt / 25 Water — sort Prism Case by weight at the Save Crystal; e.g., Mega Sharqual / Adamantoise + Water Toad + Jiant twin) to open Secret Fen."
+        ]
+      },
+      {
+        "heading": "Fen 3 & Secret Fen (Flan Princess + Malboro Menace)",
+        "steps": [
+          "Fen 3 (after Golden Flan): Snow leaves the party, so bring your own Chill Mirage to freeze the western bridge for the Remedy ×2 chest before exiting east.",
+          "Secret Fen (return Lv. 40–45): Topple the Flan Princess + Malboro Menace stack and capture one per visit (they respawn when re-entering Mire). For Flan Princess, KO Malboro Menace, unstack, and KO your own party down to 1 active twin (bring Tranquilizers for Berserk). For Malboro Menace, KO Flan Princess and inflict Oblivion with Lethean Chimes."
+        ]
+      }
+    ],
+    "notoriousChests": "Press the 14+ Weight / 25+ Water Resistance switch west of Fen 2’s Save Crystal to unlock Secret Fen (Flan Princess & Malboro Menace), and bring your own Chill Mirage for Fen 3’s western Remedy ×2 bridge after Snow departs.",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
       "base"
@@ -1695,7 +1802,33 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Secret Ophian (eastern Flutter ledge chamber): Occult Fan, Issue 4",
       "Secret Ophian (eastern Flutter ledge chamber): Girl’s Diary, Entry 5"
     ],
-    "notoriousChests": "Use Flutter on the eastern ledge of Ophian 4 to reach Mist Dragon and the final 2 chests.",
+    "puzzleSolution": [
+      {
+        "heading": "Prison Stealth Rules & Ophian 1 Setup",
+        "steps": [
+          "There are NO random encounters in Underground Prison — battles trigger only if you step into a patrolling Searcher’s vision cone (stock curatives from the Man in Rags before leaving the cell).",
+          "Ophian 1: Lose the forced circular-room battle to machines; Squall rescues the twins and grants Eldbox + Magitek Armor.",
+          "Wrap around to the east descending stairs and imprism the Searcher in the forced ambush to unlock Zap for disabling prison force fields."
+        ]
+      },
+      {
+        "heading": "Ophian 2–4 — Zap Force Fields & Trash Bin Stealth",
+        "steps": [
+          "Ophian 2: Loot Potion ×9 under the stairs, Zap the west force field for Hi-Potion ×2 and Electro Marble ×3, loot Potion ×9 past the west patrol, then grab the Eldbox east before descending.",
+          "Ophian 3: Go beneath the stairs to the west circle and hide inside the trash bin until the patrolling Searcher passes; loot Hi-Potion ×2 and Phoenix Down ×2 west, Zap the NE force field for Phoenix Down ×5, then descend the NW stairs for Eldbox (behind stairs) and Wobblestopper ×3 (south).",
+          "Ophian 4: Zap the NW force field under the stairs for Lightning Marble, run past the descending stairs for an Eldbox, then head down to the Save Crystal and defeat Death Machine with Electro/Lightning Marbles."
+        ]
+      },
+      {
+        "heading": "Secret Ophian — Flutter Gap & Mist Dragon",
+        "steps": [
+          "Return after regaining Mirage powers in Chapter 15 (check Ophian 5 before entering Mako Reactor 0 for Lightning Spellstone ×2 and Turbo Ether ×2).",
+          "At Ophian 4 near the Save Crystal, use Flutter across the eastern gap, open the Turbo Ether ×2 chest outside, and step inside Secret Ophian for Occult Fan, Issue 4 and Girl’s Diary, Entry 5.",
+          "Mist Dragon ×2 (Lv. 30–35+): Throw a max-heal item (X-Potion, Mega-Potion, or Elixir) at one Mist Dragon to trigger its Prismtunity and imprism it immediately, then defeat the second with Wind magic."
+        ]
+      }
+    ],
+    "notoriousChests": "Use Zap (imprism Searcher on Ophian 1) for every force-field chest, hide in Ophian 3’s west trash bin to dodge patrols, and return with Flutter on Ophian 4’s eastern ledge for Secret Ophian (Mist Dragon + final 2 chests).",
     "revisitNote": "Revisit anytime once Lann and Reynn regain Prism Cases.",
     "tags": [
       "base"
@@ -1710,7 +1843,8 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chestCount": 9,
     "mimicCount": 2,
     "supportRequired": [
-      "Zap"
+      "Zap",
+      "Flutter"
     ],
     "subAreaBreakdown": "Sector 1: 2 · Sector 2: 2 (incl. 1 Mimic Jackpot) · Sector 3: 2 (incl. 1 Mimic Jackpot) · Sector 4: 2 · Secret Sector: 1",
     "chestItems": [
@@ -1724,7 +1858,36 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Sector 4 (left along newly opened pipe): Phoenix Pinion ×2",
       "Secret Sector (bottom-left pipe): Hi-Ether ×2"
     ],
-    "notoriousChests": "Includes 2 Mimic Jackpot chests; hand the Gimme Golem item in Sector 4 and clear the timed switch run to enter Secret Sector (Gigantuar / Gigantrot).",
+    "puzzleSolution": [
+      {
+        "heading": "Sectors 1 & 2 — Generator Terminal Sequences",
+        "steps": [
+          "Bring both Zap (Searcher / Zapt) and Flutter (Floating Eye / Moogle).",
+          "Sector 1: Zap the labeled terminals in order Left (1) → Right (2), then Zap the center main generator to unlock the NW door.",
+          "Sector 2: Drop onto the pipe walkway — under the right stairs hides a Mimic Jackpot (counts toward 253 chests!), and Flutter at the far end reaches Lightning Spellstone ×2.",
+          "Sector 2 Puzzle (bottom floor, following the power cables): Zap Left → Middle → Right (labeled 3), then activate the main generator to open the door."
+        ]
+      },
+      {
+        "heading": "Sector 4 — Dazzledisk Murkrift & Four-Terminal Order",
+        "steps": [
+          "Optional Lv. 35 Mythril Giant ×3 Murkrift (base of Sector 4 stairs, left): Weak to Thunder (Lightning Spellstones deal ~4,500 damage each). Defeating it unlocks the Dazzledisk chest needed for Secret Sector.",
+          "Sector 4 Four-Terminal Puzzle (EXACT ORDER — note terminal 3 is hidden west of terminal 1): Zap South (1) → East → West (3) → North, then activate the main generator.",
+          "Climb the newly opened east stairs (Shell Stone ×2) to the upper Save Crystal."
+        ]
+      },
+      {
+        "heading": "15:00 Meltdown Escape — Choose the Sector 4 East Switch!",
+        "warning": "Game Over if the 15:00 timer expires! Stopping the meltdown at the Sector 3 Save Crystal switch instead of Sector 4 forces you to REDO the entire meltdown run later when revisiting for Secret Sector.",
+        "steps": [
+          "Save at the upper crystal, examine the generator to start the 15:00 countdown, and exit into Sector 1’s northeast doorway (loot Wobblestopper ×2, Tranquilizer ×2, and Phoenix Pinion ×2 on the north pipe).",
+          "Sprint straight through Sector 1 → Sector 2 → Sector 3 catwalk → Sector 4 green-lit path (loot Hi-Ether ×2 along the bottom-left pipe).",
+          "RECOMMENDED — Sector 4 East Deactivation Switch: Hand the Dazzledisk to the eastern Gimme Golem, toggle the switch behind it to shut off the meltdown permanently, and unlock Secret Sector (Gigantuar + Gigantrot; return Lv. 60–65 with Haste for Gigantrot and Cross Slash / Helldiver criticals for Gigantuar).",
+          "Only after disabling the meltdown in Sector 4 (or if skipping Dazzledisk for now), follow the ground cables to Sector 3’s Save Crystal switch and boss room."
+        ]
+      }
+    ],
+    "notoriousChests": "Includes 2 Mimic Jackpot chests; grab Dazzledisk behind the Sector 4 Mythril Giant Murkrift and disable the meltdown at the Sector 4 East Gimme Golem switch so Secret Sector opens permanently without redoing the timer.",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
       "base"
@@ -1738,18 +1901,36 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chapterRange": "Chapter 16",
     "chestCount": 8,
     "mimicCount": 0,
-    "subAreaBreakdown": "Lower Bridge & Secret Tower: 2 · Ascent Left Side: 3 · Ascent Right Side (after Jump Pad): 3",
+    "subAreaBreakdown": "Segment 2 West Path: 2 (incl. Stealth Mirajewel) · Segment 3 Left Side: 3 · Segment 3 Right Side (Jump Pads): 3",
     "chestItems": [
-      "Lower Bridge (halfway down): Elixir",
-      "Bottom Bridge / Secret Tower (clear Mythril Giants): Stealth Mirajewel",
-      "Ascent Left Side (1/3): Phoenix Pinion",
-      "Ascent Left Side (2/3): Protect Stone ×4",
-      "Ascent Left Side (3/3): Mega Phoenix",
-      "Ascent Right Side (top, after Jump Pad): Remedy+ ×2",
-      "Ascent Right Side (middle): Earth Spellstone ×3",
-      "Ascent Right Side (bottom): X-Potion"
+      "Segment 2 West Path (halfway down): Elixir",
+      "Segment 2 West Path (bottom of descent): Stealth Mirajewel",
+      "Segment 3 Left Side (1/3): Phoenix Pinion",
+      "Segment 3 Left Side (2/3): Protect Stone ×4",
+      "Segment 3 Left Side (3/3): Mega Phoenix",
+      "Segment 3 Right Side (top, after Jump Pad): Remedy+ ×2",
+      "Segment 3 Right Side (middle): Earth Spellstone ×3",
+      "Segment 3 Right Side (bottom): X-Potion"
     ],
-    "notoriousChests": "Defeat every Mythril Giant in Segments 3 and 4 so the left tower in Segment 4 opens (Stealth Mirajewel + Iron Giant).",
+    "puzzleSolution": [
+      {
+        "heading": "Segment 2 — Jump Pads & Stealth Mirajewel Detour",
+        "steps": [
+          "Meet Bartz and Boko to learn floor Jump Pads, then climb all the way to the top of Segment 2.",
+          "Before entering Segment 3, walk down the long west side path: open Elixir halfway down and grab the invaluable Stealth Mirajewel at the very bottom, then climb back up."
+        ]
+      },
+      {
+        "heading": "Segments 3 & 4 — Standing Mythril Giants & Secret Tower",
+        "steps": [
+          "Segment 3: Side-step or use Jump Pads to dodge the Mirage-symbol projectiles thrown by Mythril Giants (getting hit forces a 3× Mythril Giant ambush — bring Thunder magic!).",
+          "Loot all three east/west chest pairs as you climb Segment 3 (Phoenix Pinion & X-Potion → Protect Stone ×4 & Earth Spellstone ×3 → Mega Phoenix & Remedy+ ×2).",
+          "Mandatory for Secret Tower: Defeat EVERY standing Mythril Giant on Segments 3 and 4 (including the pair guarding Segment 4’s central arena past the Save Crystal).",
+          "Once the last standing Mythril Giant falls, Iron Giant crashes down left of Segment 4’s Save Crystal, unsealing Secret Tower. Cast Protect, Shell, or Haste (or throw Protect/Shell Stones) on Iron Giant to trigger its Prismtunity."
+        ]
+      }
+    ],
+    "notoriousChests": "Loot the Stealth Mirajewel at the bottom of Segment 2’s long west side path; defeat every standing Mythril Giant across Segments 3 and 4 so Iron Giant crashes down to unseal Segment 4’s left Secret Tower.",
     "revisitNote": "Segment 2 is also the ONLY spawn for Minotaurs in Miniventure #35.",
     "tags": [
       "base"
@@ -1810,7 +1991,40 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Secret Necropolis (descend ramp, left railcar): Phoenix Down ×2",
       "Secret Necropolis (down along two railcars): Magic+ Seed"
     ],
-    "notoriousChests": "Operate Zap cranes systematically; press the 11 Wt / 100 Thunder switch in Necropolis 5 for Secret Necropolis (2 chests + 5 Murkrifts).",
+    "puzzleSolution": [
+      {
+        "heading": "Necropolis 1 & 2 — Crane Lifts & Smash Blockades",
+        "steps": [
+          "Bring both Zap (Searcher / Zapt) and Smash (Mythril Giant / large dragon).",
+          "Necropolis 1: Climb the south ramp and Zap crane 01 to hoist the blocking railcar. Walk east through the open storage container (right = Hi-Ether ×3), climb the NE ramp to the NW upper car (Agility+ Mirajewel), Smash the SE rubble for Phoenix Pinion ×2, then descend the SE ramp and check the obscured chest immediately left of the ramp (Remedy ×3).",
+          "Necropolis 2: Zap the first lift (skip the optional upper panel) and follow car roofs east to Smash rubble beside the second control panel (right beam = Remedy ×2). Zap the panel to drop a train-car bridge north (Phoenix Pinion ×2), then take the NE beam (Ether ×4) to Necropolis 3."
+        ]
+      },
+      {
+        "heading": "Necropolis 3 — Rotating Bridge & Wearwheel #1",
+        "steps": [
+          "Cross the east girder bridge for Hi-Potion ×4 and Eye Drops ×3, then return and head south to Zap the lift rotating the railcar bridge east toward the Gimme Golem.",
+          "From the Gimme Golem, take the south beam to Zap a car into a ramp leading to the central platform (Wearwheel #1 + Dark Resistance+ Seed).",
+          "Zap the central platform panel to connect a bridge northeast straight back to the Gimme Golem and hand over the Wearwheel."
+        ]
+      },
+      {
+        "heading": "Necropolis 4 — Double-Zap Bridge Alignment",
+        "steps": [
+          "Head east past three bridges, dip south for Remedy ×2, then take the NE ramp and SE beam for Phoenix Down ×3.",
+          "Climb north to the top Zap control panel: Zap ONCE, recross the shifted bridge to loot the SW chest (Phoenix Pinion ×3), then return and Zap a SECOND time to align the bridge to Necropolis 5."
+        ]
+      },
+      {
+        "heading": "Necropolis 5 & Secret Necropolis (5 Murkrifts)",
+        "steps": [
+          "Necropolis 5: Zap the entry panel to drop east, enter the left storage container (Megalixir), then go south to the Save Crystal and Zap its panel to reveal the Gimme Golem.",
+          "Head west for Wearwheel #2 and Zap the ramp panel (hoists a start-area car for Mega Phoenix), hand Wearwheel #2 to the Gimme Golem, and loot the northern upper railcars (Magic+ Seed + Phoenix Down ×2).",
+          "Secret Necropolis (SE of Necropolis 5 — 11 Wt / 100 Thunder switch): Clear all 4 outer Murkrifts (SE: Manticore ×5 Lv. 35, Water; S: Korrigan ×5 Lv. 37, Fire + Sleep Res; W: Reaver Mu ×5 Lv. 40, Fire + Rememb Herbs; N: Red Cap ×5 Lv. 43, Water) to spawn the 5th Murkrift (Nightmare Lv. 35 — save first; Dark attacks for one-shot Prismtunity!)."
+        ]
+      }
+    ],
+    "notoriousChests": "Operate Zap cranes systematically (remember Necropolis 4’s top panel must be Zapped twice); press the 11 Wt / 100 Thunder switch in Necropolis 5 for Secret Necropolis (2 chests + 5 Murkrifts).",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
       "base"
@@ -1880,10 +2094,7 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chapterRange": "Chapter 18 & Ch. 21",
     "chestCount": 14,
     "mimicCount": 0,
-    "supportRequired": [
-      "Zap"
-    ],
-    "subAreaBreakdown": "Quacheon 1–5: 11 · Secret Quacheon 7 (unlocked via 'The Sunken Temple’s Secret'): 3",
+    "subAreaBreakdown": "Quacheon 1–6: 11 · Secret Quacheon 7 (unlocked via 'The Sunken Temple’s Secret'): 3",
     "chestItems": [
       "Quacheon 1 (tunnel, up right wall): Pick-Me-Up",
       "Quacheon 1 (side of wall): Wobblestopper",
@@ -1893,12 +2104,40 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Quacheon 2 (left wall down to obscured platform): Phoenix Down ×2",
       "Quacheon 3 (left, up wall onto roof): Pick-Me-Up ×2",
       "Quacheon 3 (upper roof): Lightning Marble ×2",
-      "Quacheon 4 (climb up to roof): Charmchime",
-      "Quacheon 5 (halfway along cavern): Elixir",
-      "Quacheon 5 (left end of cavern): Holy Torch ×2",
+      "Quacheon 3 (east roof across small bridge): Charmchime",
+      "Quacheon 6 (halfway along tunnel): Elixir",
+      "Quacheon 7 (opposite end of Tonberry King chamber): Holy Torch ×2",
       "Secret Quacheon 7 (via non-repeatable 'The Sunken Temple’s Secret'): Curaga Mirajewel",
       "Secret Quacheon 7 (via non-repeatable 'The Sunken Temple’s Secret'): Water Resistance++ Seed",
       "Secret Quacheon 7 (via non-repeatable 'The Sunken Temple’s Secret'): Resist Blindness Seed"
+    ],
+    "puzzleSolution": [
+      {
+        "heading": "Quacheon 1 & 2 — Seagrass Gravity Walls & Charmchime #1",
+        "steps": [
+          "No Field Support Ability (no Zap!) is required in Sunken Temple — walk onto seagrass-covered walls to defy gravity.",
+          "Quacheon 1: Climb the right seagrass wall for Pick-Me-Up, cross the center gap to the west wall for Wobblestopper, then grab Lightning Marble ×3 in the northwest.",
+          "Quacheon 2: Climb the NW seagrass wall to the ledge for Charmchime #1, cross the wall to the obscured Phoenix Down ×2 chest, climb onto the roof for Lightning Marble ×4, then hand Charmchime #1 to the east Gimme Golem."
+        ]
+      },
+      {
+        "heading": "Quacheon 3 — Charmchime #2, Murkrift & Quacho Queen Watchpoint",
+        "warning": "UNSTACK Lann before landing the killing blow on Quacho Queen to earn 'Accursed Man-thing!' (refightable later by speaking to her as Reynn).",
+        "steps": [
+          "Climb the west wall for Pick-Me-Up ×2, scale the north seagrass wall to the roof (Lightning Marble ×2), and cross the small bridge to the east roof for Charmchime #2.",
+          "Optional Lv. 45 Mindflayer / Squidraken Murkrift (right side): Save ahead first; cast Reflect or use Besaid’s Star Curtains to bounce spells back for Prismtunities (heal with Potions while Reflected).",
+          "Hand Charmchime #2 to the north Gimme Golem, save, and defeat Quacho Queen with Thunder (finish with unstacked Lann!)."
+        ]
+      },
+      {
+        "heading": "Quacheon 5–7 — Tonberry King & Secret Quacheon 7",
+        "warning": "Intervention Quest #27 ('The Sunken Temple’s Secret') is NON-REPEATABLE — loot all 3 Secret Quacheon 7 chests immediately once the door opens!",
+        "steps": [
+          "Return to Quacheon 3 after Quacho Queen opens the giant clamshell, descend the linear Quacheon 5–6 tunnel (Elixir side chest), and save.",
+          "Tonberry King: Weak to Thunder; 100 Dark Resistance completely nullifies Everyone’s Grudge (or burst Tonberry King down before killing his underlings). Grab Holy Torch ×2 before leaving.",
+          "Secret Quacheon 7 (Chapter 21): Clear Intervention #27 to unseal the far door permanently and loot Curaga Mirajewel, Water Resistance++ Seed, and Resist Blindness Seed."
+        ]
+      }
     ],
     "notoriousChests": "WATCHPOINT: 3 of the 14 chests sit inside Secret Quacheon 7, unlocked ONLY by clearing non-repeatable Intervention Quest #27 'The Sunken Temple’s Secret'. Open all 3 chests immediately!",
     "revisitNote": "Revisit Quacheon 7 during or after Intervention #27.",
@@ -1950,7 +2189,41 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "6F (across bridge, down to Flutter point): Lightning Spellstone",
       "6F (across bridge, down to Flutter point): Ice Spellstone"
     ],
-    "notoriousChests": "Defeat every Kuza Kit and Kuza Beast across the tower to collect the 4 Clearcrysts for the Ground Floor Secret Basement Gimme Golem.",
+    "puzzleSolution": [
+      {
+        "heading": "1F & 2F — First Green Crystals & Clearcryst 1/4",
+        "steps": [
+          "Bring Flutter and Smash (Mythril Giant also helps on the 5F Earth switch).",
+          "1F: Climb center stairs → cross south bridge → Flutter west (X-Potion) → take the east Green Crystal to 1F Level 4 SW → Smash east (Hi-Ether ×3) → center stairs to 2F.",
+          "2F: Defeat the optional Kuza Beast blocking south for Clearcryst 1/4 and Phoenix Pinion ×3 (avoid spells due to Heavy Magic Counter; use physical Earth/Dark hits). Climb up, Flutter SE to the warp crystal (Remedy+ on bridge), then backtrack to the Green Crystal to reach 3F."
+        ]
+      },
+      {
+        "heading": "3F & 4F — Blue/Orange/Red Crystals & Clearcryst 2/4",
+        "steps": [
+          "3F: Use the Save Crystal and activate the Blue Crystal (1F shortcut). Solve the south Puzzle Switch (9 Wt / 75 Wind — e.g., Wind Toad + Sylph / Valefor) to activate the crystal to the SE platform → take the Orange Crystal east (Mega Phoenix) → warp back → spiral stairs → Flutter → Wobblestopper ×3 → center stairs to 4F.",
+          "4F: Cross bridge (Remedy ×3) → activate the east Blue Crystal → defeat the optional NE Kuza Beast for Clearcryst 2/4 (IGNORE the green crystal beside it — it goes nowhere useful!).",
+          "Take the east Red Crystal to 4F upper → Smash for Elixir → wrap around to the central stairs up to 5F."
+        ]
+      },
+      {
+        "heading": "5F–7F — Earth Switch, Clearcryst 3/4 & Summit Portals",
+        "steps": [
+          "5F: Cross south bridge → Flutter SW for Lightning Spellstone and Ice Spellstone → climb SE stairs to the Puzzle Switch (10 Wt / 75 Earth — e.g., Mythril Giant + Mini Golem).",
+          "Take the activated crystal to the south platform and defeat the mandatory Kuza Kits on the bridge for Clearcryst 3/4 → climb 6F stairs to 7F.",
+          "7F: Save and activate the Red Crystal (1F shortcut). Left Warp Crystal = Chamber of Wind & Earth (Tiamat & Asterius); Right Warp Crystal = Chamber of Fire & Water (Buer & Kraken)."
+        ]
+      },
+      {
+        "heading": "Ground Floor Secret Basement — Clearcryst 4/4 & Titan",
+        "steps": [
+          "Warp back to 1F and descend the central stairwell. Defeat the Kuza Beasts guarding the stairs for Clearcryst 4/4.",
+          "Hand 1 Clearcryst to each of the 4 Gimme Golems lining the descent and step into the bottom Orange Crystal to enter Secret Respite.",
+          "Titan: Extremely high HP/Defense — land critical hits (Cross Slash via Kuza Beast or Helldiver) to trigger Prismtunity and imprism it directly; bring a floating L Mirage to evade Gaia’s Wrath."
+        ]
+      }
+    ],
+    "notoriousChests": "Defeat all 4 fixed Kuza Beast / Kuza Kit groups (2F, 4F NE, 5F bridge, 1F descending stairs) for the 4 Clearcrysts to appease the 4 Gimme Golems guarding Secret Respite (Titan); ignore the dead-end Green Crystal on 4F.",
     "revisitNote": "Always accessible via Warp Crystals.",
     "tags": [
       "base"
@@ -1972,7 +2245,41 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Final Ascent (up right side of first link and around): Remedy+",
       "Final Ascent (short distance south of teleporter exit): Elixir"
     ],
-    "notoriousChests": "Check behind teleport barriers on Ascent 2/4/6; take the southern teleporter in Ascent 5 for Secret Ascent (Paleberry King).",
+    "puzzleSolution": [
+      {
+        "heading": "Ascent 1 & 2 — First Touch Pads & Chest 1/5",
+        "steps": [
+          "Ascent 1: Run straight up to the exit pad.",
+          "Ascent 2: Circle left around link 1, then right to open Chest 1/5 (Mega-Potion).",
+          "Continue up past the Minotaur Stack tutorial, step on the front Touch Pad, then on link 2 go RIGHT and straight up (wrapping all the way around triggers an ambush pad!)."
+        ]
+      },
+      {
+        "heading": "Exterior 1 & Ascent 3/4 — Avoiding the Left Ambush Pad",
+        "steps": [
+          "Exterior 1: Run straight up to the Touch Pad.",
+          "Ascent 3/4: Take the left side of link 1 to the Touch Pad (crosses the barrier), then wrap left to loot Chest 2/5 (Mega Phoenix).",
+          "Take link 2 straight up. On link 3, go RIGHT to the exit Touch Pad (the left Touch Pad triggers an ambush loop!)."
+        ]
+      },
+      {
+        "heading": "Exterior 2 (Ascent 5) — Secret Ascent (Paleberry King)",
+        "steps": [
+          "Go SOUTH / DOWN first to the lower Touch Pad to reach Secret Ascent.",
+          "Step on the bottom pad to trigger Paleberry King (~1,100,250 EXP! Weak to Fire/Dark; land a critical hit to trigger Prismtunity).",
+          "Back on Exterior 2, skip the first upper pad and take the SECOND upper pad to enter Final Ascent."
+        ]
+      },
+      {
+        "heading": "Final Ascent — Chests 3–5/5 to The Ends of Grymoire",
+        "steps": [
+          "Step on the entry pad to reach Chest 3/5 (Mega-Ether), then take the next pad.",
+          "On link 1, circle right and around for Chest 4/5 (Remedy+).",
+          "On link 2, take the left side to the Touch Pad, dip slightly south for Chest 5/5 (Elixir), then move back up and take the left Touch Pad to the final exit pad."
+        ]
+      }
+    ],
+    "notoriousChests": "Follow the non-ambush Touch Pads (Ascent 2 link 2 right; Ascent 3/4 link 3 right); drop south on Exterior 2 (Ascent 5) for Secret Ascent (Paleberry King, ~1.1M EXP) and skip the first upper pad to enter Final Ascent.",
     "revisitNote": "Always accessible via Agarthir Cathedral.",
     "tags": [
       "base"
@@ -2016,7 +2323,37 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Ordeal 8 (11/12 — behind 11 Wt / 125 Ice switch, lower tier): Remedy+ ×2",
       "Ordeal 8 (12/12 — behind 11 Wt / 125 Ice switch, lower tier): Mega Phoenix ×2"
     ],
-    "notoriousChests": "Largest chest cluster in the game (27 chests, 12 in Ordeal 8 alone). Defeat all 5 Auto-Reflect Carbuncles with physical hits and bring an 11 Wt / 125 Ice stack for Ordeal 8’s lower 3 chests.",
+    "puzzleSolution": [
+      {
+        "heading": "Mapless Navigation Rules & All 3 Warp Crystals",
+        "steps": [
+          "Orientation Rule 1: After every random battle, your party leader still faces their EXACT pre-battle direction — wait a beat before touching the stick so you never backtrack.",
+          "Orientation Rule 2: Transparent pipes with flowing crystal souls ALWAYS point forward toward the next exit.",
+          "3 Warp Crystals (each links back to Castle Exnine’s entrance): Ordeal 4 (Save + Warp Crystal), Ordeal 7 (Save + Warp Crystal — prep your 11 Wt / 125 Ice stack or bring a Seraphone here!), and Ordeal 10 (Warp Crystal ONLY — no Save Crystal in Ordeal 10; warp out to save before the final Carbuncle & boss chamber!)."
+        ]
+      },
+      {
+        "heading": "All 5 Carbuncle Illusions (Auto-Reflect — Physical Attacks Only!)",
+        "steps": [
+          "Every Carbuncle carries permanent Auto-Reflect (weak to Dark physical hits like Eclipse Bite; do not cast spells!) and drops Arma Gems while revealing hidden structures:",
+          "1. Ordeal 4 (climb block above Warp Crystal): Reveals the western path; walk behind its perch first for Chest #10 (Mega Phoenix).",
+          "2. Ordeal 7 (from Save Crystal climb left structure → SW pipe → NE pinnacle): Reveals the NW path to Chests #14–#15 (Hi-Potion ×9 & Megalixir).",
+          "3. Ordeal 8 (from Chest #22 X-Potion, descend the western side of the wall 3 levels): Reveals western structures + Chest #23 (Megalixir ×3).",
+          "4. Ordeal 10 (first Carbuncle straight ahead): Reveals the 3rd Warp Crystal back to entrance.",
+          "5. Ordeal 10 (elite ~9,500 HP, north past Warp Crystal): Drops Carbuncle Memento and unseals the pinnacle door to Ordeal 11 (Boss Chamber, 0 chests)."
+        ]
+      },
+      {
+        "heading": "Ordeal 8 — All 12 Chests (#16–#27) & 11 Wt / 125 Ice Switch",
+        "steps": [
+          "Enter from the south: north block (Hi-Ether ×6) → east dead end (Phoenix Pinion ×2) → climb center NE platforms (Shell Stone ×3 & Remedy ×2) → climb NW structure (Turbo Ether ×2) → continue north (X-Potion) and NE (Mega-Ether).",
+          "Return to the X-Potion chest, descend the WEST side of the wall to defeat Carbuncle #3 and loot Megalixir ×3, then climb back up to the X-Potion chest.",
+          "Go west across the pipe (Haste Stone ×2) to the Puzzle Switch (11 Wt / 125 Ice — e.g., Bablizz + Squidraken / Paleberry / Shiva★). Activating it reveals a central south drop 4 levels down to Chests #25–#27 (Mega-Potion ×2, Remedy+ ×2, Mega Phoenix ×2).",
+          "Climb back up and follow the soul-filled pipe north into linear Ordeal 9."
+        ]
+      }
+    ],
+    "notoriousChests": "Largest chest cluster in the game (27 chests, 12 in Ordeal 8 alone; Ordeal 11 is the boss chamber with 0 chests). Defeat all 5 Auto-Reflect Carbuncles with physical hits and bring an 11 Wt / 125 Ice stack for Ordeal 8’s lower 3 chests.",
     "revisitNote": "Accessible anytime via Ends of Grymoire (Secret Ordeal opens post-True Ending).",
     "tags": [
       "base"
@@ -2599,10 +2936,10 @@ export const SECRET_AREAS: SecretAreaEntry[] = [
     "number": 12,
     "dungeon": "Big Bridge",
     "secretAreaName": "Secret Tower (Left Tower in Segment 4)",
-    "unlockMethod": "Defeat every standing Mythril Giant across Segments 3 and 4 to unseal the left tower door.",
-    "requiredSupportOrSwitch": "Defeat all Segment 3 & 4 Mythril Giants",
-    "notableRewards": "Iron Giant XL encounter/Memento + 1 chest (Stealth Mirajewel)",
-    "chestCount": 1,
+    "unlockMethod": "Defeat every standing Mythril Giant across Segments 3 and 4 so Iron Giant crashes down left of Segment 4’s Save Crystal.",
+    "requiredSupportOrSwitch": "Defeat all standing Segment 3 & 4 Mythril Giants",
+    "notableRewards": "Iron Giant XL encounter/Memento (cast Protect/Shell/Haste or use Protect/Shell Stones for Prismtunity; note Stealth Mirajewel is at the bottom of Segment 2’s west path)",
+    "chestCount": 0,
     "tags": [
       "base"
     ]
@@ -2638,11 +2975,11 @@ export const SECRET_AREAS: SecretAreaEntry[] = [
     "id": "sec-15",
     "number": 15,
     "dungeon": "The Crystal Tower",
-    "secretAreaName": "Ground Floor Secret Basement",
-    "unlockMethod": "Defeat every Kuza Kit and Kuza Beast in the tower for Gimme Golem keys, then take the Ground Floor stairs down.",
-    "requiredSupportOrSwitch": "All Crystal Tower Gimme Golem keys",
-    "notableRewards": "High-tier treasure chest + rare Mirage encounters",
-    "chestCount": 1,
+    "secretAreaName": "Ground Floor Secret Basement (Secret Respite)",
+    "unlockMethod": "Collect all 4 Clearcrysts from fixed Kuza Beast / Kuza Kit encounters (2F optional, 4F NE optional, 5F mandatory bridge, 1F descending stairs), appease all 4 Gimme Golems on the Ground Floor stairwell, and ride the Orange Crystal.",
+    "requiredSupportOrSwitch": "4 Clearcrysts (4 Gimme Golems)",
+    "notableRewards": "Titan encounter/Memento (land a critical hit with Cross Slash / Helldiver for Prismtunity; bring a floating L Mirage to evade Gaia’s Wrath)",
+    "chestCount": 0,
     "tags": [
       "base"
     ]
@@ -2685,8 +3022,9 @@ export const PUZZLE_SWITCHES: PuzzleSwitchEntry[] = [
     "minWeight": 5,
     "element": "Earth",
     "minResistance": 50,
-    "unlocks": "Opens early Cavern 3 chest ledge.",
-    "recommendedMirages": "Copper Gnome + Mini Golem + Jiant twin",
+    "unlocks": "Mandatory bridge to Cavern 3’s central platform.",
+    "recommendedMirages": "Single Copper Gnome (M) alone meets both Wt 5 and Earth 50",
+    "routeNote": "Follow the southern path from the Cavern 3 entrance directly to this switch.",
     "tags": [
       "base"
     ]
@@ -2699,8 +3037,9 @@ export const PUZZLE_SWITCHES: PuzzleSwitchEntry[] = [
     "minWeight": 5,
     "element": "Earth",
     "minResistance": 75,
-    "unlocks": "Opens deeper Cavern 3 shortcut & chest.",
-    "recommendedMirages": "Copper Gnome + Mini Golem / Mandragora",
+    "unlocks": "Raises the north bridge to Phoenix Down and Earth Hammer (for Cornelia Miniventure #1).",
+    "recommendedMirages": "Copper Gnome + Chocochick or Mini Golem",
+    "routeNote": "Cross Switch 1’s bridge to the central platform, then head east.",
     "tags": [
       "base"
     ]
@@ -2713,8 +3052,9 @@ export const PUZZLE_SWITCHES: PuzzleSwitchEntry[] = [
     "minWeight": 11,
     "element": "Earth",
     "minResistance": 100,
-    "unlocks": "Raises ice bridge to Secret Slip (Holy Dragon + 1 chest).",
-    "recommendedMirages": "Copper Gnome / Lead Gnome + Mythril Giant + Earth Resistance Seed",
+    "unlocks": "Permanently shifts Slip 3 to Form 2 (irreversible!) and unlocks the Elixir chest + NE Secret Slip (Holy Dragon).",
+    "recommendedMirages": "Copper Gnome + Mandragora + any L Mirage (0+ Earth Res); Smash required (Mythril Giant / Sky Dragon)",
+    "routeNote": "From Slip 3’s upper Save Crystal platform, slide Down → Left → Down → Left → Down → Left, climb up, and Smash the boulder.",
     "tags": [
       "base"
     ]
@@ -2797,8 +3137,9 @@ export const PUZZLE_SWITCHES: PuzzleSwitchEntry[] = [
     "minWeight": 14,
     "element": "Water",
     "minResistance": 25,
-    "unlocks": "Unlocks Secret Fen (Flan Princess, Malboro Menace & 1 chest).",
-    "recommendedMirages": "Mega Sharqual / Adamantoise + Water Toad + Jiant twin",
+    "unlocks": "Unlocks Secret Fen (Flan Princess & Malboro Menace; return Lv. 40–45).",
+    "recommendedMirages": "Mega Sharqual / Adamantoise + Water Toad + Jiant twin (sort Prism Case by weight)",
+    "routeNote": "Immediately west of Fen 2’s Save Crystal beside the Remedy chest.",
     "tags": [
       "base"
     ]
@@ -2811,8 +3152,9 @@ export const PUZZLE_SWITCHES: PuzzleSwitchEntry[] = [
     "minWeight": 11,
     "element": "Thunder",
     "minResistance": 100,
-    "unlocks": "Opens Secret Necropolis (5 Murkrifts + 2 chests).",
-    "recommendedMirages": "Zapt + Zaphr / Right Claw + Jiant twin",
+    "unlocks": "Opens Secret Necropolis (4 outer Murkrifts → 5th Nightmare Murkrift + 2 chests).",
+    "recommendedMirages": "Zapt + Zaphr / Right Claw / Kuza Kit / Magic Jar + Jiant twin",
+    "routeNote": "Southeast corner of Necropolis 5 past the Save Crystal.",
     "tags": [
       "base"
     ]
@@ -2825,8 +3167,9 @@ export const PUZZLE_SWITCHES: PuzzleSwitchEntry[] = [
     "minWeight": 9,
     "element": "Wind",
     "minResistance": 75,
-    "unlocks": "Unlocks 3F shortcut and treasure chest.",
-    "recommendedMirages": "Sylph / Wind Toad + Valefor / Ahriman",
+    "unlocks": "Activates the nearby warp crystal to the SE platform, Orange Crystal (Mega Phoenix), and 4F ascent.",
+    "recommendedMirages": "Wind Toad (2F) + Sylph / Valefor / Ahriman",
+    "routeNote": "Directly south of the 3F Save Crystal & Blue Warp Crystal shortcut.",
     "tags": [
       "base"
     ]
@@ -2839,8 +3182,9 @@ export const PUZZLE_SWITCHES: PuzzleSwitchEntry[] = [
     "minWeight": 10,
     "element": "Earth",
     "minResistance": 75,
-    "unlocks": "Unlocks 5F upper chest and ascent.",
-    "recommendedMirages": "Mini Golem + Titan / Sand Worm",
+    "unlocks": "Activates the warp crystal to the south platform (mandatory Kuza Kits for Clearcryst 3/4) and 6F–7F stairs.",
+    "recommendedMirages": "Mythril Giant (5F, 50 Earth) + Mini Golem / Copper Gnome / Sand Worm",
+    "routeNote": "Up the small southeast stairs on 5F (after Fluttering SW for the two Spellstones).",
     "tags": [
       "base"
     ]
@@ -2853,8 +3197,9 @@ export const PUZZLE_SWITCHES: PuzzleSwitchEntry[] = [
     "minWeight": 11,
     "element": "Ice",
     "minResistance": 125,
-    "unlocks": "Unlocks lower Ordeal 8 path to Chests #25, #26 & #27.",
-    "recommendedMirages": "Bablizz + Mishiva / Paleberry + Shiva★",
+    "unlocks": "Reveals central drop 4 levels down to Chests #25–#27 (Mega-Potion ×2, Remedy+ ×2, Mega Phoenix ×2).",
+    "recommendedMirages": "Bablizz + Squidraken / Paleberry / Shiva★ (swap at Ordeal 7 Save Crystal or via Seraphone)",
+    "routeNote": "From Ordeal 8’s X-Potion chest (#22), cross west over the pipe past Haste Stone ×2 (#24) to the western end.",
     "tags": [
       "base"
     ]
