@@ -6436,7 +6436,7 @@ export const MIRAGE_MANUAL: MirageEntry[] = [
       "Spark Dragon"
     ],
     "supportAbilities": [
-      "Sizzle"
+      "Smash"
     ],
     "weaknesses": "Ice, Water, Confuse, Sleep",
     "drops": [

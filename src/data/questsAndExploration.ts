@@ -1717,7 +1717,7 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
         "steps": [
           "In Cauldron 2, a wall of flame blocks the east road and Rydia flees north — follow her into Cauldron 3.",
           "Cauldron 3 North: Smash the boulder north of the entrance for the Treasure Trove platform, then circle down underneath it for Hi-Potion ×2.",
-          "Secret Cauldron (West Fork — 0 trophy chests): Chill the western molten bridge, defeat the Lv. 30 Memecoleous ×3 Murkrift (Poison Prismtunity; Water/Wind weak; watch Doom), and activate Switch 3 (12 Wt / 150 Fire — e.g. Red Dragon + Bomb/Cockatrice + Fritt) to reach Phoenix (use an X-Potion or Elixir on Phoenix for Prismtunity)."
+          "Secret Cauldron (West Fork — 0 trophy chests): Chill the western molten bridge, defeat the Lv. 30 Memecoleous ×3 Murkrift (Poison Prismtunity; Water/Wind weak; watch Doom), and activate Switch 3 (12 Wt / 150 Fire — e.g. Red Dragon 6 Wt + Bomb 4 Wt + Fritt 2 Wt = 12 Wt, or Red Dragon + Cockatrice 3 Wt + Flammantoise 3 Wt = 12 Wt) to reach Phoenix (use an X-Potion or Elixir on Phoenix for Prismtunity)."
         ]
       },
       {
@@ -3184,7 +3184,7 @@ export const PUZZLE_SWITCHES: PuzzleSwitchEntry[] = [
     "element": "Fire",
     "minResistance": 150,
     "unlocks": "Unlocks Secret Cauldron (Phoenix encounter; 0 trophy chests) past the Memecoleous Murkrift.",
-    "recommendedMirages": "Red Dragon (100 Fire) + Bomb or Cockatrice (50 Fire) + any non-negative Fire S Mirage (e.g. Fritt)",
+    "recommendedMirages": "Red Dragon (6 Wt, 100 Fire) + Bomb (4 Wt, 50 Fire) + Fritt (2 Wt, 100 Fire) = 12 Wt / 250 Fire (or Red Dragon + Cockatrice 3 Wt + Flammantoise 3 Wt = 12 Wt / 225 Fire)",
     "routeNote": "West fork of Cauldron 3: Chill the molten bridge, defeat the Lv. 30 Memecoleous ×3 Murkrift, then step onto this switch.",
     "tags": [
       "base"

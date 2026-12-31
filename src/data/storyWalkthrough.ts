@@ -294,7 +294,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
           kind: 'pickup',
           badge: 'Ice Slides',
           details:
-            'Slip 1 (from N): Potion ×3 Sizzle = D→L→U→R; Blizzard Seed = L→D→L→D→R→D; Exit = U→R→D→R→U→R. Slip 2 (from S): First pass = U→R→U→R→D; Defense+ Sizzle = D→L (then R→U); loop for Squishsparkly → Gimme Golem → N entry; Exit = D→L→D→R→D. Slip 3 Form 1 (from S): Fast exit to Save Crystal = L→U→L→D→R→U→R→U→R→U; Save Crystal to Switch = D→L→D→L→D→L (Smash + 11 Wt / 100 Earth). Slip 3 Form 2: Center to bottom = D→L→D→R; bottom to Elixir Sizzle = U→R→U→R→U; Elixir to Slip 4 = L→U→R→U; center to NW Secret Slip = D→L→U→L→U→R→U→L→U→R→U→R→U→R→U→L→D→L.',
+            'Slip 1 (from N): Potion ×3 Sizzle = R→D→L→U→R (or D→L→U→R once on the top tile); Blizzard Seed = L→D→L→D→R→D; Exit = U→R→D→R→U→R. Slip 2 (from S): First pass = U→R→U→R→D; Defense+ Sizzle = D→L (then R→U); exit right to loot Squishsparkly & hand it to the Gimme Golem (returns you to N entry); Exit = D→L→D→R→D. Slip 3 Form 1 (from S): Fast exit to Save Crystal = L→U→L→D→R→U→R→U→R→U; Save Crystal to Switch = D→L→D→L→D→L (Smash + 11 Wt / 100 Earth). Slip 3 Form 2: Center to bottom = D→L→D→R; bottom to Elixir Sizzle = U→R→U→R→U; Elixir to Slip 4 = L→U→R→U; center to NW Secret Slip = D→L→U→L→U→R→U→L→U→R→U→R→U→R→U→L→D→L.',
         },
       ],
       tactics: [
@@ -473,7 +473,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
           kind: 'pickup',
           badge: 'Room Route',
           details:
-            'Cauldron 1 (3): Spiral under the central platform (Agility+ Seed) → west path to Switch 1 (4 Wt / 50 Fire) → Switch 2 (5 Wt / 50 Fire) → NW chest (Jaggejaw) → give to east Gimme Golem → Chill north lava bridge (Hi-Ether ×2). Cauldron 2 → Cauldron 3 (3): Follow Rydia north; Smash north platform for Treasure Trove & drop below (Hi-Potion ×2). West fork: Chill lava → defeat Lv. 30 Memecoleous ×3 Murkrift → Switch 3 (12 Wt / 150 Fire, e.g. Red Dragon + Bomb/Cockatrice + Fritt) → Secret Cauldron (Phoenix; X-Potion/Elixir Prismtunity, 0 chests). East platform: Smash south (Bomb Fragment ×4) & east (Phoenix Pinion), then NE to rescue Rydia (Bomb ×6). Cauldron 2 Return (1) → Cauldron 4 (1): Past doused flames, spiral down for Phoenix Down, then loot Hi-Potion NE of Cauldron 4’s Save Crystal before King Bomb.',
+            'Cauldron 1 (3): Spiral under the central platform (Agility+ Seed) → west path to Switch 1 (4 Wt / 50 Fire) → Switch 2 (5 Wt / 50 Fire) → NW chest (Jaggejaw) → give to east Gimme Golem → Chill north lava bridge (Hi-Ether ×2). Cauldron 2 → Cauldron 3 (3): Follow Rydia north; Smash north platform for Treasure Trove & drop below (Hi-Potion ×2). West fork: Chill lava → defeat Lv. 30 Memecoleous ×3 Murkrift → Switch 3 (12 Wt / 150 Fire, e.g. Red Dragon 6 Wt + Bomb 4 Wt + Fritt 2 Wt, or Red Dragon + Cockatrice 3 Wt + Flammantoise 3 Wt) → Secret Cauldron (Phoenix; X-Potion/Elixir Prismtunity, 0 chests). East platform: Smash south (Bomb Fragment ×4) & east (Phoenix Pinion), then NE to rescue Rydia (Bomb ×6). Cauldron 2 Return (1) → Cauldron 4 (1): Past doused flames, spiral down for Phoenix Down, then loot Hi-Potion NE of Cauldron 4’s Save Crystal before King Bomb.',
         },
       ],
       bossQuickCards: [
@@ -1331,7 +1331,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       tactics: [
         'Pre-Gauntlet Loadout: Slot Resist Confusion + Banishra on Lann (counters Segwarides’s Disaster), Ice Resistance + Dark attacks on Reynn (for Plumed Knight/Pellinore), plus Libra, Reflect, Dispel, X-Potions, Mega-Ethers, Yuna’s Sending Medal, and XL Behemonster + Bahamut★.',
         'In Exnine Bahamut’s countdown phase (Champions disabled), cast Libra or track its last element and slam any other element at −200 weakness — or unleash Behemonster Revenge Blast before Megaflare Cannon.',
-        'Save your True Ending clear file — EX Dungeons A/B/C, Castle Exnine Secret Ordeal, and all Maxima postgame steps (vol5-03–07) now open!',
+        'Save your True Ending clear file — EX Dungeons A/B/C, Castle Exnine Secret Ordeal, and the Maxima postgame chain (vol5-03–06, unlocking vol5-07 once Garland, The Immortal Dark Dragon, and Nine Bean Coffee are cleared) now open!',
       ],
       linkedAchievementIds: ['ach-03'],
       tags: ['base', 'postgame'],
