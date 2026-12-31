@@ -1585,29 +1585,53 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "chestCount": 16,
     "mimicCount": 0,
     "supportRequired": [
-      "Flutter",
-      "Smash"
+      "Flutter"
     ],
-    "subAreaBreakdown": "Scar 1: 4 · Scar 2: 5 · Scar 3 & Secret Scar: 3 · Scar 4: 3 · Scar 5: 1",
+    "subAreaBreakdown": "Scar 1: 3 · Scar 2: 5 · Scar 3: 6 · Secret Scar: 1 · Scar 4: 1 · Scar 5: 0 (exit to Babil Region)",
     "chestItems": [
       "Scar 1 (left at entrance fork): Frigicite ×5",
-      "Scar 1 (inside dragon nest): Hi-Potion ×3",
-      "Scar 1 (Flutter across gap, descend below): Phoenix Down ×2",
-      "Scar 1 (guarded by Red Dragons): Wobblestopper ×3",
-      "Scar 2 (shallow cave): Frigicite ×4",
-      "Scar 2 (leftmost Descend point, two levels down): Ether ×3",
-      "Scar 2 (right ledge): Remedy ×2",
-      "Scar 2 (Flutter point off main path): Cure Seed",
-      "Scar 2 (right Flutter point): Remedy",
-      "Scar 3 (side branch): Hi-Potion ×2",
-      "Scar 3 (upper winding path): Dragon Scale ×4",
-      "Secret Scar (guarded by Cerberus): Fluffiflower",
-      "Scar 4 (drop down one level): Wobblestopper ×2",
-      "Scar 4 (second Descend platform): Fire Resistance+ Seed",
-      "Scar 4 (other Descend point, two levels down): Phoenix Down",
-      "Scar 5 (early Flutter point along path): Hi-Potion"
+      "Scar 1 (east dragon nest alcove): Hi-Potion ×3",
+      "Scar 1 (west Flutter ledge, descend to middle ledge): Phoenix Down ×2",
+      "Scar 2 (north Flutter nest past Red Dragons): Wobblestopper ×3",
+      "Scar 2 (east path, north shallow cave): Frigicite ×4",
+      "Scar 2 (layered cliffs — leftmost Descend point, two levels down): Ether ×3",
+      "Scar 2 (layered cliffs — right Descend point, one level down): Remedy ×2",
+      "Scar 2 (SE Flutter point before exit): Cure Seed",
+      "Scar 3 (1st west Flutter branch south of Gimme Golem): Remedy",
+      "Scar 3 (2nd west Flutter branch along south path): Hi-Potion ×2",
+      "Scar 3 (east upper loop around Red Dragon nest): Dragon Scale ×4",
+      "Secret Scar (behind Cerberus): Fluffiflower",
+      "Scar 3 (NE layered cliffs past Gimme Golem — drop left ledge): Wobblestopper ×2",
+      "Scar 3 (NE layered cliffs — drop right side behind previous chest): Phoenix Down",
+      "Scar 3 (NE layered cliffs — drop left side of middle ledge): Fire Resistance+ Seed",
+      "Scar 4 (early right Flutter point before Save Crystal): Hi-Potion"
     ],
-    "notoriousChests": "Use Flutter across wind gaps and Smash on rockfalls; Secret Scar houses Cerberus and the Fluffiflower chest.",
+    "puzzleSolution": [
+      {
+        "heading": "Scar 1 & Scar 2 — Flutter Points & Layered Cliffs (8 Chests)",
+        "steps": [
+          "Bring a Mirage with Flutter (Floating Eye or Moogle); no Smash is needed in The Dragon Scars.",
+          "Scar 1 (3 chests): Take the first left fork for Frigicite ×5, then head east, drop down, and climb north to the nest alcove for Hi-Potion ×3. Go west across the Flutter point and drop down SE to the middle ledge for Phoenix Down ×2, then exit east.",
+          "Scar 2 (5 chests): Take the north Flutter point and defeat the Red Dragons (Critical Hit Prismtunity) for Wobblestopper ×3. Return and head east into the shallow north cave (Frigicite ×4), then sweep the layered cliffs: leftmost drop ×2 = Ether ×3, right drop ×1 = Remedy ×2 (use the east ramp to climb back if missed). Take the SE Flutter point for Cure Seed before exiting to Scar 3."
+        ]
+      },
+      {
+        "heading": "Scar 3 & Secret Scar — Cerberus & Fluffiflower (4 Chests)",
+        "steps": [
+          "Pass the blocking Gimme Golem (wants Fluffiflower) and head south, taking both west Flutter branches for Remedy and Hi-Potion ×2 (defeating the central Red Dragon ×2 opens a Treasure Trove in their nest).",
+          "Take the east loop around the nest for Dragon Scale ×4, then drop down and head south through the Red Dragon ×3 blockade into the mandatory Secret Scar.",
+          "Secret Scar (1 chest): Imprism or defeat Cerberus (hit with Fire, Ice, and Thunder to trigger Prismtunity; Light magic deals heavy damage) for Cerberus Memento, then open the chest behind it for Fluffiflower."
+        ]
+      },
+      {
+        "heading": "Scar 3 Gimme Golem Cliffs & Scar 4 — Mega Red Dragon (4 Chests)",
+        "steps": [
+          "Hand the Fluffiflower to Scar 3’s Gimme Golem to enter the NE layered cliffs (3 chests in one pass): drop left for Wobblestopper ×2 → drop right behind that chest for Phoenix Down → drop left again for Fire Resistance+ Seed. Climb back up and hug the left ledges all the way down to Scar 4.",
+          "Scar 4 (1 chest): Take the first right Flutter point for Hi-Potion, heal at the Save Crystal, and defeat Mega Red Dragon (Ice/Water weak; Solid Frigicites hit hard) before exiting through Scar 5 to Babil Region."
+        ]
+      }
+    ],
+    "notoriousChests": "Requires Flutter across wind gaps (no Smash needed); Secret Scar is mandatory along Scar 3’s southern fork and houses Cerberus + the Fluffiflower chest.",
     "revisitNote": "Always accessible via Gate.",
     "tags": [
       "base"
@@ -1667,19 +1691,46 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Chill",
       "Smash"
     ],
-    "subAreaBreakdown": "Cauldron 1: 3 (4 Wt/50 Fire & 5 Wt/50 Fire switches) · Cauldron 2: 3 · Cauldron 3: 2",
+    "subAreaBreakdown": "Cauldron 1: 3 (4 Wt/50 Fire & 5 Wt/50 Fire switches) · Cauldron 2: 1 (post-flame wall) · Cauldron 3: 3 · Secret Cauldron: 0 (Phoenix) · Cauldron 4: 1",
     "chestItems": [
-      "Cauldron 1 (down spiral path): Agility+ Seed",
-      "Cauldron 1 (across Puzzle Switch bridge): Jaggejaw",
-      "Cauldron 1 (upper ledge past Chill lava): Hi-Ether ×2",
-      "Cauldron 2 (lower circular path): Hi-Potion ×2",
-      "Cauldron 2 (lower path past Smash boulder): Bomb Fragment ×4",
-      "Cauldron 2 (lower-right Smash path): Phoenix Pinion",
-      "Cauldron 3 (lower circular path): Phoenix Down",
-      "Cauldron 3 (right of save point): Hi-Potion"
+      "Cauldron 1 (down spiral under second platform): Agility+ Seed",
+      "Cauldron 1 (NW platform past Switches 1 & 2): Jaggejaw",
+      "Cauldron 1 (north ledge past Chill lava bridge): Hi-Ether ×2",
+      "Cauldron 3 (lower spiral beneath north Smash platform): Hi-Potion ×2",
+      "Cauldron 3 (east hub, south Smash boulder branch): Bomb Fragment ×4",
+      "Cauldron 3 (east hub, east Smash boulder branch): Phoenix Pinion",
+      "Cauldron 2 (south platform past doused flame wall): Phoenix Down",
+      "Cauldron 4 (NE of Save Crystal before King Bomb): Hi-Potion"
     ],
-    "notoriousChests": "Defeat the 3× Memecoleous Murkrift in Cauldron 3, Chill the lava, and press the 12 Wt / 150 Fire switch to reach Secret Cauldron (Phoenix).",
-    "revisitNote": "Revisit with Chill + 150 Fire Resistance.",
+    "puzzleSolution": [
+      {
+        "heading": "Cauldron 1 — Twin Fire Switches & Jaggejaw (3 Chests)",
+        "steps": [
+          "Bring both Chill (Quachacho) and Smash (Mythril Giant / Red Dragon / Holy Dragon).",
+          "Descend the spiral to the second platform and follow the underside ramp down for Agility+ Seed.",
+          "Skip the east Gimme Golem (wants Jaggejaw) and take the west path to Switch 1 (4 Wt / 50 Fire) → cross the bridge to Switch 2 (5 Wt / 50 Fire) → cross NW for the Jaggejaw chest.",
+          "Appease the east Gimme Golem, Chill the northern molten bridge for Hi-Ether ×2, then exit east to Cauldron 2."
+        ]
+      },
+      {
+        "heading": "Cauldron 2 → Cauldron 3 & Secret Cauldron (Phoenix)",
+        "steps": [
+          "In Cauldron 2, a wall of flame blocks the east road and Rydia flees north — follow her into Cauldron 3.",
+          "Cauldron 3 North: Smash the boulder north of the entrance for the Treasure Trove platform, then circle down underneath it for Hi-Potion ×2.",
+          "Secret Cauldron (West Fork — 0 trophy chests): Chill the western molten bridge, defeat the Lv. 30 Memecoleous ×3 Murkrift (Poison Prismtunity; Water/Wind weak; watch Doom), and activate Switch 3 (12 Wt / 150 Fire — e.g. Red Dragon + Bomb/Cockatrice + Fritt) to reach Phoenix (use an X-Potion or Elixir on Phoenix for Prismtunity)."
+        ]
+      },
+      {
+        "heading": "Cauldron 3 Rydia Rescue → Cauldron 2 Return & Cauldron 4 (4 Chests)",
+        "steps": [
+          "Return to Cauldron 3’s entrance and head east to the 4-way hub: Smash south for Bomb Fragment ×4, Smash east for Phoenix Pinion, then take the NE path to defeat Bomb ×6 and reunite with Rydia.",
+          "Backtrack to Cauldron 2 — Rydia’s Mist Dragon extinguishes the flame wall. Cross east, descend the south platform spiral for Phoenix Down, and exit east into Cauldron 4.",
+          "Cauldron 4 (1 chest): Loot Hi-Potion NE of the Save Crystal, heal up (keep Fire resistance high for King Bomb’s final Explode), and defeat King Bomb with Water attacks."
+        ]
+      }
+    ],
+    "notoriousChests": "Cauldron 1 requires both Fire switches (4 Wt/50 Fire & 5 Wt/50 Fire) for Jaggejaw; in Cauldron 3, Chill the western lava, clear the Lv. 30 Memecoleous ×3 Murkrift, and press the 12 Wt / 150 Fire switch to reach Secret Cauldron (Phoenix, 0 trophy chests).",
+    "revisitNote": "Revisit with Chill, Smash, and 150 Fire Resistance.",
     "tags": [
       "base"
     ]
@@ -2864,11 +2915,11 @@ export const SECRET_AREAS: SecretAreaEntry[] = [
     "id": "sec-06",
     "number": 6,
     "dungeon": "The Dragon Scars",
-    "secretAreaName": "Secret Scar (Outer Cliff Route)",
-    "unlockMethod": "Follow the outer cliffside path off Scar 3 (visited naturally along the Chapter 10 route).",
-    "requiredSupportOrSwitch": "Flutter / Smash",
-    "notableRewards": "Cerberus XL encounter/Memento + 2 chests",
-    "chestCount": 2,
+    "secretAreaName": "Secret Scar (South Fork off Scar 3)",
+    "unlockMethod": "Defeat the Red Dragon ×3 blockade on Scar 3’s southern path (mandatory along the Chapter 10 route to obtain Fluffiflower).",
+    "requiredSupportOrSwitch": "None (defeat Red Dragon ×3 blockade)",
+    "notableRewards": "Cerberus XL encounter/Memento + 1 chest (Fluffiflower — required for Scar 3’s Gimme Golem)",
+    "chestCount": 1,
     "tags": [
       "base"
     ]
@@ -2878,10 +2929,10 @@ export const SECRET_AREAS: SecretAreaEntry[] = [
     "number": 7,
     "dungeon": "Valley Seven",
     "secretAreaName": "Secret Cauldron (West of Cauldron 3)",
-    "unlockMethod": "Defeat the 3× Memecoleous Murkrift at the western fork of Cauldron 3, Chill the lava, and trigger the switch.",
+    "unlockMethod": "Chill the western molten bridge in Cauldron 3, defeat the Lv. 30 Memecoleous ×3 Murkrift, and trigger the 12 Wt / 150 Fire switch.",
     "requiredSupportOrSwitch": "Chill + Puzzle Switch: Weight 12+ & Fire Resistance 150+",
-    "notableRewards": "Phoenix encounter + 1 chest",
-    "chestCount": 1,
+    "notableRewards": "Phoenix encounter/Memento (X-Potion or Elixir for Prismtunity; 0 trophy chests; WOFF Apocrypha V sparkle in Maxima NG+)",
+    "chestCount": 0,
     "tags": [
       "base"
     ]
@@ -3102,8 +3153,9 @@ export const PUZZLE_SWITCHES: PuzzleSwitchEntry[] = [
     "minWeight": 4,
     "element": "Fire",
     "minResistance": 50,
-    "unlocks": "Raises lava stepping stones in Cauldron 1.",
-    "recommendedMirages": "Fritt / Flammantoise + Copper Gnome",
+    "unlocks": "Raises the bridge to Cauldron 1’s second Fire Puzzle Switch.",
+    "recommendedMirages": "Fritt / Bomb / Flammantoise + Copper Gnome",
+    "routeNote": "Take the west path from Cauldron 1’s central platform (west of the blocking Gimme Golem).",
     "tags": [
       "base"
     ]
@@ -3116,8 +3168,9 @@ export const PUZZLE_SWITCHES: PuzzleSwitchEntry[] = [
     "minWeight": 5,
     "element": "Fire",
     "minResistance": 50,
-    "unlocks": "Opens Cauldron 1 treasure chest platform.",
+    "unlocks": "Raises the NW bridge to the Jaggejaw key-item chest (appeases Cauldron 1’s Gimme Golem).",
     "recommendedMirages": "Fritt / Bomb + Red Dragon",
+    "routeNote": "Immediately past Switch 1’s raised bridge on Cauldron 1’s western loop.",
     "tags": [
       "base"
     ]
@@ -3130,8 +3183,9 @@ export const PUZZLE_SWITCHES: PuzzleSwitchEntry[] = [
     "minWeight": 12,
     "element": "Fire",
     "minResistance": 150,
-    "unlocks": "Unlocks Secret Cauldron (Phoenix + 1 chest) past the Memecoleous Murkrift.",
-    "recommendedMirages": "Fritt + Bomb + Red Dragon / Ifrit★",
+    "unlocks": "Unlocks Secret Cauldron (Phoenix encounter; 0 trophy chests) past the Memecoleous Murkrift.",
+    "recommendedMirages": "Red Dragon (100 Fire) + Bomb or Cockatrice (50 Fire) + any non-negative Fire S Mirage (e.g. Fritt)",
+    "routeNote": "West fork of Cauldron 3: Chill the molten bridge, defeat the Lv. 30 Memecoleous ×3 Murkrift, then step onto this switch.",
     "tags": [
       "base"
     ]

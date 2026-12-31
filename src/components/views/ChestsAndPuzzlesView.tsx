@@ -205,8 +205,8 @@ export function ChestsAndPuzzlesView({
               Treasure Chests &amp; Puzzle Switches
             </h2>
             <p className="text-sm text-[var(--text-secondary)]">
-              All 253 trophy-counting chests across 38 areas (with inline step-by-step puzzle
-              routes for all 12 puzzle dungeons, Mimics &amp; Jiant town ledges) plus all 20 Weight
+              All 253 trophy-counting chests across 38 areas (with inline step-by-step routes for
+              all 14 route &amp; puzzle dungeons, Mimics &amp; Jiant town ledges) plus all 20 Weight
               &amp; Elemental Resistance switches.
             </p>
           </div>

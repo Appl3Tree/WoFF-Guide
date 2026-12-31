@@ -15,15 +15,22 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       kind: 'story',
       chestCount: 2,
       details:
-        'Awaken in Nine Wood Hills alongside Tama and Serafie, learn the difference between Lilikin (M) and Jiant (L) stacking, and step through the sylvan gate into Wellspring Woods. Imprism your first wild Chocochick and Mu using physical attacks, open both Wellspring Woods chests, and note the sleeping Lv. 26 Behemoth Murkrift tucked in the tutorial clearing to return to around Volume II.',
+        'Awaken in Nine Wood Hills alongside Tama and Serafie, learn Lilikin (M) and Jiant (L) stacking, and enter Wellspring Woods. Imprism the tutorial Chocochick with physical attacks, unlock Stroll on its Mirage Board to uncover the Lusterleaf in the bush southwest of the Gimme Golem, appease the Golem, and open BOTH forest chests BEFORE stepping into the scripted Behemoth Murkrift loss (left fork/alcove = Potion ×3; right clearing = Phoenix Down). After waking in Sylver Park to unlock Chocolatte Mart and Serafie (free Sylph Prismarium + Seraphone), return through Wellspring Woods past the Murkrift to Bridge Overlook — imprism Mu along the way and plan to return around Lv. 26 to clear the Behemoth Murkrift.',
       recoveryStatus: 'inventory-cap',
       recoveryLabel: 'Full-Bag Chest Rule · Zero Permanent Missables',
       tactics: [
+        'Forest Chest Route (Before Behemoth): After giving the Lusterleaf to the Gimme Golem, grab Potion ×3 on the left fork and Phoenix Down in the right clearing BEFORE triggering the scripted Behemoth Murkrift loss — then return at ~Lv. 26 (Reduce HP Prismtunity) to clear the Murkrift.',
         'Equip Libra as soon as you obtain the Libra Mirajewel in Nether Nebula or on Mu’s board so every enemy’s Prismtunity is visible.',
-        'The scripted Chapter 1 defeat against the Wellspring Woods Behemoth Murkrift unlocks Chocolatte Mart — return around Lv. 26+ to actually clear the Murkrift.',
-        'Keep every distinct Mirage family you imprism in your Prism Case; one member unlocks the whole family’s transfiguration line.',
+        'Talk to Serafie in Plaza 99 whenever you visit Nine Wood Hills (and ask what is on her head) for free items like Ethers and Movers, and keep at least one Mirage per family in your Prism Case.',
       ],
       fieldNotes: [
+        {
+          title: 'Wellspring Woods Route — Both Forest Chests & Lv. 26 Return',
+          kind: 'pickup',
+          badge: '2/2 Chests',
+          details:
+            'Imprism Chocochick → unlock Stroll → sniff out Lusterleaf in the bush southwest of the Gimme Golem → open Chest 1 (left fork: Potion ×3) and Chest 2 (right clearing: Phoenix Down) BEFORE walking north into the scripted Behemoth Murkrift defeat. Return around Lv. 26+ (Vol. II) to clear the Behemoth Murkrift.',
+        },
         {
           title: 'Scripted Behemoth Murkrift Loss Unlocks Chocolatte Mart',
           kind: 'rule',
@@ -113,6 +120,15 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       supportAbilities: ['Smash', 'Flutter'],
       details:
         'Delve through The Nether Nebula, imprism Copper Gnome, Mini Golem, Mandragora, and Floating Eye, grab the Cavern 1 Libra Mirajewel chest, and collect Cavern 2’s Sleekstone for the Gimme Golem. Solve both Cavern 3 Earth Puzzle Switches (5 Wt / 50 Earth with a single Copper Gnome; 5 Wt / 75 Earth with Copper Gnome + Chocochick or Mini Golem for Earth Hammer & Phoenix Down), claim your first starter Mirage (Fritt, Bablizz, or Zapt), and revisit Secret Cavern (south side branch in Cavern 4) once you have Smash and Flutter to imprism the remaining two starters and open the final three chests.',
+      fieldNotes: [
+        {
+          title: 'Cavern 1–4 Inline Chest & Switch Order (9 Chests)',
+          kind: 'pickup',
+          badge: 'Room Route',
+          details:
+            'Cavern 1 (1): Libra Mirajewel NE of the entrance (equip immediately). Cavern 2 (3): Climb two ramps north for Sleekstone → hand to Gimme Golem → sweep east/south upper cliff for Potion ×3 → drop to middle-ledge north cliff for Potion. Cavern 3 (2): Switch 1 south (5 Wt / 50 Earth: single Copper Gnome) → Switch 2 east (5 Wt / 75 Earth: Copper Gnome + Mini Golem/Chocochick) → north bridge for Phoenix Down & Earth Hammer. Cavern 4 → Secret Cavern (3): Save before the Threshold boss (Ramuh/Ifrit/Shiva); return later with Smash + Flutter to take the boulder-blocked south branch into Secret Cavern (Mega-Potion, Mega-Ether ×2, Mega Phoenix ×2 + wild Fritt/Bablizz/Zapt).',
+        },
+      ],
       tactics: [
         'A single Copper Gnome (M) alone satisfies Cavern 3 Switch 1 (5 Wt / 50 Earth); add Chocochick or Mini Golem on Switch 2 (5 Wt / 75 Earth) to grab the Earth Hammer for Cornelia Miniventure #1.',
         'You do not miss the two unchosen starters — wild Fritt, Bablizz, and Zapt all spawn in Secret Cavern (south side branch in Cavern 4) once you have Smash (Copper Gnome → Mythril Giant) and Flutter (Floating Eye).',
@@ -271,7 +287,14 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
           kind: 'rule',
           badge: 'Irreversible Shift',
           details:
-            'Smashing the boulder and activating Slip 3’s Puzzle Switch permanently collapses Slip 3 into Form 2. Nothing becomes unobtainable — Form 2 opens the Elixir Sizzle chest and Secret Slip (Holy Dragon ×2) — but follow the Form 2 slide directions in the Puzzle Route below afterward.',
+            'Smashing the boulder and activating Slip 3’s Puzzle Switch permanently collapses Slip 3 into Form 2. Nothing becomes unobtainable — Form 2 opens the Elixir Sizzle chest and Secret Slip (Holy Dragon ×2) — but follow the Form 2 slide directions below afterward.',
+        },
+        {
+          title: 'Icicle Ridge Cardinal Slide Sequences (Slips 1–3 Inline)',
+          kind: 'pickup',
+          badge: 'Ice Slides',
+          details:
+            'Slip 1 (from N): Potion ×3 Sizzle = D→L→U→R; Blizzard Seed = L→D→L→D→R→D; Exit = U→R→D→R→U→R. Slip 2 (from S): First pass = U→R→U→R→D; Defense+ Sizzle = D→L (then R→U); loop for Squishsparkly → Gimme Golem → N entry; Exit = D→L→D→R→D. Slip 3 Form 1 (from S): Fast exit to Save Crystal = L→U→L→D→R→U→R→U→R→U; Save Crystal to Switch = D→L→D→L→D→L (Smash + 11 Wt / 100 Earth). Slip 3 Form 2: Center to bottom = D→L→D→R; bottom to Elixir Sizzle = U→R→U→R→U; Elixir to Slip 4 = L→U→R→U; center to NW Secret Slip = D→L→U→L→U→R→U→L→U→R→U→R→U→R→U→L→D→L.',
         },
       ],
       tactics: [
@@ -378,9 +401,18 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       region: 'Babil Region',
       kind: 'boss',
       chestCount: 17,
-      supportAbilities: ['Flutter', 'Smash'],
+      supportAbilities: ['Flutter'],
       details:
-        'Scale The Dragon Scars (16 chests across Scars 1–3 and the outer Secret Scar hosting Cerberus), defeat Mega Red Dragon with Ice and Water attacks to claim the first Key of Prophecy, and step into Agarthir (open the Jiant town chest, accept “Needle for Speedle,” and grab Old Journalist Notes 3 right of the Gate in Maxima). Defeating Mega Red Dragon unlocks Tifa’s Medal and your first three Maxima Champion Jewels (Warrior of Light, Refia, Tifa) in the Girl’s Tearoom.',
+        'Scale The Dragon Scars with Flutter (16 chests exact: 3 in Scar 1, 5 in Scar 2, 6 in Scar 3, 1 in Secret Scar behind Cerberus, and 1 in Scar 4; Scar 5 is the exit path to Babil Region), defeat Mega Red Dragon with Ice and Water attacks to claim the first Key of Prophecy, and step into Agarthir (open the Jiant town chest, accept “Needle for Speedle,” and grab Old Journalist Notes 3 right of the Gate in Maxima). Defeating Mega Red Dragon unlocks Tifa’s Medal and your first three Maxima Champion Jewels (Warrior of Light, Refia, Tifa) in the Girl’s Tearoom.',
+      fieldNotes: [
+        {
+          title: 'Dragon Scars 1–4 & Secret Scar Route (16 Chests)',
+          kind: 'pickup',
+          badge: 'Room Route',
+          details:
+            'Scar 1 (3): Left fork (Frigicite ×5) → east nest (Hi-Potion ×3) → west Flutter ledge & drop (Phoenix Down ×2). Scar 2 (5): North Flutter nest past Red Dragons (Wobblestopper ×3) → east cave (Frigicite ×4) → layered cliffs left-drop ×2 (Ether ×3) & right-drop (Remedy ×2) → SE Flutter ledge (Cure Seed). Scar 3 → Secret Scar (7): Past Gimme Golem, take both west Flutter branches (Remedy, Hi-Potion ×2), loop east around the nest (Dragon Scale ×4), beat Red Dragon ×3 south into Secret Scar → imprism/defeat Cerberus (Fire+Ice+Thunder Prismtunity) & loot Fluffiflower → appease Gimme Golem → drop NE cliffs (Wobblestopper ×2, Phoenix Down, Fire Resistance+ Seed). Scar 4 (1): Early right Flutter ledge (Hi-Potion) before Mega Red Dragon.',
+        },
+      ],
       bossQuickCards: [
         {
           boss: 'Mega Red Dragon',
@@ -434,7 +466,16 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       chestCount: 9,
       supportAbilities: ['Chill', 'Smash'],
       details:
-        'In Nibelheim, switch to Jiant form for the town chest, pick up Miniventures #4–#5 (“The Birthday Present” & “Hot Hot Hunting”), and loot Old Journalist Notes 4 in the back alley between the inn and Honey Bee Inn (completing Firion’s 5 Notes once you grab Note #5 at the Coliseum!). Inside Valley Seven, clear both Cauldron 1 Fire switches, defeat King Bomb with Water attacks, clear the Cauldron 3 Memecoleous Murkrift, and use Chill + a 12 Wt / 150 Fire stack to unlock Secret Cauldron (Phoenix).',
+        'In Nibelheim, switch to Jiant form for the town chest, pick up Miniventures #4–#5 (“The Birthday Present” & “Hot Hot Hunting”), and loot Old Journalist Notes 4 in the back alley between the inn and Honey Bee Inn (completing Firion’s 5 Notes once you grab Note #5 at the Coliseum!). Inside Valley Seven (8 chests: Cauldron 1 = 3, Cauldron 2 = 1, Cauldron 3 = 3, Secret Cauldron = 0, Cauldron 4 = 1), solve both Cauldron 1 Fire switches for Jaggejaw, follow Rydia through Cauldron 2 into Cauldron 3 to clear the western Memecoleous Murkrift + 12 Wt / 150 Fire switch into Secret Cauldron (Phoenix), rescue Rydia on Cauldron 3’s east side to extinguish Cauldron 2’s flame wall, and defeat King Bomb in Cauldron 4 with Water attacks.',
+      fieldNotes: [
+        {
+          title: 'Valley Seven Cauldron 1 Switches & Secret Cauldron Route (8 Chests)',
+          kind: 'pickup',
+          badge: 'Room Route',
+          details:
+            'Cauldron 1 (3): Spiral under the central platform (Agility+ Seed) → west path to Switch 1 (4 Wt / 50 Fire) → Switch 2 (5 Wt / 50 Fire) → NW chest (Jaggejaw) → give to east Gimme Golem → Chill north lava bridge (Hi-Ether ×2). Cauldron 2 → Cauldron 3 (3): Follow Rydia north; Smash north platform for Treasure Trove & drop below (Hi-Potion ×2). West fork: Chill lava → defeat Lv. 30 Memecoleous ×3 Murkrift → Switch 3 (12 Wt / 150 Fire, e.g. Red Dragon + Bomb/Cockatrice + Fritt) → Secret Cauldron (Phoenix; X-Potion/Elixir Prismtunity, 0 chests). East platform: Smash south (Bomb Fragment ×4) & east (Phoenix Pinion), then NE to rescue Rydia (Bomb ×6). Cauldron 2 Return (1) → Cauldron 4 (1): Past doused flames, spiral down for Phoenix Down, then loot Hi-Potion NE of Cauldron 4’s Save Crystal before King Bomb.',
+        },
+      ],
       bossQuickCards: [
         {
           boss: 'King Bomb',
@@ -595,7 +636,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       chestCount: 17,
       supportAbilities: ['Zap', 'Flutter'],
       details:
-        'Examine the white cat at the foot of Figaro Castle in Maxima for Old Personal Posting 2 (2/5 for Y’shtola). Navigate Ophion 1–5 of the Underground Prison (17 chests total: 5 in Ophion 2, 5 in Ophion 3, 3 in Ophion 4, 2 in Ophion 5 at the start of Ch. 15, and 2 in Secret Ophion), stock supplies at the Ophion 1 Man in Rags Shop if needed, glide across Ophion 4’s eastern Flutter gap for Secret Ophion (Mist Dragon ×2 + 2 chests), and defeat Death Machine with Thunder and Water attacks to unlock Squall’s Medal and Jewel. After Chapter 14, revisit Phantom Sands Toil 6 to clear the Chrome Giant Murkrift.',
+        'Examine the white cat at the foot of Figaro Castle in Maxima for Old Personal Posting 2 (2/5 for Y’shtola). Navigate Ophion 1–5 of the Underground Prison (17 chests exact — sequential room partition 0 + 5 + 5 + 3 + 2 + 2: Ophion 1 = 0 [cell/shop], Ophion 2 = 5, Ophion 3 = 5, Ophion 4 = 3 [2 in Ch. 14 + 1 across the eastern Flutter gap in Ch. 15], Ophion 5 = 2 at the start of Ch. 15, and Secret Ophion = 2), stock supplies at the Ophion 1 Man in Rags Shop if needed, glide across Ophion 4’s eastern Flutter gap once Mirage powers return for Secret Ophion (Mist Dragon ×2 + 2 chests), and defeat Death Machine with Thunder and Water attacks to unlock Squall’s Medal and Jewel. After Chapter 14, revisit Phantom Sands Toil 6 to clear the Chrome Giant Murkrift.',
       recoveryStatus: 'recoverable',
       recoveryLabel: 'Ophion 1 Shop is Ch. 14 Only · All 17 Chests Revisit-Safe',
       bossQuickCards: [
@@ -609,6 +650,13 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
         },
       ],
       fieldNotes: [
+        {
+          title: 'Sequential 17-Chest Partition (0 + 5 + 5 + 3 + 2 + 2)',
+          kind: 'pickup',
+          badge: '17/17 Chests',
+          details:
+            'Ch. 14 sweep (12 chests): Ophion 1 (0 — cell & temporary shop) → Ophion 2 (5) → Ophion 3 (5) → Ophion 4 upper/main floor (2). Ch. 15 sweep after Shelke restores Mirage powers (5 chests): Ophion 5 (2: Turbo Ether ×2 outer ring, Lightning Spellstone ×2 inner ring) → backtrack to Ophion 4 Save Crystal & Flutter east for Ophion 4’s 3rd chest (Turbo Ether ×2 outside the doorway) + Secret Ophion (2: Occult Fan, Issue 4 & Girl’s Diary, Entry 5).',
+        },
         {
           title: 'Secret Ophion (Ophion 4) — Mist Dragon Revisit & Prismtunity',
           kind: 'encounter',
@@ -847,7 +895,16 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       kind: 'story',
       chestCount: 2,
       details:
-        'Open the Besaid Region overworld chest and Port Besaid’s Jiant rooftop chest (and examine the white cat around the corner near Port Besaid’s Gate for Old Personal Posting 4 in Maxima). Sweep Tometown, Eclipsed Station, and Port Besaid’s Chapter 18 Miniventures (#16–#28), including “The Spellstone Scholar” (Wind Spellstone is farmable from Tiamat/Time Attacks) and the first eight “Young Mirage Hunter” showings on the Besaid Shore pier.',
+        'Open the Eclipsed Station chest (Turbo Ether ×2), the Besaid Beach south chest (Star Curtain ×5), and Port Besaid’s Jiant Lab rooftop chest (Remedy+), and examine the white cat near Port Besaid’s Gate for Old Personal Posting 4 in Maxima. Sweep Tometown, Eclipsed Station, and Port Besaid’s Chapter 18 Miniventures (#16–#28), including “The Spellstone Scholar” (Wind Spellstone is farmable from Tiamat/Time Attacks) and the sequential “Young Mirage Hunter” showings on the Besaid Shore pier.',
+      fieldNotes: [
+        {
+          title: 'Besaid Shore & Pier Order — Young Mirage Hunter I–VIII',
+          kind: 'pickup',
+          badge: 'Pier Order',
+          details:
+            '1) Eclipsed Station: Clear “Dancer’s Dilemma” (#19 — any female Mirage) & open upper stairs chest. 2) Besaid Beach: Walk south for Star Curtain ×5, then north to talk to the man by the Gate (free Gold Hourglass). 3) Port Besaid Plaza: Turn in “Scaling the Walls of Love” (#20 — 5 Fish Scales), check the white cat by the Gate (Maxima Posting 4/5), and grab the Jiant Lab roof chest. 4) Besaid Shore Pier (woman at pier end): Swap at the Port Besaid Gate to show I–VII in order before Sunken Temple — I White Nakk → II Water Toad → III Mimic Queen → IV Malboro → V Magitek Armor → VI Manticore → VII Mordskull — then return for VIII Mega Nightsqual (imprism inside Sunken Temple or transfig Sharqual → Nightsqual → Mega Nightsqual); IX–XII (Ramuh, Shiva, Ifrit, Tamamohimé) unlock in Ch. 19 / Postscript.',
+        },
+      ],
       tactics: [
         'Maxima Collectible: Examine the white cat near Port Besaid’s Gate for Old Personal Posting 4 (4/5 for Y’shtola).',
         'The one-time Besaid underwater swim sequence with Tidus holds ZERO trophy chests — only sparkle pickups.',
@@ -1174,8 +1231,9 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       region: 'Girl’s Tearoom & EX',
       kind: 'postscript',
       details:
-        'Reload your Normal Ending clear save and answer “No!” when Serafie asks if you accept the outcome to launch the Postscript. Clear the four Pleiad Tearoom Interventions (#37 “The Demon Dyad Revealed” for Bahamut★, #38 “When the Past Still Haunts” for Diabolos★, #39 “Ancestral Acrimony” for Leviathan★, and #40 “A Clash of Swords” for Odin★) alongside the three starter Pleiades to earn their XL Prismariums, Girl’s Diaries 7–10, and “The Dyad’s Servants.”',
+        'Reload your Normal Ending clear save and answer “No!” when Serafie asks if you accept the outcome to launch the Postscript. Check Serafie’s Plaza 99 rumors, imprism the three Coliseum Pleiades (Ifrit★, Shiva★, and Ramuh★ via “Hot Temper, Warm Heart,” “The Ice Sculpture Collector,” and “The Responsible One”) if not already caught, and clear the four Pleiad Tearoom Interventions (#37 “The Demon Dyad Revealed” for Bahamut★, #38 “When the Past Still Haunts” for Diabolos★, #39 “Ancestral Acrimony” for Leviathan★, and #40 “A Clash of Swords” for Odin★) to earn their XL Prismariums, Girl’s Diaries 7–10, and “The Dyad’s Servants.”',
       tactics: [
+        '41 Base Interventions Reminder: Keep sweeping Base Tearoom Interventions (#1–#41 only — Free DLC #42 and Maxima #43–#45 do NOT count toward the gate) so EX Dungeons A/B/C open right after Operation Salvation.',
         'Bahamut★ (Megaflare) and Odin★ join Behemonster as top-tier XL Mega Mirages for postgame farming and superbosses.',
         'Open and read every Girl’s Diary in Key Items if you also aim for 100% Who’s Who completion.',
       ],
@@ -1193,7 +1251,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       region: 'Girl’s Tearoom & EX',
       kind: 'watchpoint',
       watchpointNote:
-        '41-INTERVENTION EX GATE: Complete ALL 41 Base Intervention Quests BEFORE telling Serafie “Yes” for Operation Salvation so EX Dungeons A, B, and C unlock right after the True Ending!',
+        '41 BASE INTERVENTIONS GATE: Complete AND claim rewards for ALL 41 Base Intervention Quests (#1–#41 Base ONLY; Free DLC #42 “A Bridge’s Woes” and postgame Maxima #43–#45 do NOT count!) BEFORE telling Serafie “Yes” for Operation Salvation so EX Dungeons A, B, and C unlock right after the True Ending!',
       recoveryStatus: 'recoverable',
       recoveryLabel: 'Recoverable via Final-Boss Replay · Clear All 41 Now to Avoid Rematch',
       shopUnlocks: [
@@ -1217,8 +1275,9 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
         },
       ],
       details:
-        'Complete “Vestiges of Life” via Serafie to revive Tama, receive the Tamamohimé and Kyubi Mementos, and transfigure Tama for “Nine Lives.” Show Tama’s True Form at Besaid Shore (#32) and slay 6 Minotaurs in Big Bridge Segment 2 (#35) to complete all 35 Miniventures (“People Pleaser”). Finish the final two Base Tearoom quests — #35 “A Smidge of Micro-Envy” (Diva Serafie & Siren Mementos) and #41 “Cold, Hard Justice” (“It’s Just Justice”) — for “Transcender of Time,” plus optional Free DLC #42 “A Bridge’s Woes” (Omega God).',
+        'Complete “Vestiges of Life” via Serafie (speak to the Girl in the Tearoom → Sherlotta → Icicle Ridge linear Kyubi path → return to the Tearoom and answer “No” when Serafie asks to start the finale) to revive Tama, then manually claim the Adventure Log Miniventure reward for the Tamamohimé and Kyubi Mementos and transfigure Tama for “Nine Lives.” Show Tamamohimé at Besaid Shore (#32) and slay 6 Minotaurs in Big Bridge Segment 2 (#35) to finish all 35 Miniventures (“People Pleaser”). Clear AND claim rewards for all 41 Base Tearoom Interventions (#1–#41 Base only, finishing with #35 “A Smidge of Micro-Envy” and #41 “Cold, Hard Justice”) for “Transcender of Time” — Free DLC #42 “A Bridge’s Woes” (Omega God) is optional and does not count toward the 41-base gate.',
       tactics: [
+        'Verify 41/41 Base Interventions (82 Arma Gems) with rewards claimed in the Girl’s Tearoom — do NOT count Free DLC #42 or Maxima #43–#45 toward the 41-base pre-Salvation gate.',
         'Xbox One Workaround: If “Transcender of Time” fails to pop after your 41st Base Intervention, replay 1–2 early Tearoom quests for free until it unlocks.',
         'Miniventure #35 Minotaurs ONLY spawn in Big Bridge Segment 2 — do not hunt Segments 1, 3, or 4.',
         'Omega God (#42 “A Bridge’s Woes”) masters around Lv. 35–45 (46 SP), making it one of the fastest free boards toward Legendary Caretaker.',
@@ -1238,7 +1297,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       region: 'Castle Exnine',
       kind: 'boss',
       details:
-        'Once all 41 Base Interventions are checked off, speak with Serafie and confirm Operation Salvation to initiate the climactic multi-phase True Ending showdown against Brandelis and Exnine Bahamut. Clear the finale to unlock “Turn Those Corners Up,” permanently reopen every previously locked town across Grymoire, unlock EX Dungeons A/B/C in the Girl’s Tearoom, and receive the reusable Maxima Treasure Tracker.',
+        'Once all 41 Base Interventions (#1–#41 Base only; Free DLC #42 and Maxima #43–#45 excluded) are cleared with rewards claimed, speak with Serafie in Plaza 99 and confirm Operation Salvation to initiate the climactic multi-phase True Ending gauntlet (Lann solo vs. Segwarides → Reynn solo vs. Plumed Knight → both vs. Pellinore → Brandelis & Exnine Bahamut). Clear the finale to unlock “Turn Those Corners Up,” permanently reopen every previously locked town across Grymoire, unlock EX Dungeons A, B, and C in the Girl’s Tearoom, and receive the reusable Maxima Treasure Tracker.',
       bossQuickCards: [
         {
           boss: 'Exnine Bahamut',
@@ -1270,9 +1329,9 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
         },
       ],
       tactics: [
-        'Bring Dispel, X-Potions, Mega-Ethers, Yuna’s Sending Medal, and XL Behemonster + Bahamut★.',
-        'In Exnine Bahamut’s countdown phase, switch to elemental attacks opposite its last element or unleash Behemonster Revenge Blast before Megaflare Cannon.',
-        'Save your True Ending clear file — every postgame EX Dungeon, Castle Exnine Secret Ordeal, and Maxima superboss now opens!',
+        'Pre-Gauntlet Loadout: Slot Resist Confusion + Banishra on Lann (counters Segwarides’s Disaster), Ice Resistance + Dark attacks on Reynn (for Plumed Knight/Pellinore), plus Libra, Reflect, Dispel, X-Potions, Mega-Ethers, Yuna’s Sending Medal, and XL Behemonster + Bahamut★.',
+        'In Exnine Bahamut’s countdown phase (Champions disabled), cast Libra or track its last element and slam any other element at −200 weakness — or unleash Behemonster Revenge Blast before Megaflare Cannon.',
+        'Save your True Ending clear file — EX Dungeons A/B/C, Castle Exnine Secret Ordeal, and all Maxima postgame steps (vol5-03–07) now open!',
       ],
       linkedAchievementIds: ['ach-03'],
       tags: ['base', 'postgame'],

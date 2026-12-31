@@ -465,6 +465,8 @@ const EXPECTED_PUZZLE_DUNGEON_IDS = [
   'chest-04',
   'chest-06',
   'chest-09',
+  'chest-13',
+  'chest-16',
   'chest-17',
   'chest-20',
   'chest-21',
@@ -481,7 +483,7 @@ const actualPuzzleIds = chestAreas
 equal(
   actualPuzzleIds,
   EXPECTED_PUZZLE_DUNGEON_IDS,
-  '12 puzzle dungeons must carry non-empty step-by-step puzzleSolution routes',
+  '14 route & puzzle dungeons must carry non-empty step-by-step puzzleSolution routes',
 );
 for (const area of chestAreas) {
   for (const sec of area.puzzleSolution ?? []) {
