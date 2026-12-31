@@ -42,7 +42,7 @@ export interface SyncEngineCallbacks {
 
 export class GuideSyncEngine {
   private static readonly STORAGE_FULL_ERROR =
-    'Browser storage is full or unavailable — download a backup to keep your progress safe.';
+    'Could not save on this device. Save a backup file to keep your progress.';
 
   private readonly adapter: CloudSyncAdapter;
   private readonly cb: SyncEngineCallbacks;
@@ -279,15 +279,15 @@ export class GuideSyncEngine {
         case 'permission-denied':
           return 'Could not sync your save right now. Try signing in again or downloading a backup.';
         case 'unauthenticated':
-          return 'Your session expired. Sign in again to resume cloud sync.';
+          return 'Your sign-in expired. Sign in again to keep saving to your account.';
         case 'unavailable':
         case 'deadline-exceeded':
-          return 'Cloud sync is temporarily unavailable. Check your connection and retry.';
+          return 'Could not sync right now. Check your connection and try again.';
         case 'resource-exhausted':
-          return 'Cloud sync is temporarily busy. Your progress is still saved on this device.';
+          return 'Sync is busy. Your progress is still saved on this device.';
         case 'aborted':
         case 'failed-precondition':
-          return 'Your save was updated on another device. Click Try again to sync.';
+          return 'Your save changed on another device. Select Sync Now to try again.';
         default:
           return fallback;
       }
@@ -392,7 +392,7 @@ export class GuideSyncEngine {
       this.cb.onErrorChange(
         this.formatSyncError(
           err,
-          'Could not reach cloud sync right now — your progress is still saved on this device.',
+          'Could not check your account save. Your progress is still saved on this device.',
         ),
       );
     } finally {
@@ -527,7 +527,7 @@ export class GuideSyncEngine {
           this.cb.onErrorChange(
             this.formatSyncError(
               err,
-              'Could not save your progress to the cloud right now — your progress is still saved on this device.',
+              'Could not save to your account. Your progress is still saved on this device.',
             ),
           );
           break;

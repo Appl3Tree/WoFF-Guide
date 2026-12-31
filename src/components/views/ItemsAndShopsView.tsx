@@ -252,8 +252,8 @@ export function ItemsAndShopsView({
           Mirajewels, Items, Ability Seeds &amp; Shops
         </h2>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">
-          Complete encyclopedia of 125 Mirajewels, 67 Items, 94 Ability Seeds, and 8 Shop sections
-          (300 stock rows) with direct Mirage Board links.
+          Find out where to get 125 Mirajewels, 67 items, and 94 Ability Seeds. The 8 shop lists
+          cover 300 offers, and you can jump straight to a Mirage that drops an item.
         </p>
 
         <div
@@ -402,7 +402,7 @@ export function ItemsAndShopsView({
                     <SpoilerText text={jewel.effect} />
                   </p>
                   <p className="text-xs text-[var(--text-secondary)]">
-                    <strong className="text-[var(--text-primary)]">Source: </strong>
+                    <strong className="text-[var(--text-primary)]">Where to Get It: </strong>
                     <SpoilerText text={jewel.source} />
                   </p>
 
@@ -527,7 +527,7 @@ export function ItemsAndShopsView({
                       {item.sellPrice && <span>Sell: {item.sellPrice}</span>}
                     </div>
                     <p className="text-xs text-[var(--text-secondary)]">
-                      <strong className="text-[var(--text-primary)]">Sources: </strong>
+                      <strong className="text-[var(--text-primary)]">Where to Get It: </strong>
                       <SpoilerText text={item.sources} />
                     </p>
 
@@ -669,7 +669,7 @@ export function ItemsAndShopsView({
                     <SpoilerText text={seed.effect} />
                   </p>
                   <p className="text-xs text-[var(--text-secondary)]">
-                    <strong className="text-[var(--text-primary)]">Source: </strong>
+                    <strong className="text-[var(--text-primary)]">Where to Get It: </strong>
                     <SpoilerText text={seed.source} />
                   </p>
                 </article>
@@ -724,7 +724,7 @@ export function ItemsAndShopsView({
 
           {filteredShops.length === 0 ? (
             <div className="woff-folio p-6 text-center text-sm text-[var(--text-secondary)]">
-              No shops or stock rows match your current filter.
+              No shops or items match your current filter.
             </div>
           ) : (
             filteredShops.map(({ shop, rows }) => (

@@ -1,4 +1,4 @@
-// Strictly ZERO runtime catalog imports — reusable memoized dossier bodies shared by Walkthrough & Directory views.
+// Shared checklist and reference details; keep runtime catalog imports out of this file.
 import { memo } from 'react';
 import {
   AlertTriangle,
@@ -35,9 +35,15 @@ import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 
 export const MirageDossierBody = memo(function MirageDossierBody({
   mirage,
+  encounterOnly = false,
 }: {
   mirage: MirageEntry;
+  encounterOnly?: boolean;
 }) {
+  const drops = encounterOnly
+    ? mirage.drops?.filter((drop) => !drop.endsWith(' (Nightmare)'))
+    : mirage.drops;
+
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
@@ -48,15 +54,17 @@ export const MirageDossierBody = memo(function MirageDossierBody({
         <span className="woff-badge-prism rounded-full px-2.5 py-0.5 font-bold">
           {mirage.release}
         </span>
-        <span className="woff-badge-muted rounded-full px-2 py-0.5 font-semibold">
-          {mirage.family}
-        </span>
-        {mirage.isSuiGeneris && (
+        {!encounterOnly && (
+          <span className="woff-badge-muted rounded-full px-2 py-0.5 font-semibold">
+            {mirage.family}
+          </span>
+        )}
+        {!encounterOnly && mirage.isSuiGeneris && (
           <span className="woff-badge-prism rounded-full px-2.5 py-0.5 font-semibold">
             ★ Sui Generis
           </span>
         )}
-        {mirage.masteryLevel !== undefined && (
+        {!encounterOnly && mirage.masteryLevel !== undefined && (
           <span className="woff-badge-muted rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
             Mastery ~Lv.{mirage.masteryLevel}
           </span>
@@ -64,18 +72,22 @@ export const MirageDossierBody = memo(function MirageDossierBody({
       </div>
 
       <dl className="grid gap-1.5 sm:grid-cols-2">
-        <div>
-          <dt className="font-semibold text-[var(--text-primary)]">Board Line</dt>
-          <dd>
-            <SpoilerText text={mirage.boardLine} />
-          </dd>
-        </div>
-        <div>
-          <dt className="font-semibold text-[var(--text-primary)]">Location</dt>
-          <dd>
-            <SpoilerText text={mirage.location} />
-          </dd>
-        </div>
+        {!encounterOnly && (
+          <>
+            <div>
+              <dt className="font-semibold text-[var(--text-primary)]">Board Line</dt>
+              <dd>
+                <SpoilerText text={mirage.boardLine} />
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-[var(--text-primary)]">Location</dt>
+              <dd>
+                <SpoilerText text={mirage.location} />
+              </dd>
+            </div>
+          </>
+        )}
         <div>
           <dt className="font-semibold text-[var(--text-primary)]">Prismtunity</dt>
           <dd className="font-medium text-[var(--accent-royal-strong)]">
@@ -88,7 +100,7 @@ export const MirageDossierBody = memo(function MirageDossierBody({
             <dd>{mirage.weaknesses}</dd>
           </div>
         )}
-        {mirage.mementoRequired && (
+        {!encounterOnly && mirage.mementoRequired && (
           <div>
             <dt className="font-semibold text-[var(--text-primary)]">Memento Required</dt>
             <dd className="text-[var(--accent-prism-strong)]">
@@ -96,7 +108,7 @@ export const MirageDossierBody = memo(function MirageDossierBody({
             </dd>
           </div>
         )}
-        {mirage.transfigInto && mirage.transfigInto.length > 0 && (
+        {!encounterOnly && mirage.transfigInto && mirage.transfigInto.length > 0 && (
           <div>
             <dt className="font-semibold text-[var(--text-primary)]">Transfigures Into</dt>
             <dd>
@@ -120,13 +132,13 @@ export const MirageDossierBody = memo(function MirageDossierBody({
         </div>
       )}
 
-      {mirage.drops && mirage.drops.length > 0 && (
+      {drops && drops.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
           <span className="inline-flex items-center gap-1 font-semibold text-[var(--text-primary)]">
             <Gift className="h-3.5 w-3.5 shrink-0 text-[var(--accent-prism-strong)]" aria-hidden="true" />
             <span>Item Drops:</span>
           </span>
-          {mirage.drops.map((drop) => (
+          {drops.map((drop) => (
             <span
               key={drop}
               className="woff-badge-prism rounded-md px-2 py-0.5 text-[11px] font-semibold"
@@ -137,7 +149,7 @@ export const MirageDossierBody = memo(function MirageDossierBody({
         </div>
       )}
 
-      {mirage.notes && (
+      {!encounterOnly && mirage.notes && (
         <p className="woff-rule-t pt-2 leading-relaxed">
           <SpoilerText text={mirage.notes} />
         </p>
@@ -148,8 +160,10 @@ export const MirageDossierBody = memo(function MirageDossierBody({
 
 export const InterventionDossierBody = memo(function InterventionDossierBody({
   quest,
+  showEndgameBadge = true,
 }: {
   quest: InterventionQuest;
+  showEndgameBadge?: boolean;
 }) {
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
@@ -160,7 +174,7 @@ export const InterventionDossierBody = memo(function InterventionDossierBody({
         <span className="woff-badge-prism rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
           {quest.costArmaGems} Arma {quest.costArmaGems === 1 ? 'Gem' : 'Gems'}
         </span>
-        {quest.trueEndingRequired && (
+        {showEndgameBadge && quest.trueEndingRequired && (
           <span className="woff-badge-royal rounded-full px-2.5 py-0.5 font-semibold">
             41-Quest EX Gate
           </span>
@@ -516,7 +530,7 @@ export const ChestAreaDossierBody = memo(function ChestAreaDossierBody({
       </div>
 
       <div>
-        <p className="font-semibold text-[var(--text-primary)]">Sub-Area Breakdown</p>
+        <p className="font-semibold text-[var(--text-primary)]">Chests by Room</p>
         <p className="mt-0.5 leading-relaxed">
           <SpoilerText text={area.subAreaBreakdown} />
         </p>
@@ -600,14 +614,14 @@ export const ChestAreaDossierBody = memo(function ChestAreaDossierBody({
             aria-hidden="true"
           />
           <p>
-            <span className="font-bold">Watchpoint Chests: </span>
+            <span className="font-bold">Easy to Miss: </span>
             <SpoilerText text={area.notoriousChests} />
           </p>
         </div>
       )}
 
       <p className="text-[var(--text-muted)]">
-        <span className="font-semibold text-[var(--text-secondary)]">Revisit / Radar: </span>
+        <span className="font-semibold text-[var(--text-secondary)]">Coming Back: </span>
         <SpoilerText text={area.revisitNote} />
       </p>
     </div>
@@ -711,8 +725,10 @@ export const SecretAreaDossierBody = memo(function SecretAreaDossierBody({
 
 export const ChampionDossierBody = memo(function ChampionDossierBody({
   champion,
+  showJewel = true,
 }: {
   champion: ChampionEntry;
+  showJewel?: boolean;
 }) {
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
@@ -721,9 +737,11 @@ export const ChampionDossierBody = memo(function ChampionDossierBody({
           {champion.gameOrigin}
         </span>
         <span className="woff-badge-royal rounded-md px-2 py-0.5 font-semibold">
-          {champion.hasBaseMedal ? 'Base Medal + Maxima Jewel' : 'Maxima Champion Jewel'}
+          {!showJewel
+            ? 'Champion Medal'
+            : champion.hasBaseMedal ? 'Base Medal + Maxima Jewel' : 'Maxima Champion Jewel'}
         </span>
-        {champion.jewelTwin !== 'None' && (
+        {showJewel && champion.jewelTwin !== 'None' && (
           <span className="woff-badge-muted rounded-md px-2 py-0.5 font-medium">
             {champion.jewelTwin} Avatar Change
           </span>
@@ -749,7 +767,7 @@ export const ChampionDossierBody = memo(function ChampionDossierBody({
             </dd>
           </div>
         )}
-        {(champion.jewelActiveAbility || champion.jewelPassiveAbility) && (
+        {showJewel && (champion.jewelActiveAbility || champion.jewelPassiveAbility) && (
           <div>
             <dt className="font-semibold text-[var(--text-primary)]">Maxima Jewel Abilities</dt>
             <dd className="font-medium text-[var(--text-primary)]">
@@ -760,7 +778,7 @@ export const ChampionDossierBody = memo(function ChampionDossierBody({
             </dd>
           </div>
         )}
-        {champion.jewelUnlock && (
+        {showJewel && champion.jewelUnlock && (
           <div>
             <dt className="font-semibold text-[var(--text-primary)]">Jewel Unlock</dt>
             <dd>

@@ -62,8 +62,8 @@ export function CommandPalette({ open, onClose, onSelect }: CommandPaletteProps)
       onClose={() => onClose()}
       shouldRestoreFocus={() => !skipReturnFocusRef.current}
       initialFocusRef={inputRef}
-      title="Search Grymoire Codex"
-      subtitle="Jump directly to any Volume, Walkthrough Step, Mirage, Intervention Quest, Miniventure, Treasure Area, Murkrift, Secret Area, Switch, Champion, Coliseum Bout, Minigame, Mirajewel, Item, Seed, Shop, or Trophy."
+      title="Search the Guide"
+      subtitle="Find a chapter, Mirage, quest, chest, item, or trophy."
       maxWidthClass="max-w-2xl"
     >
       <div className="space-y-3">
@@ -106,8 +106,8 @@ export function CommandPalette({ open, onClose, onSelect }: CommandPaletteProps)
                   }
                 }
               }}
-              placeholder="Search Saronia Docks, Maduin, Syldra, Sandstalker, EXP Boost, Noctis, Speedster…"
-              aria-label="Search the World of Final Fantasy Storybook Codex"
+              placeholder="Search by name or location…"
+              aria-label="Search the World of Final Fantasy guide"
               className="woff-control w-full py-2.5 pl-9 pr-3 text-sm"
             />
           </div>
@@ -129,10 +129,10 @@ export function CommandPalette({ open, onClose, onSelect }: CommandPaletteProps)
         <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
           <span>
             {query.trim().length === 0
-              ? `Quick Volume jump — type to search all ${searchIndex.length.toLocaleString()} codex records`
+              ? `Choose a volume or type to search all ${searchIndex.length.toLocaleString()} entries`
               : totalMatches > results.length
-                ? `Showing top ${results.length} of ${totalMatches.toLocaleString()} matching records`
-                : `${totalMatches} matching ${totalMatches === 1 ? 'record' : 'records'}`}
+                ? `Showing ${results.length} of ${totalMatches.toLocaleString()} results`
+                : `${totalMatches} ${totalMatches === 1 ? 'result' : 'results'}`}
           </span>
           <span className="hidden text-[11px] font-semibold uppercase tracking-wider sm:inline">
             ↑↓ Navigate · Enter Jump · Esc Close
@@ -141,8 +141,7 @@ export function CommandPalette({ open, onClose, onSelect }: CommandPaletteProps)
 
         {results.length === 0 ? (
           <div className="woff-inset p-6 text-center text-sm text-[var(--text-secondary)]">
-            No matching records found for “{query}”. Try another Mirage, Intervention Quest,
-            dungeon, Champion, Mirajewel, or achievement name.
+            No results for “{query}”. Try a character, Mirage, quest, or place name.
           </div>
         ) : (
           <div

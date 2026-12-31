@@ -353,9 +353,7 @@ describe('WoFF GuideSyncEngine conflict safety, cross-tab alignment, and human e
     );
 
     await fullEngine.handleAuthChange('u-full');
-    expect(errMsg).toBe(
-      'Browser storage is full or unavailable — download a backup to keep your progress safe.',
-    );
+    expect(errMsg).toMatch(/could not save on this device.*backup/i);
     expect(errMsg).not.toMatch(JARGON_PATTERN);
 
     const directOk = fullEngine.setLocalState(
@@ -489,34 +487,16 @@ describe('WoFF GuideSyncEngine conflict safety, cross-tab alignment, and human e
   });
 
   it('formats all cloud sync errors in plain English with zero backend jargon or UID leaks', async () => {
-    const cases: readonly [string | undefined, string][] = [
-      [
-        'permission-denied',
-        'Could not sync your save right now. Try signing in again or downloading a backup.',
-      ],
-      ['unauthenticated', 'Your session expired. Sign in again to resume cloud sync.'],
-      [
-        'unavailable',
-        'Cloud sync is temporarily unavailable. Check your connection and retry.',
-      ],
-      [
-        'deadline-exceeded',
-        'Cloud sync is temporarily unavailable. Check your connection and retry.',
-      ],
-      [
-        'resource-exhausted',
-        'Cloud sync is temporarily busy. Your progress is still saved on this device.',
-      ],
-      ['aborted', 'Your save was updated on another device. Click Try again to sync.'],
-      ['failed-precondition', 'Your save was updated on another device. Click Try again to sync.'],
-      [
-        'internal-firestore-quota-uid',
-        'Could not reach cloud sync right now — your progress is still saved on this device.',
-      ],
-      [
-        undefined,
-        'Could not reach cloud sync right now — your progress is still saved on this device.',
-      ],
+    const cases: readonly [string | undefined, RegExp][] = [
+      ['permission-denied', /sign(?:ing)? in again.*backup/i],
+      ['unauthenticated', /sign in again/i],
+      ['unavailable', /check your connection/i],
+      ['deadline-exceeded', /check your connection/i],
+      ['resource-exhausted', /saved on this device/i],
+      ['aborted', /another device.*Sync Now/i],
+      ['failed-precondition', /another device.*Sync Now/i],
+      ['internal-firestore-quota-uid', /account save.*saved on this device/i],
+      [undefined, /account save.*saved on this device/i],
     ];
 
     for (const [code, expected] of cases) {
@@ -550,7 +530,7 @@ describe('WoFF GuideSyncEngine conflict safety, cross-tab alignment, and human e
 
       await errEngine.handleAuthChange('secret-uid-42');
       expect(status).toBe('error');
-      expect(msg).toBe(expected);
+      expect(msg).toMatch(expected);
       expect(msg).not.toMatch(JARGON_PATTERN);
       expect(msg).not.toContain('secret-uid-42');
     }

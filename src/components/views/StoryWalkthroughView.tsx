@@ -484,7 +484,7 @@ export function StoryWalkthroughView({
       .map((id) => MIRAGE_BY_ID.get(id))
       .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
-    // Partition linked dossiers by active Playstyle Mode + Scope Filter.
+    // Group linked checklist items by playstyle and scope.
     // NEVER hide permanent watchpoints (int-27 / chest-28) even in Story / Casual mode!
     const partitionTrackables = <T extends { id: string; tags: ScopeTag[] }>(
       items: T[],
@@ -689,7 +689,7 @@ export function StoryWalkthroughView({
               <SpoilerText text={step.details} />
             </p>
 
-            {/* GameFAQs-Grade Inline Field / Encounter / Rule Notes */}
+            {/* Field notes and new mechanics */}
             {step.fieldNotes && step.fieldNotes.length > 0 && (
               <WalkthroughFieldNotesBody notes={step.fieldNotes} />
             )}
@@ -860,7 +860,7 @@ export function StoryWalkthroughView({
                         />
                       </summary>
                       <div className="border-t border-[var(--border-subtle)] px-2 pb-2 pt-2.5">
-                        <InterventionDossierBody quest={quest} />
+                        <InterventionDossierBody quest={quest} showEndgameBadge={step.volume >= 4} />
                       </div>
                     </details>
                   </div>
@@ -1052,7 +1052,7 @@ export function StoryWalkthroughView({
                         />
                       </summary>
                       <div className="border-t border-[var(--border-subtle)] px-2 pb-2 pt-2.5">
-                        <ChampionDossierBody champion={champ} />
+                        <ChampionDossierBody champion={champ} showJewel={step.volume >= 2} />
                       </div>
                     </details>
                   </div>
@@ -1170,7 +1170,7 @@ export function StoryWalkthroughView({
                           aria-hidden="true"
                         />
                         <span>
-                          Notable Mirage Encounters &amp; Prismtunities ({linkedMirages.length})
+                          Mirages &amp; How to Catch Them ({linkedMirages.length})
                         </span>
                       </span>
                       <ChevronDown
@@ -1202,7 +1202,7 @@ export function StoryWalkthroughView({
                                     itemLabel={`Mirage #${mir.manualNumber}`}
                                   />
                                 </h4>
-                                <MirageDossierBody mirage={mir} />
+                                <MirageDossierBody mirage={mir} encounterOnly={step.volume < 5} />
                               </div>
                             </div>
                           </div>
@@ -1229,7 +1229,6 @@ export function StoryWalkthroughView({
                           <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>
                             Hide {optionalPlaystyleCount} optional{' '}
-                            {playstyle === 'story' ? 'Platinum / 100%' : 'Maxima / DLC'}{' '}
                             {optionalPlaystyleCount === 1 ? 'task' : 'tasks'}
                           </span>
                         </>
@@ -1238,7 +1237,6 @@ export function StoryWalkthroughView({
                           <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>
                             Show {optionalPlaystyleCount} optional{' '}
-                            {playstyle === 'story' ? 'Platinum / 100%' : 'Maxima / DLC'}{' '}
                             {optionalPlaystyleCount === 1 ? 'task' : 'tasks'}
                           </span>
                         </>
@@ -1414,7 +1412,7 @@ export function StoryWalkthroughView({
                 title={
                   wakeLock.supported
                     ? 'Keep your phone or tablet screen awake while playing side-by-side'
-                    : 'Screen Wake Lock is not supported in this browser'
+                    : 'This browser can’t keep your screen awake'
                 }
                 onClick={wakeLock.toggle}
                 className={`woff-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-60 ${
@@ -1796,7 +1794,7 @@ export function StoryWalkthroughView({
         <ScratchpadBox
           noteKey="walkthrough-notes"
           label="General Walkthrough Notes"
-          placeholder="Cross-volume route reminders, favorite stack builds, or revisit checklists…"
+          placeholder="Write down where to go, what to pick up, or what to come back for…"
         />
       </div>
     </div>

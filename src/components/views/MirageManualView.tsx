@@ -271,7 +271,7 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
             <div className="flex flex-wrap items-center gap-2">
               <span className="woff-chapter-ribbon">
                 <MiragePrismIcon className="h-4 w-4 shrink-0" />
-                <span>Mirage Stack Compendium</span>
+                <span>Mirage Stack Guide</span>
               </span>
               <span className="inline-flex items-center gap-1">
                 <MirageSizePin size="S" />

@@ -829,7 +829,7 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
       }
       try {
         const svc = await ensureServices();
-        if (!svc) throw new UserFacingAuthError('Cloud sign-in is not available right now.');
+        if (!svc) throw new UserFacingAuthError('Sign-in is not available right now.');
         await svc.signInWithEmailAndPassword(svc.auth, email.trim(), password);
         setAuthHint(true);
       } catch (err) {
@@ -849,7 +849,7 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
       }
       try {
         const svc = await ensureServices();
-        if (!svc) throw new UserFacingAuthError('Cloud sign-in is not available right now.');
+        if (!svc) throw new UserFacingAuthError('Sign-in is not available right now.');
         await svc.createUserWithEmailAndPassword(svc.auth, email.trim(), password);
         setAuthHint(true);
       } catch (err) {
@@ -864,7 +864,7 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
       setSyncError(null);
       try {
         const svc = await ensureServices();
-        if (!svc) throw new UserFacingAuthError('Cloud sign-in is not available right now.');
+        if (!svc) throw new UserFacingAuthError('Sign-in is not available right now.');
         await svc.sendPasswordResetEmail(svc.auth, email.trim());
       } catch (err) {
         if (
@@ -885,7 +885,7 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
     setSyncError(null);
     try {
       const svc = await ensureServices();
-      if (!svc) throw new UserFacingAuthError('Cloud sign-in is not available right now.');
+      if (!svc) throw new UserFacingAuthError('Sign-in is not available right now.');
       await svc.signInWithPopup(svc.auth, svc.googleProvider);
       setAuthHint(true);
     } catch (err) {

@@ -244,8 +244,8 @@ export function TrophiesView({
               </h2>
             </div>
             <p className="text-sm text-[var(--text-secondary)]">
-              Platform-aware tracker: 49 Base on PS4/Vita &amp; Steam, 58 (1,000G) on Xbox One
-              Maxima, and a 58-item completion checklist on Nintendo Switch.
+              Track 49 trophies or achievements on PS4, Vita, and Steam, or 58 achievements
+              (1,000G) on Xbox One. On Nintendo Switch, use the 58-item checklist.
             </p>
           </div>
 

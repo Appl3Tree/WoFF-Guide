@@ -157,7 +157,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
   const gateCleared = summary.baseInterventionsDone >= BASE_INTERVENTION_COUNT;
   const activePrimer = GRYMOIRE_PRIMER_GUIDE[primerTab];
 
-  const ledgerRows: {
+  const checklistRows: {
     label: string;
     detail: string;
     view: ActiveView;
@@ -263,9 +263,9 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                 Your Play-Along Guide to Grymoire
               </h2>
               <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                Follow the story step by step with zero permanent missables — open all 253 treasure
-                chests and track {MIRAGE_TOTAL_COUNT} Mirages, 100-board mastery, Interventions,
-                Champions, and trophies in one place.
+                Follow the story step by step. Use the checklists to find all 253 treasure chests,
+                track all {MIRAGE_TOTAL_COUNT} Mirages across editions, and see which quests and
+                trophies you have left. No trophies, chests, or Mirages are lost for good.
               </p>
             </div>
 
@@ -316,8 +316,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
               How Do You Want to Play?
             </h3>
             <p className="text-xs text-[var(--text-secondary)]">
-              Tailors your walkthrough and completion totals while keeping every one-time watchpoint
-              visible.
+              Choose what you want to track. The walkthrough keeps one-time warnings in every mode.
             </p>
           </div>
           {nextCutoff ? (
@@ -337,7 +336,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
           ) : (
             <span className="woff-badge-emerald inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold">
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>All Pre-Cutoff Gates Clear</span>
+              <span>All Before-You-Leave Checks Done</span>
             </span>
           )}
         </div>
@@ -364,7 +363,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                     5-Volume Storybook Index
                   </h2>
                   <p className="text-xs text-[var(--text-secondary)]">
-                    Chronological play-along volumes from Nine Wood Hills to Maxima Endgame
+                    Play from the beginning or jump to the chapter you’re on.
                   </p>
                 </div>
               </div>
@@ -528,21 +527,20 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
           </section>
         </div>
 
-        {/* RIGHT SPREAD — Completion Ledger, Platform Edition, Watchpoints & Hub Notes */}
+        {/* Completion checklist, platform, warnings, and notes */}
         <div className="space-y-6 xl:col-span-5">
-          {/* Grymoire Completion Ledger */}
           <section className="woff-folio p-5">
             <div className="mb-3 flex items-baseline justify-between gap-2">
               <div className="flex items-center gap-2">
                 <GrymoireStorybookIcon className="h-5 w-5 shrink-0" />
                 <div>
                   <h2 className="font-storybook text-xl font-bold text-[var(--text-primary)]">
-                    {activePlaystyleMeta.shortLabel} Ledger
+                    {activePlaystyleMeta.shortLabel} Checklist
                   </h2>
                   <p className="text-xs text-[var(--text-secondary)]">
                     {playstyle === 'story'
-                      ? 'Story mode tracks all 28 main-story steps + Secret Quacheon 7 (30 core); extra rows stay open below'
-                      : 'Click any ledger row to open its tracker'}
+                      ? 'Story mode tracks 28 story steps and 2 checks for a one-time quest. The other lists are still here if you need them.'
+                      : 'Choose a row to see what’s left on that list.'}
                   </p>
                 </div>
               </div>
@@ -552,7 +550,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
             </div>
 
             <div className="divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-              {ledgerRows.map((row) => (
+              {checklistRows.map((row) => (
                 <button
                   key={row.label}
                   type="button"
@@ -612,8 +610,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
               </h2>
             </div>
             <p className="mb-3 text-xs text-[var(--text-secondary)]">
-              Adjusts achievement totals and trophy/Gamerscore rules across your ledger and
-              Trophies tab.
+              Choose your platform to see the right trophies, achievements, and totals.
             </p>
             <div
               role="group"
@@ -776,21 +773,17 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
             </div>
           </section>
 
-          <ScratchpadBox
-            noteKey="hub-notes"
-            label="Storybook Hub Notes"
-            placeholder="Track your current party stack, missing Jiant town chests, Arma Gem reserves, or next postgame target…"
-          />
+          <ScratchpadBox noteKey="hub-notes" label="Storybook Hub Notes" />
         </div>
       </div>
 
       {/* Full-Width Collapsible True Ending & EX Dungeon Flowchart */}
       <section className="woff-folio p-5 sm:p-6">
-        <details open className="woff-details group">
+        <details className="woff-details group">
           <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 font-storybook text-lg font-bold text-[var(--text-primary)]">
             <span className="inline-flex items-center gap-2">
               <SerafieScrollIcon className="h-5 w-5 shrink-0" />
-              <span>True Ending, EX Dungeons &amp; Maxima Flowchart</span>
+              <span>Ending and After-Story Guide (Spoilers)</span>
             </span>
             <ChevronDown
               className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"

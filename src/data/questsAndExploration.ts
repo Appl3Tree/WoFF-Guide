@@ -412,7 +412,7 @@ export const INTERVENTION_QUESTS: InterventionQuest[] = [
     "bossOrEnemies": "Shantotto (x1) (Battle 1); Cenchos (x1) (Battle 2)",
     "rewards": "Initial: Cenchos Memento (x1); Watera Seed (x1) (One-time clear; non-repeatable)",
     "trophyNote": "Opens Secret Quacheon 7 (Secret Area #14 for 'Thirst for the Undiscovered' + 3 chests for 'Treasure Liberator').",
-    "warningNote": "ONE-TIME NON-REPEATABLE QUEST: Cannot be replayed once cleared. Enter Sunken Temple — Secret Quacheon 7 and open ALL 3 treasure chests immediately; Phase 1 Shantotto (360k HP) also has optional one-time victory dialogue if defeated instead of surviving.",
+    "warningNote": "ONE-TIME NON-REPEATABLE QUEST: Cannot be replayed once cleared. Enter Sunken Temple — Secret Quacheon 7 and open ALL 3 treasure chests immediately; Phase 1 Shantotto also has optional one-time victory dialogue if defeated instead of surviving.",
     "recoveryStatus": "permanent",
     "recoveryLabel": "Permanent One-Time Quest · Loot 3 Secret Quacheon 7 Chests Immediately",
     "tags": [
@@ -1210,7 +1210,7 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Entrance clearing (left): Potion ×3",
       "Tutorial clearing (right): Phoenix Down"
     ],
-    "notoriousChests": "Revisit in EX Dungeon Z for a separate 1-chest tally.",
+    "notoriousChests": "Open both forest chests along the main path before walking into the Behemoth Murkrift fight.",
     "revisitNote": "Accessible anytime via Sylver Park or World Map.",
     "tags": [
       "base"
@@ -1230,7 +1230,7 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Upper building rooftop (Jiant form): Occult Fan, Issue 1"
     ],
     "notoriousChests": "Unreachable in Lilikin form — switch to Jiant form so Lann/Reynn can reach the high ledge.",
-    "revisitNote": "Temporarily locked in Ch. 20; reopens post-True Ending.",
+    "revisitNote": "Accessible via Gate anytime during most of the story; if Cornelia closes temporarily in Chapter 20, it reopens once you finish the story.",
     "tags": [
       "base",
       "watchpoint"
@@ -1241,7 +1241,7 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
     "number": 3,
     "area": "Cornelia Region",
     "volume": 1,
-    "chapterRange": "Chapter 2",
+    "chapterRange": "Chapter 3",
     "chestCount": 1,
     "mimicCount": 0,
     "subAreaBreakdown": "Overworld path between Cornelia and Nether Nebula: 1",
@@ -1508,9 +1508,9 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Harbor docks approach ledge after path opens (Jiant form): Girl’s Diary, Entry 3"
     ],
     "notoriousChests": "Both chests require Jiant form (also check the tree by the Gate in Maxima for Old Journalist Notes 2).",
-    "revisitNote": "Temporarily inaccessible during Ch. 20 crisis; reopens after True Ending.",
+    "revisitNote": "Temporarily inaccessible during Chapter 20; reopens permanently once you finish the story.",
     "recoveryStatus": "temporary-lockout",
-    "recoveryLabel": "Temporary Ch. 20 Lockout · Reopens Post-True Ending",
+    "recoveryLabel": "Temporary Ch. 20 Lockout · Reopens After Story",
     "tags": [
       "base",
       "watchpoint"
@@ -1651,9 +1651,9 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       "Town square ledge (Jiant form): Girl’s Diary, Entry 4"
     ],
     "notoriousChests": "Switch to Jiant form to open the chest (and grab Old Journalist Notes 3 in the right-hand corner near the Gate in Maxima).",
-    "revisitNote": "Temporarily Cogna-locked in Ch. 20–21; reopens post-True Ending.",
+    "revisitNote": "Temporarily closed in Chapters 20–21; reopens permanently once you finish the story.",
     "recoveryStatus": "temporary-lockout",
-    "recoveryLabel": "Temporary Ch. 20–21 Lockout · Reopens Post-True Ending",
+    "recoveryLabel": "Temporary Ch. 20–21 Lockout · Reopens After Story",
     "tags": [
       "base",
       "watchpoint"
@@ -1927,7 +1927,7 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
       {
         "heading": "Sector 4 — Dazzledisk Murkrift, Mimic #2 & Four-Terminal Order",
         "steps": [
-          "Optional Lv. 35 Mythril Giant ×3 Murkrift (base of Sector 4 stairs, left): Weak to Thunder (Lightning Spellstones deal ~4,500 damage each). Defeating it unlocks the Dazzledisk chest needed for Secret Sector.",
+          "Optional Lv. 35 Mythril Giant ×3 Murkrift (base of Sector 4 stairs, left): Weak to Thunder (Lightning Spellstones hit for heavy AoE damage). Defeating it unlocks the Dazzledisk chest needed for Secret Sector.",
           "Right of the staircase base in the foreground sits Mimic Jackpot #2 — open and defeat/imprism it so it counts toward 253 chests.",
           "Sector 4 Four-Terminal Puzzle (EXACT ORDER — note terminal 3 is hidden west of terminal 1): Zap South (1) → East → West (3) → North, then activate the main generator.",
           "Climb the newly opened east stairs (Shell Stone ×2) to the upper Save Crystal."
@@ -2324,7 +2324,7 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
         "heading": "Exterior 2 (Ascent 5) — Secret Ascent (Paleberry King)",
         "steps": [
           "Go SOUTH / DOWN first to the lower Touch Pad to reach Secret Ascent.",
-          "Step on the bottom pad to trigger Paleberry King (~1,100,250 EXP! Weak to Fire/Dark; land a critical hit to trigger Prismtunity).",
+          "Step on the bottom pad to trigger Paleberry King (1,100,250 base EXP! Weak to Fire/Dark; land a critical hit to trigger Prismtunity).",
           "Back on Exterior 2, skip the first upper pad and take the SECOND upper pad to enter Final Ascent."
         ]
       },
@@ -2398,7 +2398,7 @@ export const CHEST_AREAS: ChestAreaEntry[] = [
           "2. Ordeal 7 (from Save Crystal climb left structure → SW pipe → NE pinnacle): Reveals the NW path to Chests #14–#15 (Hi-Potion ×9 & Megalixir).",
           "3. Ordeal 8 (from Chest #22 X-Potion, descend the western side of the wall 3 levels): Reveals western structures + Chest #23 (Megalixir ×3).",
           "4. Ordeal 10 (first Carbuncle straight ahead): Reveals the 3rd Warp Crystal back to entrance.",
-          "5. Ordeal 10 (elite ~9,500 HP, north past Warp Crystal): Drops Carbuncle Memento and unseals the pinnacle door to Ordeal 11 (Boss Chamber, 0 chests)."
+          "5. Ordeal 10 (elite, 9,480 HP, north past Warp Crystal): Drops Carbuncle Memento and unseals the pinnacle door to Ordeal 11 (Boss Chamber, 0 chests)."
         ]
       },
       {

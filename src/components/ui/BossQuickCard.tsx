@@ -38,7 +38,7 @@ export const BossQuickCard = memo(function BossQuickCard({ card }: BossQuickCard
         <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-folio)] p-2.5">
           <dt className="mb-0.5 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
             <Shield className="h-3 w-3 shrink-0" aria-hidden="true" />
-            <span>Immune / Resist</span>
+            <span>Immunities and Resistances</span>
           </dt>
           <dd className="text-[var(--text-secondary)]">
             <SpoilerText text={card.immuneOrResist} />
@@ -48,7 +48,7 @@ export const BossQuickCard = memo(function BossQuickCard({ card }: BossQuickCard
         <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-folio)] p-2.5">
           <dt className="mb-0.5 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-prism-strong)]">
             <Gift className="h-3 w-3 shrink-0" aria-hidden="true" />
-            <span>Key Drop / Imprism</span>
+            <span>Rewards and Capture</span>
           </dt>
           <dd className="text-[var(--text-secondary)]">
             <SpoilerText text={card.keyDropOrImprism} />
@@ -58,7 +58,7 @@ export const BossQuickCard = memo(function BossQuickCard({ card }: BossQuickCard
         <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-folio)] p-2.5">
           <dt className="mb-0.5 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
             <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
-            <span>Stagger / Break Trigger</span>
+            <span>How to Fight</span>
           </dt>
           <dd className="text-[var(--text-secondary)]">
             <SpoilerText text={card.staggerOrBreak} />

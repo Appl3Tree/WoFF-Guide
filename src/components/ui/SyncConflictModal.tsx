@@ -49,7 +49,7 @@ export function SyncConflictModal() {
       onClose={() => {}}
       closeDisabled={true}
       title="Choose How to Combine Your Progress"
-      subtitle="We found different codex progress on this device and in your cloud save. Pick how you want to continue."
+      subtitle="This device and your account have different guide progress. Keep one copy or combine both."
       maxWidthClass="max-w-2xl"
     >
       <div className="space-y-4">
@@ -73,7 +73,7 @@ export function SyncConflictModal() {
               {localTotal} completed {localTotal === 1 ? 'item' : 'items'}
             </p>
             <p className="text-xs text-[var(--text-secondary)]">
-              {conflict.addedLocalIds.length} unique{' '}
+              {conflict.addedLocalIds.length}{' '}
               {conflict.addedLocalIds.length === 1 ? 'item' : 'items'} only checked here
             </p>
             {conflict.addedLocalIds.length > 0 && (
@@ -95,14 +95,14 @@ export function SyncConflictModal() {
           <div className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-elevated)] p-3.5">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--accent-royal-strong)]">
               <Cloud className="h-4 w-4" aria-hidden="true" />
-              <span>Cloud Save</span>
+              <span>Account Save</span>
             </div>
             <p className="mt-1 font-storybook text-lg font-bold tabular-nums text-[var(--text-primary)]">
               {cloudTotal} completed {cloudTotal === 1 ? 'item' : 'items'}
             </p>
             <p className="text-xs text-[var(--text-secondary)]">
-              {conflict.addedCloudIds.length} unique{' '}
-              {conflict.addedCloudIds.length === 1 ? 'item' : 'items'} only checked in cloud
+              {conflict.addedCloudIds.length}{' '}
+              {conflict.addedCloudIds.length === 1 ? 'item' : 'items'} only checked in your account
             </p>
             {conflict.addedCloudIds.length > 0 && (
               <ul className="mt-2 space-y-1 border-t border-[var(--border-subtle)] pt-2 text-xs text-[var(--text-secondary)]">
@@ -125,15 +125,18 @@ export function SyncConflictModal() {
           <div className="woff-callout-prism space-y-1 p-3 text-xs text-[var(--text-primary)]">
             {conflict.differingNoteKeys.length > 0 && (
               <p>
-                • {conflict.differingNoteKeys.length} differing marginal{' '}
-                {conflict.differingNoteKeys.length === 1 ? 'note' : 'notes'} (Merge keeps both
-                versions cleanly).
+                • {conflict.differingNoteKeys.length}{' '}
+                {conflict.differingNoteKeys.length === 1 ? 'note differs' : 'notes differ'}. Each
+                note box holds up to 4,000 characters, so combining two long notes trims them to
+                fit. Sign out first and copy any long notes you want in full.
               </p>
             )}
             {conflict.differingWatchpointIds.length > 0 && (
               <p>
-                • {conflict.differingWatchpointIds.length} differing reviewed watchpoint{' '}
-                {conflict.differingWatchpointIds.length === 1 ? 'marker' : 'markers'}.
+                • {conflict.differingWatchpointIds.length}{' '}
+                {conflict.differingWatchpointIds.length === 1
+                  ? 'warning was marked reviewed in only one save'
+                  : 'warnings were marked reviewed in only one save'}.
               </p>
             )}
           </div>
@@ -147,7 +150,7 @@ export function SyncConflictModal() {
             className="woff-btn-primary woff-touch inline-flex flex-1 items-center justify-center gap-2 px-4 py-2.5 text-sm disabled:opacity-60"
           >
             <GitMerge className="h-4 w-4" aria-hidden="true" />
-            <span>{busyChoice === 'merge' ? 'Merging…' : 'Merge Both (Recommended)'}</span>
+            <span>{busyChoice === 'merge' ? 'Combining…' : 'Combine Both (Recommended)'}</span>
           </button>
           <button
             type="button"
@@ -156,7 +159,7 @@ export function SyncConflictModal() {
             className="woff-btn-ghost woff-touch inline-flex items-center justify-center gap-2 px-3.5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             <Laptop className="h-4 w-4" aria-hidden="true" />
-            <span>{busyChoice === 'local' ? 'Keeping…' : 'Keep This Device'}</span>
+            <span>{busyChoice === 'local' ? 'Keeping…' : 'Keep This Device’s Save'}</span>
           </button>
           <button
             type="button"
@@ -165,7 +168,7 @@ export function SyncConflictModal() {
             className="woff-btn-ghost woff-touch inline-flex items-center justify-center gap-2 px-3.5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             <Cloud className="h-4 w-4" aria-hidden="true" />
-            <span>{busyChoice === 'cloud' ? 'Loading…' : 'Keep Cloud Save'}</span>
+            <span>{busyChoice === 'cloud' ? 'Loading…' : 'Keep Account Save'}</span>
           </button>
         </div>
 
@@ -180,7 +183,7 @@ export function SyncConflictModal() {
             <span>
               {busyChoice === 'signout'
                 ? 'Signing Out…'
-                : 'Sign Out (Keep Device & Cloud Separate)'}
+                : 'Sign Out Without Combining Saves'}
             </span>
           </button>
         </div>

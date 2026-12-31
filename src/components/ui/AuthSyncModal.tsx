@@ -21,11 +21,11 @@ const AUTH_TAB_IDS: readonly AuthTab[] = ['signin', 'signup', 'reset'];
 function getFriendlySyncLabel(status: string): string {
   switch (status) {
     case 'saved':
-      return 'Synced to Cloud';
+      return 'Saved to Your Account';
     case 'saving':
       return 'Saving Changes…';
     case 'loading-cloud':
-      return 'Checking Cloud Save…';
+      return 'Checking Your Account Save…';
     case 'conflict':
       return 'Action Needed';
     case 'error':
@@ -163,7 +163,7 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
       await signOut();
       setEmail('');
       setPassword('');
-      setNotice('You have signed out. Your progress remains safely saved on this device.');
+      setNotice('You’re signed out. The guide is now showing your guest progress.');
     } catch {
       setLocalError('Could not sign out right now. Please try again.');
     } finally {
@@ -174,13 +174,13 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
   const handleRetrySync = async () => {
     if (busy) return;
     setLocalError(null);
+    setNotice(null);
     setBusy(true);
     try {
       await retrySync();
-      setNotice('Sync check completed.');
     } catch {
       setLocalError(
-        'Could not reach cloud sync right now. Your progress stays saved on this device.',
+        'Could not sync right now. Your progress is still on this device.',
       );
     } finally {
       setBusy(false);
@@ -194,8 +194,10 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
       open={open}
       onClose={handleClose}
       closeDisabled={busy}
-      title="Save & Cloud Sync"
-      subtitle="Your checklist, marginal notes, bookmarks, and settings save automatically on this device. Sign in to sync across devices."
+      title="Save & Sync"
+      subtitle={firebaseEnabled
+        ? 'Your guide saves your progress on this device. Sign in to use the same checklist, notes, and bookmarks on other devices.'
+        : 'Your guide saves your progress on this device.'}
       maxWidthClass="max-w-lg"
     >
       <div className="space-y-4">
@@ -233,11 +235,9 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
 
         {!firebaseEnabled ? (
           <div className="woff-callout-prism space-y-2 p-4 text-sm text-[var(--text-primary)]">
-            <p className="font-semibold">Automatic Device Saving Is Active</p>
+            <p className="font-semibold">Sign-in is unavailable</p>
             <p className="text-[var(--text-secondary)]">
-              Cloud sync is not configured for this copy of the guide. Every completed step, chest
-              area, quest, note, platform choice, and bookmark saves automatically in this browser,
-              and you can move your progress between devices anytime using Backup &amp; Restore.
+              Use Backup &amp; Restore if you want to move your progress to another device.
             </p>
           </div>
         ) : user ? (
@@ -247,11 +247,11 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
                 Signed-In Account
               </p>
               <p className="mt-1 break-all text-sm font-semibold text-[var(--text-primary)]">
-                {user.email ?? user.displayName ?? 'Cloud Sync Account'}
+                {user.email ?? user.displayName ?? 'Your Account'}
               </p>
               <p className="mt-2 text-xs text-[var(--text-secondary)]">
-                Updates sync automatically while online. Signing out flushes pending changes before
-                switching back to guest progress on this device.
+                The guide saves changes to your account when you’re online. When you sign out,
+                you’ll see your guest progress again.
               </p>
             </div>
 
@@ -367,7 +367,7 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
                     />
                     {activeTab === 'signup' && (
                       <p className="mt-1 text-xs text-[var(--text-muted)]">
-                        Use at least 10 characters to protect your synced codex.
+                        Use at least 10 characters for your password.
                       </p>
                     )}
                   </div>

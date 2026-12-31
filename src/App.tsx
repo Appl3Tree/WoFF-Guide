@@ -66,11 +66,11 @@ const NAV_TABS: readonly {
   { id: 'hub', label: 'Storybook Hub', ribbonLabel: 'Storybook Hub', icon: GrymoireStorybookIcon },
   { id: 'walkthrough', label: 'Story Walkthrough', ribbonLabel: 'Walkthrough', icon: MirageTotemIcon },
   { id: 'mirages', label: 'Mirage Manual', ribbonLabel: 'Mirages & Boards', icon: MiragePrismIcon },
-  { id: 'quests', label: 'Quests & Rifts', ribbonLabel: 'Interventions', icon: SerafieScrollIcon },
-  { id: 'chests', label: 'Chests & Puzzles', ribbonLabel: 'Chests & Seals', icon: TreasureChestIcon },
-  { id: 'arena', label: 'Arena & Minigames', ribbonLabel: 'Arena & Medals', icon: ColiseumArenaIcon },
+  { id: 'quests', label: 'Quests & Rifts', ribbonLabel: 'Quests & Rifts', icon: SerafieScrollIcon },
+  { id: 'chests', label: 'Chests & Puzzles', ribbonLabel: 'Chests & Puzzles', icon: TreasureChestIcon },
+  { id: 'arena', label: 'Arena & Minigames', ribbonLabel: 'Arena & Minigames', icon: ColiseumArenaIcon },
   { id: 'items', label: 'Items & Shops', ribbonLabel: 'Items & Shops', icon: MirajewelEmporiumIcon },
-  { id: 'trophies', label: 'Trophies & Maxima', ribbonLabel: 'Trophies', icon: ChampionMedallionIcon },
+  { id: 'trophies', label: 'Trophies', ribbonLabel: 'Trophies', icon: ChampionMedallionIcon },
 ];
 
 const DRAWER_FOCUSABLE_SELECTOR = [
@@ -92,7 +92,6 @@ function ViewLoadingFallback({ label }: { label: string }) {
       <p className="font-storybook text-lg font-bold text-[var(--text-primary)]">
         Opening {label}…
       </p>
-      <p className="text-xs text-[var(--text-muted)]">Turning pages in the Grymoire Codex</p>
     </div>
   );
 }
@@ -132,7 +131,7 @@ function getSyncPillLabel(status: string, signedIn: boolean): string {
     case 'error':
       return 'Sync Paused';
     case 'conflict':
-      return 'Resolve Sync';
+      return 'Choose a Save';
     case 'saved':
       return 'Synced';
     default:
@@ -373,7 +372,7 @@ export function App() {
       ? 'Story Progress'
       : playstyle === 'platinum'
         ? 'Platinum Progress'
-        : 'Codex Progress';
+        : 'Guide Progress';
 
   return (
     <div className="min-h-screen overflow-x-clip text-[var(--text-primary)]">
@@ -419,7 +418,7 @@ export function App() {
             <button
               type="button"
               onClick={() => openOverlay('search')}
-              aria-label="Search Grymoire Codex (Ctrl+K)"
+              aria-label="Search the guide (Ctrl+K)"
               className="woff-btn-ghost woff-touch inline-flex items-center justify-center gap-1.5 px-2.5 text-xs font-semibold sm:px-3"
             >
               <Search className="h-4 w-4 shrink-0 text-[var(--accent-royal-strong)]" aria-hidden="true" />
@@ -818,10 +817,10 @@ export function App() {
 
       {/* Lazy Modals — Strict Single Active Overlay */}
       {effectiveOverlay === 'search' && (
-        <ModalErrorBoundary title="Search Grymoire Codex" onClose={() => closeOverlay()}>
+        <ModalErrorBoundary title="Search the Guide" onClose={() => closeOverlay()}>
           <Suspense
             fallback={
-              <ModalLoadingFallback title="Search Grymoire Codex" onClose={() => closeOverlay()} />
+              <ModalLoadingFallback title="Search the Guide" onClose={() => closeOverlay()} />
             }
           >
             <CommandPalette open={true} onClose={closeOverlay} onSelect={handleSearchSelect} />
@@ -830,10 +829,10 @@ export function App() {
       )}
 
       {effectiveOverlay === 'auth' && (
-        <ModalErrorBoundary title="Save & Cloud Sync" onClose={() => closeOverlay()}>
+        <ModalErrorBoundary title="Save & Sync" onClose={() => closeOverlay()}>
           <Suspense
             fallback={
-              <ModalLoadingFallback title="Save & Cloud Sync" onClose={() => closeOverlay()} />
+              <ModalLoadingFallback title="Save & Sync" onClose={() => closeOverlay()} />
             }
           >
             <AuthSyncModal open={true} onClose={() => closeOverlay()} />

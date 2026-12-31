@@ -29,25 +29,25 @@ export const PLAYSTYLE_OPTIONS: readonly PlaystyleOptionMeta[] = [
     id: 'story',
     label: 'Story / Casual · Zero Missables',
     shortLabel: 'Story / Casual',
-    tagline: 'Main story through True Ending + critical watchpoints',
+    tagline: 'Main story + every one-time warning',
     description:
-      'Focuses on Volumes I–IV through the True Ending while keeping every one-time watchpoint (Secret Quacheon 7 & irreversible switches) visible.',
+      'Follows Volumes I–IV through the full story while keeping every one-time chest and switch warning visible.',
   },
   {
     id: 'platinum',
     label: 'Platinum / Trophies',
     shortLabel: 'Platinum',
-    tagline: 'Every trophy & Gamerscore milestone for your edition',
+    tagline: 'Every trophy & Gamerscore goal for your platform',
     description:
-      'Tracks all platform trophies/achievements: Base + EX Dungeons & 100-Board Mastery on PS4/Steam, or full 1,000G Maxima milestones on Xbox/Switch.',
+      'Tracks 49 trophies or achievements on PS4, Vita, or Steam; 58 achievements (1,000G) on Xbox; or the matching 58 goals on Switch.',
   },
   {
     id: '100%',
     label: 'True 100%',
     shortLabel: 'True 100%',
-    tagline: 'Complete Grymoire Codex (Base + DLC + Maxima)',
+    tagline: 'Every chapter, Mirage, chest, quest & bonus fight',
     description:
-      'Tracks every single milestone across Base, Pre-Maxima DLC, and Maxima Endgame: 36 steps, 253 chests, 247 Mirages, 45 Interventions, 110 Coliseum bouts & all superbosses.',
+      'Tracks all 36 walkthrough steps, 253 chests, 247 Mirages, 45 quests, 110 arena bouts, and every optional challenge across editions.',
   },
 ];
 

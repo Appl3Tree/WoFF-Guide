@@ -16,6 +16,8 @@ interface BackupModalProps {
   onClose: () => void;
 }
 
+const BACKUP_TOO_LARGE = 'This backup is over 1 MB. Choose a smaller backup file.';
+
 function toFriendlyImportError(err: unknown): string {
   const raw = err instanceof Error ? err.message : '';
   const lower = raw.toLowerCase();
@@ -24,27 +26,15 @@ function toFriendlyImportError(err: unknown): string {
     return 'Your account changed while this window was open. Reopen Backup & Restore and try again.';
   }
   if (lower.includes('empty')) {
-    return 'No backup data was found. Choose a saved backup file or paste your backup text first.';
+    return 'This backup is empty. Choose a saved backup file or paste your backup text.';
   }
-  if (lower.includes('1 mb') || lower.includes('maximum allowed size')) {
-    return 'That backup exceeds the 1 MB size limit. Please choose a valid backup exported from this guide.';
+  if (lower.includes('1 mb')) {
+    return BACKUP_TOO_LARGE;
   }
   if (lower.includes('different guide')) {
-    return 'That backup belongs to a different guide and cannot be restored here.';
+    return 'That backup is from another guide. Choose a backup saved here.';
   }
-  if (lower.includes('unsupported') || lower.includes('version') || lower.includes('format')) {
-    return 'This backup file is not recognized or uses an unsupported format.';
-  }
-  if (
-    lower.includes('checklist') ||
-    lower.includes('notes') ||
-    lower.includes('disallowed') ||
-    lower.includes('invalid') ||
-    lower.includes('maximum of')
-  ) {
-    return 'This backup contains damaged or invalid entries and could not be restored.';
-  }
-  return 'Could not restore that backup. Please use an unmodified backup exported from this guide.';
+  return 'Invalid backup file. Use a backup saved from this guide without editing it.';
 }
 
 export function BackupModal({ open, onClose }: BackupModalProps) {
@@ -93,7 +83,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
       setStatusMessage('Backup file downloaded.');
     } catch {
       setErrorMessage(
-        'Could not create a backup file right now. Try copying backup text instead.',
+        'Could not save a backup file. If your notes are very long, shorten them and try again.',
       );
     }
   };
@@ -109,7 +99,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
       await navigator.clipboard.writeText(payload);
       setStatusMessage('Backup text copied to your clipboard.');
     } catch {
-      setErrorMessage('Could not copy automatically. Download a backup file instead.');
+      setErrorMessage('Could not copy the backup. Try saving a backup file instead.');
     }
   };
 
@@ -124,9 +114,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
     const authGen = openedAuthGenRef.current;
 
     if (file.size > MAX_IMPORT_BYTES) {
-      setErrorMessage(
-        'That backup exceeds the 1 MB size limit. Please choose a valid backup exported from this guide.',
-      );
+      setErrorMessage(BACKUP_TOO_LARGE);
       return;
     }
 
@@ -185,7 +173,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
       onClose={onClose}
       closeDisabled={busy}
       title="Backup & Restore Progress"
-      subtitle="Export a portable copy of your Grymoire Storybook Codex or restore from an earlier backup."
+      subtitle="Save a copy of your guide progress or load a backup you made earlier."
       maxWidthClass="max-w-xl"
     >
       <div className="space-y-5">
@@ -211,12 +199,10 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
 
         <section className="space-y-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
           <h3 className="font-storybook text-sm font-bold text-[var(--accent-royal-strong)]">
-            Export Current Progress
+            Save a Backup
           </h3>
           <p className="text-xs text-[var(--text-secondary)]">
-            Saves all completed walkthrough steps, Interventions, Miniventures, chest areas,
-            Murkrifts, Secret Areas, Champions, achievements, marginal notes, platform choice, and
-            reviewed watchpoints.
+            The backup includes your checked items, bookmarks, notes, and guide settings.
           </p>
           <div className="flex flex-wrap gap-2.5 pt-1">
             <button
@@ -226,7 +212,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
               className="woff-btn-primary woff-touch inline-flex items-center gap-2 px-4 py-2 text-xs disabled:opacity-60"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download Backup File</span>
+              <span>Save Backup File</span>
             </button>
             <button
               type="button"
@@ -261,7 +247,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
               }`}
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
-              <span>Choose Backup File</span>
+              <span>Load Backup File</span>
             </label>
           </div>
 
@@ -270,7 +256,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
               htmlFor="woff-backup-paste-input"
               className="block text-xs font-medium text-[var(--text-secondary)]"
             >
-              Or paste previously copied backup text:
+              Or paste backup text you copied earlier:
             </label>
             <textarea
               id="woff-backup-paste-input"
@@ -279,7 +265,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
               maxLength={MAX_IMPORT_BYTES}
               value={pasteText}
               onChange={(e) => setPasteText(e.target.value)}
-              placeholder="Paste exported backup text here…"
+              placeholder="Paste your backup here…"
               className="woff-control w-full resize-y px-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] disabled:opacity-60"
             />
             <div className="flex flex-wrap items-center gap-2">
@@ -312,8 +298,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
                 Reset All Progress
               </h3>
               <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                Clears every checked item, note, route bookmark, and reviewed watchpoint in this
-                codex.
+                Clears your checked items, notes, bookmarks, and reviewed warnings in this guide.
               </p>
             </div>
             {!confirmReset && (
@@ -332,7 +317,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
           {confirmReset && (
             <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--accent-rose)] pt-3">
               <p className="w-full text-xs font-semibold text-[var(--text-primary)]">
-                Are you sure? Export a backup first if you might want this playthrough back.
+                Save a backup first if you might want to restore this playthrough.
               </p>
               <button
                 type="button"

@@ -12,7 +12,7 @@ interface ScratchpadBoxProps {
 export function ScratchpadBox({
   noteKey,
   label,
-  placeholder = 'Storybook marginalia: jot missing Mirage boards, Arma Gem plans, chest reminders, or Champion Jewel notes…',
+  placeholder = 'Write a reminder for your playthrough…',
 }: ScratchpadBoxProps) {
   const { state, setNote, authGeneration, getAuthGeneration } = useGuideProgress();
   const savedText = state.notes[noteKey] ?? '';

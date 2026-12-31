@@ -348,7 +348,7 @@ export function ChestsAndPuzzlesView({
                 jiantOnly ? 'woff-btn-active' : 'woff-btn-ghost'
               }`}
             >
-              Jiant-Only Town Chests (9 / 8 Towns)
+              Jiant-Only Chests (9 in 8 Towns)
             </button>
             <button
               type="button"
@@ -358,7 +358,7 @@ export function ChestsAndPuzzlesView({
                 puzzlesOnly ? 'woff-btn-active' : 'woff-btn-ghost'
               }`}
             >
-              Puzzle Dungeons (12)
+              Puzzle Dungeons (14)
             </button>
             <button
               type="button"

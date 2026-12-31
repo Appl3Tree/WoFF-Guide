@@ -1985,7 +1985,7 @@ export const MINIGAMES: MinigameEntry[] = [
     "rules": "Press the matching face buttons appearing above Lann, Noctis, and Reynn to reel in fish and build your score; pressing a wrong button costs points during normal catches.",
     "trophyRequirement": "Hook and land Leviathan for 'Fishing Up a Dream' (10G Xbox / Maxima Checklist).",
     "mementoOrJewelRequirement": "Awards Noctis’s Champion Jewel directly at 20,000+ final points (ensure Mirajewel inventory < 99!).",
-    "baseVsMaximaNote": "10,000 vs. 20,000 Reconciliation: Reaching 10,000+ points during a run triggers the '!' Leviathan bite; successfully reeling in Leviathan adds the huge catch bonus that pushes your final score past 20,000 points — unlocking BOTH 'Fishing Up a Dream' and Noctis’s Champion Jewel in the same run!",
+    "baseVsMaximaNote": "How the 10,000 & 20,000 Point Milestones Work: Reaching 10,000+ points during a run triggers the '!' Leviathan bite; successfully reeling in Leviathan adds the huge catch bonus that pushes your final score past 20,000 final points — unlocking BOTH 'Fishing Up a Dream' and Noctis’s Champion Jewel in the same run!",
     "quickCues": [
       { "label": "Inventory Watchpoint", "value": "Keep Mirajewel inventory < 99 before starting!" },
       { "label": "Leviathan Trigger", "value": "10,000+ pts → '!' bite → 20,000+ final pts" },
@@ -3127,7 +3127,7 @@ export const WOFF_ACHIEVEMENTS: AchievementEntry[] = [
       "switch"
     ],
     "conditionSafe": "Cleared all Time Attacks in the Coliseum.",
-    "guideTip": "Beat the target clock on all required Coliseum Time Attacks (109 bouts have Time Attacks; #41 Nebula Nitwits does not). Lv. 99 mastered stacks (Ponini/Holy Dragon + Zapt/Ramuh★) with Death/Ultima/Spellstones + Behemonster crush every clock. Confirmed 30G on Xbox!",
+    "guideTip": "Beat the target clock on all required Coliseum Time Attacks (109 bouts have Time Attacks; #41 Nebula Nitwits does not). Lv. 99 mastered stacks (Ponini/Holy Dragon + Zapt/Ramuh★) with Death/Ultima/Spellstones + Behemonster crush every clock (worth 30G on Xbox One).",
     "tags": [
       "maxima",
       "postgame",

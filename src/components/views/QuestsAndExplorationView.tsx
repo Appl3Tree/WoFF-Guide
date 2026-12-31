@@ -334,7 +334,7 @@ export function QuestsAndExplorationView({
               maxLength={100}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter current tab by title, location, boss, reward, or requirement…"
-              aria-label="Filter quests and exploration records"
+              aria-label="Filter quests and exploration entries"
               className="woff-control w-full py-2.5 pl-9 pr-3 text-sm"
             />
           </div>

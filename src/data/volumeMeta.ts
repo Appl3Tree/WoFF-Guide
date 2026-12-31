@@ -31,7 +31,7 @@ export const GRYMOIRE_PRIMER_GUIDE: Record<
     bullets: [
       'Lilikin (M) sits in the middle of an L + M + S tower; Jiant (L) anchors the base of an L + M + S tower. Switch freely in towns — Jiant form is required to reach 9 elevated town treasure chests.',
       'Stability & Toppling: Heavy hits and Critical attacks shake a stack’s balance. Toppling an enemy stack cancels their combined stats and exposes individual Mirages for easy imprisming.',
-      'XL Mega Mirages (Behemonster, Bahamut★, Odin★, Leviathan★, Diabolos★, XG) replace both stacks temporarily using AP. Behemonster’s Last Stand + Revenge Blast trivializes nearly every postgame superboss.',
+      'XL Mega Mirages (Behemonster, Bahamut★, Odin★, Leviathan★, Diabolos★, XG) replace both stacks temporarily using AP (Ability Points). Behemonster’s Last Stand + Revenge Blast makes short work of nearly every postgame boss.',
       'Keep field utilities on hand in your Prism Case: Chill (freeze lava/water), Sizzle (burn brush/ice), Zap (power cranes/machinery), Smash (shatter boulders), Flutter (glide across gaps), Joyride (faster travel), and Stroll (passive walking bonus).',
     ],
     warning:
@@ -403,9 +403,9 @@ export const WALKTHROUGH_VOLUME_META: WalkthroughVolumeMeta[] = [
     chapterSpan: 'Prologue – Chapter 9',
     regions: 'Nine Wood Hills, Cornelia, Ice Region & Saronia',
     summary:
-      'Awaken in Nine Wood Hills, master Stacking and Prismtunities, unlock the Girl’s Tearoom and Coliseum, collect early Jiant town chests, clear all 20 Saronia Docks chests (including the Ghost Ship), and cross the Low Seas.',
+      'Start in Nine Wood Hills and follow the road through Cornelia, Icicle Ridge, and Saronia to the Low Seas.',
     watchpointBanner:
-      'JIANT TOWN CHESTS & SARONIA DOCKS: Switch to Jiant form in Cornelia, Sherlotta’s Solace, and Saronia Harbor (×2); Saronia Docks holds 20 exact chests (including 11 on the Ghost Ship and 3 Mimics).',
+      'You can return for anything you leave behind in these chapters. If a chest won’t open because your bag is full, use or sell a few copies of the item, then try again.',
     noteKey: 'vol-1',
     stepCount: 7,
     stepIds: ['vol1-01', 'vol1-02', 'vol1-03', 'vol1-04', 'vol1-05', 'vol1-06', 'vol1-07'],
@@ -420,9 +420,9 @@ export const WALKTHROUGH_VOLUME_META: WalkthroughVolumeMeta[] = [
     chapterSpan: 'Chapter 10 – Chapter 15',
     regions: 'Babil Region & Desert Region (Dragon Scars, Figaro, Mako Reactor 0)',
     summary:
-      'Unlock Maxima Avatar Change Champion Jewels after Mega Red Dragon, claim the first Keys of Prophecy, bring a Flan to Caravan for Her Jiggly Highness, clear Figaro’s Underground Prison, and conquer Mako Reactor 0.',
+      'Head through The Dragon Scars and Valley Seven, then explore Figaro’s Underground Prison and Mako Reactor 0.',
     watchpointBanner:
-      'CARAVAN FLAN TIP & EARLY JEWELS: Keep a Flan in your active party when visiting Caravan so “Her Jiggly Highness” appears, and check the Girl’s Tearoom after Mega Red Dragon for your first Champion Jewels.',
+      'When you reach Caravan, keep a Flan in your active party and talk to the girl by the Gate to start “Her Jiggly Highness.”',
     noteKey: 'vol-2',
     stepCount: 7,
     stepIds: ['vol2-01', 'vol2-02', 'vol2-03', 'vol2-04', 'vol2-05', 'vol2-06', 'vol2-07'],
@@ -474,10 +474,10 @@ export const WALKTHROUGH_VOLUME_META: WalkthroughVolumeMeta[] = [
   {
     volume: 5,
     volumeCode: 'Volume V · Maxima',
-    shortLabel: 'Postgame',
-    safeTitle: 'Volume V — EX Dungeons, 100-Board Mastery & Maxima Superbosses',
+    shortLabel: 'Vol. V',
+    safeTitle: 'Volume V — EX Dungeons, 100-Board Mastery & Maxima Bosses',
     realTitle: 'Volume V — EX Dungeons (XG), Garland, Immortal Dark Dragon & Enna Kros',
-    chapterSpan: 'Postgame & Maxima Endgame',
+    chapterSpan: 'After the Story',
     regions: 'EX Dungeons A/B/C/Z, Hidden Dungeon, Airship Seals & Coliseum',
     summary:
       'Grab the EXP Boost Mirajewel in EX Dungeon A, finish all 253 chests and XG in EX Dungeon Z, farm 100 Mirage Boards, collect all 20 Champion Jewels (incl. Noctis fishing), conquer Maxima’s superbosses, and sweep Coliseum Time Attacks.',

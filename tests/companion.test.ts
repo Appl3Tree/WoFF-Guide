@@ -315,7 +315,7 @@ describe('Phase 5 Playstyle Modes, Safe-to-Advance Pre-Cutoff Gates, Companion M
       ['Man in Rags', 'vol2-05'],
       ['Arcarmament', 'vol4-08'],
       ['Timewalk', 'vol5-06'],
-      ['Full-Inventory Chest Rule', 'vol1-01'],
+      ['chest bag 99', 'vol1-01'],
       ['Irreversible Slip 3 Switch', 'vol1-06'],
     ]) {
       const res = runSearchWithTotal(safeIndex, query, 15);

@@ -38,6 +38,7 @@ export type GrymoireRegion =
   | 'Besaid Region'
   | 'Nonary Region'
   | 'Castle Exnine'
+  | 'Girl’s Tearoom'
   | 'Girl’s Tearoom & EX'
   | 'Coliseum'
   | 'Airship World Map'
