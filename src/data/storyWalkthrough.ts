@@ -301,7 +301,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       tactics: [
         'Keep the Warrior of Light medal equipped for “Where Art Thou, Smoochy-Poo?” and finish Princess Goblin★ with Oversoul for “Love Tap.” You can replay this quest for free if you miss the finishing blow.',
         'The quest battle won’t let you catch Princess Goblin★. After the quest, look for her in the Cornelia Region and inflict Blind to catch her. If you beat her there instead, you can fight her again at the Coliseum.',
-        'Catch Babyhemoth and Moogle here. The Branch 2 Sharqual Murkrift is Lv. 12–13 (varies across guides). Return around Lv. 14 with Thunder for damage and Fire to open a Prismtunity.',
+        'Catch Babyhemoth and Moogle here. The Branch 2 Sharqual Murkrift is Lv. 13. Return around Lv. 14 with Thunder for damage and Fire to open a Prismtunity.',
       ],
       linkedMirageIds: ['mir-070', 'mir-076', 'mir-080', 'mir-086', 'mir-104', 'mir-217'],
       linkedInterventionIds: ['int-01', 'int-02'],

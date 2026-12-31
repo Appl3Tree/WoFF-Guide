@@ -2582,7 +2582,7 @@ export const MURKRIFTS: MurkriftEntry[] = [
     "name": "Pyreglow Forest Murkrift (Sharqual)",
     "scope": "Dungeon",
     "location": "Pyreglow Forest — Branch 2",
-    "recommendedLevel": "12–13 (varies across guides)",
+    "recommendedLevel": 13,
     "mirages": "Sharqual ×4",
     "prismtunity": "Use fire attacks.",
     "unlockNote": "Ideal candidate for 'Sweet Revenge' once your stacks hit Lv. 14+.",

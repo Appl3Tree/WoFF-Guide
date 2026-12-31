@@ -2431,7 +2431,7 @@ export const WOFF_ACHIEVEMENTS: AchievementEntry[] = [
       "switch"
     ],
     "conditionSafe": "Defeated your first murkrift Mirage.",
-    "guideTip": "Clear any of the 19 Base Murkrifts. The earliest is the Sharqual Murkrift in Pyreglow Forest Branch 2, Lv. 12–13 (varies across guides).",
+    "guideTip": "Clear any of the 19 Base Murkrifts. The earliest is the Lv. 13 Sharqual Murkrift in Pyreglow Forest Branch 2.",
     "tags": [
       "base"
     ]
