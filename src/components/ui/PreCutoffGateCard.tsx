@@ -32,11 +32,12 @@ export function PreCutoffGateCard({
     ? remainingIds
     : remainingIds.slice(0, INITIAL_VISIBLE_COUNT);
 
+  const isPermanentCutoff = gate.recoveryStatus === 'permanent';
   const calloutClass = isSafeToAdvance
     ? 'woff-callout-emerald'
-    : gate.recoveryStatus === 'permanent' || gate.id === 'gate-41-interventions-salvation'
-      ? 'woff-callout-rose'
-      : 'woff-callout-prism';
+    : isPermanentCutoff
+      ? 'woff-callout-rose woff-cutoff-active'
+      : 'woff-callout-prism woff-cutoff-active';
 
   return (
     <section
@@ -53,15 +54,23 @@ export function PreCutoffGateCard({
             />
           ) : (
             <ShieldAlert
-              className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-rose-strong)]"
+              className={`mt-0.5 h-5 w-5 shrink-0 ${
+                isPermanentCutoff
+                  ? 'text-[var(--accent-rose-strong)]'
+                  : 'text-[var(--accent-prism-strong)]'
+              }`}
               aria-hidden="true"
             />
           )}
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-center gap-1.5">
               <span
-                className={`rounded-full px-2.5 py-0.5 font-storybook text-[11px] font-bold uppercase tracking-wider ${
-                  isSafeToAdvance ? 'woff-badge-emerald' : 'woff-badge-rose'
+                className={`rounded-full px-2.5 py-0.5 font-storybook text-[11px] font-semibold uppercase tracking-wider ${
+                  isSafeToAdvance
+                    ? 'woff-badge-emerald'
+                    : isPermanentCutoff
+                      ? 'woff-badge-rose'
+                      : 'woff-badge-prism'
                 }`}
               >
                 {isSafeToAdvance
@@ -69,7 +78,7 @@ export function PreCutoffGateCard({
                   : `Before You Leave · ${remainingIds.length} Open`}
               </span>
               <span
-                className={`${recoveryMeta.badgeClass} rounded-full px-2.5 py-0.5 text-[11px] font-bold`}
+                className={`${recoveryMeta.badgeClass} rounded-full px-2.5 py-0.5 text-[11px] font-semibold`}
               >
                 {gate.recoveryLabel}
               </span>
@@ -92,7 +101,7 @@ export function PreCutoffGateCard({
         value={doneCount}
         max={totalCount}
         ariaLabel={`${gate.title} readiness`}
-        tone={isSafeToAdvance ? 'mint' : 'rose'}
+        tone={isSafeToAdvance ? 'mint' : isPermanentCutoff ? 'rose' : 'gold'}
         size="sm"
         className="mt-3"
       />

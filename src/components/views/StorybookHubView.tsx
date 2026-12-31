@@ -23,15 +23,13 @@ import {
   CRITICAL_WATCHPOINTS,
   GRYMOIRE_PRIMER_GUIDE,
   MIRAGE_TOTAL_COUNT,
+  STORY_STEP_BRIEF_META,
   WALKTHROUGH_VOLUME_META,
 } from '../../data/volumeMeta';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { parseRouteBookmark } from '../../lib/storage';
 import type { ActiveView, GuidePlatform } from '../../types/guide';
-import {
-  StarlightPrismProgress,
-  type PrismProgressTone,
-} from '../svg/StarlightPrismProgress';
+import { StarlightPrismProgress } from '../svg/StarlightPrismProgress';
 import { TrueEndingAndExFlowSvg } from '../svg/TrueEndingAndExFlowSvg';
 import { GameEmblem } from '../ui/GameEmblem';
 import {
@@ -44,7 +42,6 @@ import {
   SerafieScrollIcon,
   TreasureChestIcon,
 } from '../ui/GameIcons';
-import { MirageSizePin } from '../ui/MirageSizePin';
 import { PlaystyleModeSelector } from '../ui/PlaystyleModeSelector';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
@@ -98,12 +95,15 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
     const manual = parseRouteBookmark(state.preferences.routeBookmark);
     if (manual) {
       const volMeta = WALKTHROUGH_VOLUME_META.find((v) => v.volume === manual.volume);
+      const stepBrief = STORY_STEP_BRIEF_META.find((s) => s.id === manual.stepId);
       return {
         volume: manual.volume,
         stepId: manual.stepId,
         isManual: true,
         ctaLabel: 'Continue Your Adventure',
-        caption: `Pinned bookmark · ${volMeta?.shortLabel ?? `Vol. ${manual.volume}`} (${manual.stepId})`,
+        caption: stepBrief
+          ? `Pinned bookmark · ${volMeta?.shortLabel ?? `Vol. ${manual.volume}`} (${stepBrief.chapterLabel})`
+          : `Pinned bookmark · ${volMeta?.shortLabel ?? `Vol. ${manual.volume}`}`,
       };
     }
 
@@ -160,106 +160,70 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
   const ledgerRows: {
     label: string;
     detail: string;
-    value: number;
-    max: number;
     view: ActiveView;
     anchorId?: string;
-    tone?: PrismProgressTone;
   }[] = [
     {
       label: 'Story Walkthrough',
-      detail: `${summary.storyDone} / ${summary.storyTotal} steps`,
-      value: summary.storyDone,
-      max: summary.storyTotal,
+      detail: `${summary.storyDone}/${summary.storyTotal} steps`,
       view: 'walkthrough',
-      tone: 'sky',
     },
     {
       label: 'Mirage Manual',
       detail: `${summary.baseMiragesDone}/${summary.baseMiragesTotal} Base · ${summary.miragesDone}/${summary.miragesTotal}`,
-      value: summary.miragesDone,
-      max: summary.miragesTotal,
       view: 'mirages',
-      tone: 'mint',
     },
     {
       label: 'Mastered Boards',
-      detail: `${summary.boardsMasteredDone} / ${summary.boardsGoalTarget} Goal (${summary.boardsTotal} total)`,
-      value: Math.min(summary.boardsMasteredDone, summary.boardsGoalTarget),
-      max: summary.boardsGoalTarget,
+      detail: `${summary.boardsMasteredDone}/${summary.boardsGoalTarget} goal (${summary.boardsTotal} total)`,
       view: 'mirages',
       anchorId: 'caretaker-planner',
-      tone: 'gold',
     },
     {
       label: 'Treasure Chests',
-      detail: `${summary.chestsOpened} / ${summary.chestsTotal} chests (${summary.chestAreasDone}/${summary.chestAreasTotal} areas)`,
-      value: summary.chestsOpened,
-      max: summary.chestsTotal,
+      detail: `${summary.chestsOpened}/${summary.chestsTotal} (${summary.chestAreasDone}/${summary.chestAreasTotal} areas)`,
       view: 'chests',
-      tone: 'gold',
     },
     {
       label: 'Puzzle Switches & Seals',
-      detail: `${summary.switchesDone} / ${summary.switchesTotal} (${summary.sealsDone}/${summary.sealsTotal} Seals)`,
-      value: summary.switchesDone,
-      max: summary.switchesTotal,
+      detail: `${summary.switchesDone}/${summary.switchesTotal} (${summary.sealsDone}/${summary.sealsTotal} Seals)`,
       view: 'chests',
       anchorId: 'chests-tab-switches',
-      tone: 'mint',
     },
     {
       label: 'Intervention Quests',
-      detail: `${summary.interventionsDone} / ${summary.interventionsTotal} (${summary.baseInterventionsDone}/41 Base)`,
-      value: summary.interventionsDone,
-      max: summary.interventionsTotal,
+      detail: `${summary.interventionsDone}/${summary.interventionsTotal} (${summary.baseInterventionsDone}/41 Base)`,
       view: 'quests',
       anchorId: 'quests-tab-interventions',
-      tone: 'sky',
     },
     {
       label: 'Miniventures',
-      detail: `${summary.miniventuresDone} / ${summary.miniventuresTotal} requests`,
-      value: summary.miniventuresDone,
-      max: summary.miniventuresTotal,
+      detail: `${summary.miniventuresDone}/${summary.miniventuresTotal} requests`,
       view: 'quests',
       anchorId: 'quests-tab-miniventures',
-      tone: 'sky',
     },
     {
       label: 'Murkrifts',
-      detail: `${summary.murkriftsDone} / ${summary.murkriftsTotal} rifts`,
-      value: summary.murkriftsDone,
-      max: summary.murkriftsTotal,
+      detail: `${summary.murkriftsDone}/${summary.murkriftsTotal} rifts`,
       view: 'quests',
       anchorId: 'quests-tab-murkrifts',
-      tone: 'rose',
     },
     {
       label: 'Secret Areas',
-      detail: `${summary.secretAreasDone} / ${summary.secretAreasTotal} hidden zones`,
-      value: summary.secretAreasDone,
-      max: summary.secretAreasTotal,
+      detail: `${summary.secretAreasDone}/${summary.secretAreasTotal} hidden zones`,
       view: 'quests',
       anchorId: 'quests-tab-secrets',
-      tone: 'mint',
     },
     {
       label: 'Champions',
-      detail: `${summary.championsDone} / ${summary.championsTotal} (${summary.baseChampionsDone}/14 Base Medals)`,
-      value: summary.championsDone,
-      max: summary.championsTotal,
+      detail: `${summary.championsDone}/${summary.championsTotal} (${summary.baseChampionsDone}/14 Base)`,
       view: 'arena',
-      tone: 'gold',
     },
     {
       label: 'Coliseum Bouts',
-      detail: `${summary.coliseumDone} / ${summary.coliseumTotal} bouts`,
-      value: summary.coliseumDone,
-      max: summary.coliseumTotal,
+      detail: `${summary.coliseumDone}/${summary.coliseumTotal} bouts`,
       view: 'arena',
       anchorId: 'arena-tab-coliseum',
-      tone: 'sky',
     },
     {
       label:
@@ -270,117 +234,48 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
             : state.preferences.platform === 'switch'
               ? 'Switch Completion Checklist'
               : 'Steam Achievements',
-      detail: `${summary.achievementsDone} / ${summary.achievementsTotal}${
+      detail: `${summary.achievementsDone}/${summary.achievementsTotal}${
         state.preferences.platform !== 'switch'
           ? summary.platinumDone
             ? ' · Platinum ★'
             : ' core'
           : ''
       }`,
-      value: summary.achievementsDone,
-      max: summary.achievementsTotal,
       view: 'trophies',
-      tone: 'gold',
     },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Illustrated Two-Column Storybook Cover Spread */}
-      <section className="woff-storybook-plaque woff-cover-spread p-5 sm:p-6">
-        <div className="grid gap-5 xl:grid-cols-12 xl:items-center">
-          {/* Left Page of Cover Spread — Main-Menu Title Emblem (WORLD OF FINAL FANTASY overlaps the Crystal-Key & Mirage Totem) */}
-          <div className="woff-cover-emblem-stage flex flex-col items-center justify-center p-3 sm:p-4 xl:col-span-6">
-            <GameEmblem />
+      {/* Storybook Hub cover spread — the only stitched hero surface */}
+      <section className="woff-folio woff-cover-spread p-6 sm:p-8">
+        <div className="grid gap-6 md:grid-cols-12 md:items-center">
+          <div className="flex items-center justify-center md:col-span-5">
+            <GameEmblem className="max-w-[360px]" />
           </div>
 
-          {/* Right Page of Cover Spread — Adventure Summary & Live Progress Bookplate */}
-          <div className="woff-bookplate flex flex-col justify-between gap-4 p-4 sm:p-5 xl:col-span-6">
-            <div className="space-y-2.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="woff-chapter-ribbon">
-                  <GrymoireStorybookIcon className="h-4 w-4 shrink-0" />
-                  <span>Illustrated Storybook</span>
-                </span>
-                <span className="woff-badge-emerald rounded-full px-2.5 py-0.5 text-xs font-bold">
-                  Zero Permanent Missables
-                </span>
-                <span
-                  className="inline-flex items-center gap-1"
-                  aria-label="Mirage Stack tiers S, M, L"
-                >
-                  <MirageSizePin size="S" />
-                  <MirageSizePin size="M" />
-                  <MirageSizePin size="L" />
-                </span>
-              </div>
-
-              <h2 className="font-storybook text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-                Your 100% Play-Along Guide for Base &amp; Maxima
+          <div className="space-y-4 md:col-span-7">
+            <div className="space-y-2">
+              <p className="font-storybook text-xs font-semibold uppercase tracking-wider text-[var(--accent-prism-strong)]">
+                Base Game &amp; Maxima
+              </p>
+              <h2 className="font-storybook text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+                Your Play-Along Guide to Grymoire
               </h2>
-
-              <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-                Track all 36 chronological walkthrough milestones, 253 exact treasure chests across
-                38 areas, {MIRAGE_TOTAL_COUNT} Mirage Manual entries, 100-board Legendary Caretaker
-                mastery, 45 Interventions, 35 Miniventures, 20 Champions, and platform-specific
-                trophies with inline zero-redirect dossiers.
+              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                Follow the story step by step with zero permanent missables — open all 253 treasure
+                chests and track {MIRAGE_TOTAL_COUNT} Mirages, 100-board mastery, Interventions,
+                Champions, and trophies in one place.
               </p>
             </div>
 
-            {/* Live Adventure Bookplate Stamps */}
-            <div className="space-y-2.5 rounded-xl border-2 border-dashed border-[var(--border-gilt-soft)] bg-[var(--bg-folio)] p-3">
-              <div className="flex flex-wrap items-center justify-between gap-1.5">
-                <span className="woff-codex-flourish">
-                  {activePlaystyleMeta.shortLabel} Bookplate
-                </span>
-                <span className="whitespace-nowrap font-mono text-sm font-bold tabular-nums text-[var(--accent-royal-strong)]">
-                  {summary.overallPercent}% ({summary.overallDone}/{summary.overallTotal})
-                </span>
-              </div>
-
-              <StarlightPrismProgress
-                value={summary.overallDone}
-                max={summary.overallTotal}
-                ariaLabel="Overall Grymoire storybook completion"
-                tone="gold"
-              />
-
-              <div className="grid grid-cols-3 gap-2 pt-0.5 text-center">
-                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1.5">
-                  <p className="font-mono text-xs font-bold tabular-nums text-[var(--accent-royal-strong)]">
-                    {summary.storyDone}/{summary.storyTotal}
-                  </p>
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
-                    Story
-                  </p>
-                </div>
-                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1.5">
-                  <p className="font-mono text-xs font-bold tabular-nums text-[var(--accent-emerald-strong)]">
-                    {summary.miragesDone}/{summary.miragesTotal}
-                  </p>
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
-                    Mirages
-                  </p>
-                </div>
-                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1.5">
-                  <p className="font-mono text-xs font-bold tabular-nums text-[var(--accent-prism-strong)]">
-                    {summary.chestsOpened}/{summary.chestsTotal}
-                  </p>
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
-                    Chests
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Primary Walkthrough Ribbon CTA */}
             <div className="space-y-1.5">
               <button
                 type="button"
                 onClick={() =>
                   onNavigateView('walkthrough', continueTarget.volume, continueTarget.stepId)
                 }
-                className="woff-btn-gold woff-touch inline-flex w-full items-center justify-center gap-2.5 px-5 py-3 text-sm sm:text-base"
+                className="woff-btn-primary woff-touch inline-flex w-full items-center justify-center gap-2 px-5 py-3 text-sm sm:w-auto sm:text-base"
               >
                 {continueTarget.isManual ? (
                   <Bookmark className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -390,110 +285,69 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                 <span>{continueTarget.ctaLabel}</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
-              <p className="text-center text-xs text-[var(--text-muted)]">
-                {continueTarget.caption}
-              </p>
+              <p className="text-xs text-[var(--text-muted)]">{continueTarget.caption}</p>
             </div>
-          </div>
-        </div>
 
-        {/* Postscript 41-Intervention Pre-Boss Gate Banner */}
-        <div
-          className={`mt-5 flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between ${
-            gateCleared ? 'woff-callout-emerald' : 'woff-callout-rose'
-          }`}
-        >
-          <div className="flex items-start gap-3">
-            {gateCleared ? (
-              <CheckCircle2
-                className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-emerald-strong)]"
-                aria-hidden="true"
-              />
-            ) : (
-              <ShieldAlert
-                className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-rose-strong)]"
-                aria-hidden="true"
-              />
-            )}
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-storybook text-base font-bold text-[var(--text-primary)]">
-                  Postscript 41-Intervention Pre-Boss Gate
-                </h3>
-                <span
-                  className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-medium tabular-nums ${
-                    gateCleared ? 'woff-badge-emerald' : 'woff-badge-rose'
-                  }`}
-                >
-                  {summary.baseInterventionsDone} / {BASE_INTERVENTION_COUNT} Base Interventions
+            <div className="woff-rule-t space-y-1.5 pt-3">
+              <div className="flex items-baseline justify-between gap-2 text-xs">
+                <span className="font-semibold text-[var(--text-secondary)]">
+                  {activePlaystyleMeta.shortLabel} Progress
+                </span>
+                <span className="font-mono font-medium tabular-nums text-[var(--accent-royal-strong)]">
+                  {summary.overallPercent}% ({summary.overallDone}/{summary.overallTotal})
                 </span>
               </div>
-              <p className="text-xs text-[var(--text-secondary)] sm:text-sm">
-                {gateCleared
-                  ? 'All 41 Base Intervention Quests are cleared — EX Dungeons A, B, and C unlock immediately upon completing Operation Salvation!'
-                  : 'Complete all 41 Base Intervention Quests (82 Arma Gems) BEFORE telling Serafie “Yes” for Operation Salvation so EX Dungeons A, B, and C open immediately without re-fighting the final boss.'}
-              </p>
               <StarlightPrismProgress
-                value={summary.baseInterventionsDone}
-                max={BASE_INTERVENTION_COUNT}
-                ariaLabel="Base Intervention Quests cleared toward the 41-quest gate"
-                tone={gateCleared ? 'mint' : 'rose'}
-                className="mt-2 max-w-md"
+                value={summary.overallDone}
+                max={summary.overallTotal}
+                ariaLabel="Overall Grymoire completion percentage"
+                tone="gold"
               />
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => onNavigateView('quests')}
-            className="woff-btn-ghost woff-touch inline-flex shrink-0 items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-bold"
-          >
-            <SerafieScrollIcon className="h-4 w-4 shrink-0" />
-            <span>Open Interventions</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
         </div>
+      </section>
 
-        {/* 3-Way Playstyle Mode Selector + Live Next Watchpoint Cutoff */}
-        <div className="woff-stitch-t mt-5 space-y-3 pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 className="font-storybook text-base font-bold text-[var(--text-primary)]">
-                Playstyle Mode
-              </h3>
-              <p className="text-xs text-[var(--text-secondary)]">
-                Recalculates completion totals and tailors your walkthrough while NEVER hiding
-                one-time watchpoints or pre-cutoff gates.
-              </p>
-            </div>
-            {nextCutoff ? (
-              <button
-                type="button"
-                onClick={() =>
-                  onNavigateView('walkthrough', nextCutoff.gate.volume, nextCutoff.gate.stepId)
-                }
-                className="woff-badge-prism woff-touch inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold"
-              >
-                <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>
-                  Next Cutoff: Vol. {nextCutoff.gate.volume} ({nextCutoff.remainingIds.length} open)
-                </span>
-              </button>
-            ) : (
-              <span className="woff-badge-emerald inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>All Pre-Cutoff Gates Safe to Advance</span>
-              </span>
-            )}
+      {/* Playstyle mode selector */}
+      <section className="woff-folio space-y-3 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="font-storybook text-base font-bold text-[var(--text-primary)]">
+              How Do You Want to Play?
+            </h3>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Tailors your walkthrough and completion totals while keeping every one-time watchpoint
+              visible.
+            </p>
           </div>
-
-          <PlaystyleModeSelector
-            value={playstyle}
-            onChange={setPlaystyle}
-            variant="cards"
-            ariaLabel="Hub playstyle mode selector"
-          />
+          {nextCutoff ? (
+            <button
+              type="button"
+              onClick={() =>
+                onNavigateView('walkthrough', nextCutoff.gate.volume, nextCutoff.gate.stepId)
+              }
+              className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[var(--accent-prism-strong)]"
+            >
+              <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>
+                Next Watchpoint: Vol. {nextCutoff.gate.volume} ({nextCutoff.remainingIds.length}{' '}
+                open)
+              </span>
+            </button>
+          ) : (
+            <span className="woff-badge-emerald inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>All Pre-Cutoff Gates Clear</span>
+            </span>
+          )}
         </div>
+
+        <PlaystyleModeSelector
+          value={playstyle}
+          onChange={setPlaystyle}
+          variant="cards"
+          ariaLabel="Hub playstyle mode selector"
+        />
       </section>
 
       {/* Two-Page Illustrated Spread */}
@@ -514,7 +368,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                   </p>
                 </div>
               </div>
-              <span className="woff-badge-royal rounded-full px-3 py-1 font-mono text-xs font-medium tabular-nums">
+              <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-muted)]">
                 {summary.storyDone}/{summary.storyTotal} ({summary.storyPercent}%)
               </span>
             </div>
@@ -532,7 +386,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                 return (
                   <article
                     key={vol.volume}
-                    className={`rounded-2xl border-2 p-4 transition-colors ${
+                    className={`rounded-xl border p-4 transition-colors ${
                       isActive
                         ? 'border-[var(--accent-royal)] bg-[var(--accent-royal-soft)]'
                         : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)]'
@@ -692,41 +546,23 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                   </p>
                 </div>
               </div>
-              <span className="font-mono text-2xl font-medium tabular-nums text-[var(--accent-royal-strong)]">
-                {summary.overallPercent}%
+              <span className="font-mono text-sm font-medium tabular-nums text-[var(--text-muted)]">
+                {summary.overallDone}/{summary.overallTotal}
               </span>
             </div>
 
-            <StarlightPrismProgress
-              value={summary.overallDone}
-              max={summary.overallTotal}
-              ariaLabel="Overall Grymoire completion percentage"
-              tone="gold"
-              className="mb-4"
-            />
-
-            <div className="space-y-2.5">
+            <div className="divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
               {ledgerRows.map((row) => (
                 <button
                   key={row.label}
                   type="button"
                   onClick={() => onNavigateView(row.view, undefined, row.anchorId)}
-                  className="woff-btn-ghost woff-touch block w-full p-3 text-left"
+                  className="woff-touch flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-[var(--bg-folio)]"
                 >
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-bold text-[var(--text-primary)]">{row.label}</span>
-                    <span className="font-mono text-[11px] font-medium tabular-nums text-[var(--text-secondary)]">
-                      {row.detail}
-                    </span>
-                  </div>
-                  <StarlightPrismProgress
-                    value={row.value}
-                    max={row.max}
-                    ariaLabel={`${row.label} progress`}
-                    tone={row.tone ?? 'sky'}
-                    size="sm"
-                    className="mt-2"
-                  />
+                  <span className="font-semibold text-[var(--text-primary)]">{row.label}</span>
+                  <span className="font-mono text-[11px] font-medium tabular-nums text-[var(--text-secondary)]">
+                    {row.detail}
+                  </span>
                 </button>
               ))}
             </div>
@@ -811,34 +647,85 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <AlertTriangle
-                  className="h-4 w-4 text-[var(--accent-rose-strong)]"
+                  className="h-4 w-4 text-[var(--accent-prism-strong)]"
                   aria-hidden="true"
                 />
                 <h2 className="font-storybook text-lg font-bold text-[var(--text-primary)]">
-                  8 Critical Watchpoints
+                  8 Key Watchpoints
                 </h2>
               </div>
-              <span className="woff-badge-prism rounded-full px-2.5 py-0.5 font-mono text-xs font-medium tabular-nums">
+              <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-muted)]">
                 {reviewedSet.size}/{CRITICAL_WATCHPOINTS.length} reviewed
               </span>
+            </div>
+
+            {/* Postscript 41-Intervention Pre-Boss Gate summary */}
+            <div
+              className={`mb-3.5 flex flex-col gap-2.5 p-3.5 ${
+                gateCleared ? 'woff-callout-emerald' : 'woff-callout-prism woff-cutoff-active'
+              }`}
+            >
+              <div className="flex items-start gap-2.5">
+                {gateCleared ? (
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-emerald-strong)]"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <ShieldAlert
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-prism-strong)]"
+                    aria-hidden="true"
+                  />
+                )}
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <h3 className="font-storybook text-sm font-bold text-[var(--text-primary)]">
+                      41-Intervention Pre-Boss Gate
+                    </h3>
+                    <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
+                      {summary.baseInterventionsDone}/{BASE_INTERVENTION_COUNT} Base
+                    </span>
+                  </div>
+                  <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {gateCleared
+                      ? 'All 41 Base Intervention Quests are cleared — EX Dungeons A, B, and C open immediately after Operation Salvation.'
+                      : 'Finish all 41 Base Interventions (82 Arma Gems) before telling Serafie “Yes” for Operation Salvation so EX Dungeons A, B, and C open without re-fighting the final boss.'}
+                  </p>
+                  <StarlightPrismProgress
+                    value={summary.baseInterventionsDone}
+                    max={BASE_INTERVENTION_COUNT}
+                    ariaLabel="Base Intervention Quests cleared toward the 41-quest gate"
+                    tone={gateCleared ? 'mint' : 'gold'}
+                    size="sm"
+                    className="mt-1.5"
+                  />
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigateView('quests')}
+                className="woff-btn-ghost woff-touch inline-flex items-center justify-center gap-1.5 self-start px-3 py-1.5 text-xs font-semibold"
+              >
+                <SerafieScrollIcon className="h-4 w-4 shrink-0" />
+                <span>Open Interventions</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
             </div>
 
             <div className="space-y-2.5">
               {CRITICAL_WATCHPOINTS.map((wp) => {
                 const reviewed = reviewedSet.has(wp.id);
                 const severityBadge =
-                  wp.severity === 'high'
+                  wp.recoveryStatus === 'permanent'
                     ? 'woff-badge-rose'
-                    : wp.severity === 'medium'
+                    : wp.severity === 'high' || wp.severity === 'medium'
                       ? 'woff-badge-prism'
-                      : 'woff-badge-royal';
+                      : 'woff-badge-muted';
                 return (
                   <div
                     key={wp.id}
-                    className={`rounded-xl border p-3 transition-colors ${
-                      reviewed
-                        ? 'border-[var(--border-subtle)] bg-[var(--bg-inset)] opacity-85'
-                        : 'border-[var(--border-control)] bg-[var(--bg-elevated)]'
+                    className={`rounded-xl border border-[var(--border-subtle)] p-3 transition-colors ${
+                      reviewed ? 'bg-[var(--bg-inset)] opacity-85' : 'bg-[var(--bg-elevated)]'
                     }`}
                   >
                     <div className="flex items-start gap-2">
@@ -850,7 +737,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                       <div className="min-w-0 flex-1 space-y-1.5 pt-1">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span
-                            className={`${severityBadge} rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider`}
+                            className={`${severityBadge} rounded-md px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider`}
                           >
                             {wp.severity === 'high'
                               ? 'Priority'
@@ -859,7 +746,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
                                 : 'Reassurance'}
                           </span>
                           <span
-                            className={`${RECOVERY_BADGE_META[wp.recoveryStatus].badgeClass} rounded-md px-1.5 py-0.5 text-[10px] font-bold`}
+                            className={`${RECOVERY_BADGE_META[wp.recoveryStatus].badgeClass} rounded-md px-1.5 py-0.5 text-[11px] font-medium`}
                           >
                             {wp.recoveryLabel}
                           </span>
@@ -898,7 +785,7 @@ export function StorybookHubView({ onNavigateView }: StorybookHubViewProps) {
       </div>
 
       {/* Full-Width Collapsible True Ending & EX Dungeon Flowchart */}
-      <section className="woff-storybook-plaque p-5 sm:p-6">
+      <section className="woff-folio p-5 sm:p-6">
         <details open className="woff-details group">
           <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 font-storybook text-lg font-bold text-[var(--text-primary)]">
             <span className="inline-flex items-center gap-2">

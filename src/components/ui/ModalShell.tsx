@@ -183,9 +183,9 @@ export function ModalShell({
         aria-labelledby={titleId}
         aria-describedby={subtitle ? descId : undefined}
         tabIndex={-1}
-        className={`woff-folio woff-gilt-rule relative flex max-h-[90vh] w-full ${maxWidthClass} flex-col overflow-hidden`}
+        className={`woff-folio relative flex max-h-[90vh] w-full ${maxWidthClass} flex-col overflow-hidden shadow-xl`}
       >
-        <div className="flex items-start justify-between gap-3 border-b-2 border-dashed border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3.5 sm:px-5">
+        <div className="flex items-start justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3.5 sm:px-5">
           <div className="min-w-0 flex-1">
             <h2
               id={titleId}

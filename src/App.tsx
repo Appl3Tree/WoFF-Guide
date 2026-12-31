@@ -20,7 +20,6 @@ import {
   X,
 } from 'lucide-react';
 import { PrismStackCrest } from './components/svg/PrismStackCrest';
-import { StarlightPrismProgress } from './components/svg/StarlightPrismProgress';
 import {
   ChampionMedallionIcon,
   ColiseumArenaIcon,
@@ -58,8 +57,6 @@ const SyncConflictModal = lazy(() => import('./components/ui/SyncConflictModal')
 
 type OverlayKind = 'none' | 'search' | 'auth' | 'backup' | 'drawer';
 
-const VOLUME_ROMAN: readonly string[] = ['I', 'II', 'III', 'IV', 'V'];
-
 const NAV_TABS: readonly {
   id: ActiveView;
   label: string;
@@ -89,7 +86,7 @@ function ViewLoadingFallback({ label }: { label: string }) {
     <div
       role="status"
       aria-live="polite"
-      className="woff-storybook-plaque flex min-h-[240px] flex-col items-center justify-center gap-2.5 p-8 text-center"
+      className="woff-folio flex min-h-[240px] flex-col items-center justify-center gap-2.5 p-8 text-center"
     >
       <PrismStackCrest size={42} />
       <p className="font-storybook text-lg font-bold text-[var(--text-primary)]">
@@ -370,31 +367,38 @@ export function App() {
 
   const isDark = state.preferences.theme === 'dark';
   const spoilerSafe = state.preferences.spoilerSafe;
+  const syncLabel = getSyncPillLabel(syncStatus, Boolean(user));
+  const progressTitle =
+    playstyle === 'story'
+      ? 'Story Progress'
+      : playstyle === 'platinum'
+        ? 'Platinum Progress'
+        : 'Codex Progress';
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[var(--bg-ground)] text-[var(--text-primary)]">
+    <div className="min-h-screen overflow-x-clip text-[var(--text-primary)]">
       <a
         href="#woff-main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-xl focus:border-2 focus:border-[var(--book-outline)] focus:bg-[var(--accent-royal-btn)] focus:px-4 focus:py-2 focus:font-storybook focus:text-sm focus:font-bold focus:text-[var(--accent-royal-ink)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-[var(--accent-royal-btn)] focus:px-4 focus:py-2 focus:font-storybook focus:text-sm focus:font-semibold focus:text-[var(--accent-royal-ink)]"
       >
         Skip to main content
       </a>
 
-      {/* Slim Sticky Hardcover Storybook Masthead */}
+      {/* Single-row sticky topbar */}
       <header inert={effectiveOverlay !== 'none'} className="woff-masthead sticky top-0 z-40">
-        <div className="mx-auto flex min-h-[64px] max-w-[1380px] flex-wrap items-center justify-between gap-2 px-3 py-2 sm:flex-nowrap sm:px-5">
-          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+        <div className="mx-auto flex min-h-[4rem] max-w-[1380px] items-center justify-between gap-2 px-3 py-2 sm:px-5">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
             <a
               href="https://appl3tree.github.io/FF-Guides/"
-              className="woff-hub-ribbon min-h-11 shrink-0"
+              className="woff-btn-plain woff-touch inline-flex shrink-0 items-center gap-1.5 px-2.5 text-xs font-semibold"
             >
-              <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>All Guides</span>
+              <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="sr-only sm:not-sr-only">All Guides</span>
             </a>
 
             <span
               aria-hidden="true"
-              className="hidden h-7 border-l-2 border-dashed border-[var(--border-subtle)] sm:inline-block"
+              className="hidden h-5 border-l border-[var(--border-subtle)] sm:inline-block"
             />
 
             <h1 className="min-w-0 font-storybook text-base font-bold tracking-tight text-[var(--text-primary)] sm:text-lg">
@@ -402,28 +406,25 @@ export function App() {
                 type="button"
                 onClick={() => navigateTo('hub')}
                 title="Return to Storybook Hub"
-                className="woff-touch inline-flex max-w-full items-center gap-2 rounded-xl px-1 text-left"
+                className="woff-touch inline-flex max-w-full items-center gap-2 rounded-lg px-1 text-left"
               >
-                <PrismStackCrest size={34} className="shrink-0" />
-                <span className="truncate sm:hidden">WoFF</span>
-                <span className="hidden truncate sm:inline xl:hidden">WoFF Codex</span>
-                <span className="hidden truncate xl:inline">
-                  World of Final Fantasy · Storybook Codex
-                </span>
+                <PrismStackCrest size={30} className="shrink-0" />
+                <span className="truncate md:hidden">WoFF</span>
+                <span className="hidden truncate md:inline">World of Final Fantasy</span>
               </button>
             </h1>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             <button
               type="button"
               onClick={() => openOverlay('search')}
               aria-label="Search Grymoire Codex (Ctrl+K)"
-              className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-bold sm:px-3"
+              className="woff-btn-ghost woff-touch inline-flex items-center justify-center gap-1.5 px-2.5 text-xs font-semibold sm:px-3"
             >
-              <Search className="h-4 w-4 text-[var(--accent-royal-strong)]" aria-hidden="true" />
+              <Search className="h-4 w-4 shrink-0 text-[var(--accent-royal-strong)]" aria-hidden="true" />
               <span className="hidden sm:inline">Search</span>
-              <kbd className="hidden rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-muted)] xl:inline">
+              <kbd className="hidden rounded border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[var(--text-muted)] xl:inline">
                 Ctrl+K
               </kbd>
             </button>
@@ -432,66 +433,53 @@ export function App() {
               type="button"
               aria-pressed={spoilerSafe}
               onClick={() => setSpoilerSafe(!spoilerSafe)}
-              className={`woff-touch hidden items-center gap-1.5 px-2.5 py-2 text-xs font-bold lg:inline-flex ${
-                spoilerSafe ? 'woff-btn-active' : 'woff-btn-ghost'
+              className={`woff-touch hidden items-center gap-1.5 px-2.5 text-xs font-semibold lg:inline-flex ${
+                spoilerSafe ? 'woff-btn-active' : 'woff-btn-plain'
               }`}
             >
               {spoilerSafe ? (
-                <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                <EyeOff className="h-4 w-4 shrink-0" aria-hidden="true" />
               ) : (
-                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
               )}
-              <span>Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}</span>
+              <span>Spoiler-Safe</span>
             </button>
 
             <button
               type="button"
               onClick={() => openOverlay('backup')}
-              className="woff-btn-ghost woff-touch hidden items-center gap-1.5 px-2.5 py-2 text-xs font-bold lg:inline-flex"
+              className="woff-btn-plain woff-touch hidden items-center gap-1.5 px-2.5 text-xs font-semibold lg:inline-flex"
             >
-              <Archive
-                className="h-3.5 w-3.5 text-[var(--accent-prism-strong)]"
-                aria-hidden="true"
-              />
+              <Archive className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Backup</span>
             </button>
 
             <button
               type="button"
               onClick={() => openOverlay('auth')}
-              aria-label={getSyncPillLabel(syncStatus, Boolean(user))}
-              className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-bold sm:px-3"
+              aria-label={syncLabel}
+              className="woff-btn-plain woff-touch inline-flex items-center justify-center gap-1.5 px-2.5 text-xs font-semibold"
             >
               <Cloud
-                className={`h-4 w-4 ${
-                  user ? 'text-[var(--accent-emerald-strong)]' : 'text-[var(--accent-royal-strong)]'
+                className={`h-4 w-4 shrink-0 ${
+                  user && syncStatus === 'saved' ? 'text-[var(--accent-emerald-strong)]' : ''
                 }`}
                 aria-hidden="true"
               />
-              <span className="hidden md:inline">
-                {getSyncPillLabel(syncStatus, Boolean(user))}
-              </span>
+              <span className="hidden md:inline">{syncLabel}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setTheme(isDark ? 'light' : 'dark')}
-              aria-label={
-                isDark
-                  ? 'Switch to Nine Wood Hills Sunlit Storybook Light theme'
-                  : 'Switch to Cozy Starlit Grymoire Library Dark theme'
-              }
-              title={
-                isDark
-                  ? 'Nine Wood Hills Sunlit Storybook (Light)'
-                  : 'Cozy Starlit Grymoire Library (Dark)'
-              }
-              className="woff-btn-ghost woff-touch inline-flex h-11 w-11 items-center justify-center"
+              aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="woff-btn-plain woff-touch inline-flex h-11 w-11 items-center justify-center"
             >
               {isDark ? (
-                <Sun className="h-4 w-4 text-[var(--accent-prism-strong)]" aria-hidden="true" />
+                <Sun className="h-4 w-4 shrink-0 text-[var(--accent-prism-strong)]" aria-hidden="true" />
               ) : (
-                <Moon className="h-4 w-4 text-[var(--accent-royal-strong)]" aria-hidden="true" />
+                <Moon className="h-4 w-4 shrink-0" aria-hidden="true" />
               )}
             </button>
 
@@ -501,73 +489,32 @@ export function App() {
               onClick={() => openOverlay('drawer')}
               aria-expanded={effectiveOverlay === 'drawer'}
               aria-controls="woff-chapters-drawer"
-              className="woff-btn-primary woff-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs lg:hidden"
+              aria-label="Chapters and guide menu"
+              className="woff-btn-primary woff-touch inline-flex items-center gap-1.5 px-3 text-xs lg:hidden"
             >
-              <Menu className="h-4 w-4" aria-hidden="true" />
-              <span>Chapters</span>
+              <Menu className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">Menu</span>
             </button>
-          </div>
-        </div>
-
-        {/* Compact <lg Utility Strip */}
-        <div className="woff-stitch-t bg-[var(--bg-elevated)] lg:hidden">
-          <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-2 px-3 py-1.5 sm:px-5">
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                aria-pressed={spoilerSafe}
-                onClick={() => setSpoilerSafe(!spoilerSafe)}
-                className={`woff-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold ${
-                  spoilerSafe ? 'woff-btn-active' : 'woff-btn-ghost'
-                }`}
-              >
-                {spoilerSafe ? (
-                  <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                <span>Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => openOverlay('backup')}
-                className="woff-btn-ghost woff-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold"
-              >
-                <Archive
-                  className="h-3.5 w-3.5 text-[var(--accent-prism-strong)]"
-                  aria-hidden="true"
-                />
-                <span>Backup</span>
-              </button>
-            </div>
-            <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
-              {playstyle === 'story' ? 'Story' : playstyle === 'platinum' ? 'Platinum' : '100%'} ·{' '}
-              {summary.chestsOpened}/253 Chests · {summary.overallPercent}%
-            </span>
           </div>
         </div>
       </header>
 
-      {/* Authentic WoFF Illustrated Storybook Shell:
-          Left-Docked Rounded Pill-Ribbon Bookmark Rail (lg+) + Main Storybook Spread */}
+      {/* Left-docked storybook bookmark rail (lg+) + main reading column */}
       <div
         inert={effectiveOverlay !== 'none'}
         className="mx-auto flex max-w-[1380px] flex-col gap-5 px-3 py-5 sm:px-5 sm:py-6 lg:flex-row lg:items-start lg:gap-6"
       >
-        {/* Desktop lg+ Left-Docked Storybook Bookmark-Ribbon Rail */}
+        {/* Desktop lg+ left bookmark rail */}
         <aside
           aria-label="Grymoire menu rail"
-          className="hidden lg:sticky lg:top-[calc(var(--woff-header-height)+14px)] lg:block lg:w-[238px] lg:shrink-0 xl:w-[254px]"
+          className="hidden lg:sticky lg:top-[calc(var(--woff-header-height)+1rem)] lg:block lg:max-h-[calc(100vh-var(--woff-header-height)-2rem)] lg:w-[238px] lg:shrink-0 lg:overflow-y-auto xl:w-[254px]"
         >
-          <div className="woff-storybook-plaque space-y-4 p-4">
-            <div className="flex flex-col items-center border-b-2 border-dashed border-[var(--border-subtle)] pb-2.5 text-center">
-              <span className="woff-codex-flourish">Grymoire Menu</span>
-              <p className="mt-0.5 text-[11px] font-semibold text-[var(--text-muted)]">
-                Select a Storybook Bookmark
-              </p>
-            </div>
+          <div className="woff-folio space-y-4 p-4">
+            <p className="px-2 font-storybook text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              Grymoire Menu
+            </p>
 
-            <nav aria-label="Storybook sections" className="space-y-1.5">
+            <nav aria-label="Storybook sections" className="space-y-1">
               {NAV_TABS.map((tab) => {
                 const Icon = tab.icon;
                 const current = activeView === tab.id;
@@ -579,91 +526,66 @@ export function App() {
                     onClick={() => navigateTo(tab.id)}
                     className="woff-ribbon-tab woff-touch px-3 py-2 text-left text-[13px]"
                   >
-                    {current && (
-                      <StarRibbonPointerIcon className="woff-star-pointer h-4 w-5 shrink-0" />
-                    )}
                     <Icon className="h-5 w-5 shrink-0" />
-                    <span className="min-w-0 truncate">{tab.ribbonLabel}</span>
+                    <span className="min-w-0 flex-1 truncate">{tab.ribbonLabel}</span>
+                    {current && <StarRibbonPointerIcon className="h-4 w-5 shrink-0" />}
                   </button>
                 );
               })}
             </nav>
 
-            {/* Playstyle Mode 3-Way Switcher */}
-            <div className="woff-stitch-t pt-3">
-              <p className="mb-1.5 text-center font-storybook text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                Playstyle Mode
-              </p>
-              <PlaystyleModeSelector
-                value={playstyle}
-                onChange={setPlaystyle}
-                variant="rail"
-                ariaLabel="Sidebar playstyle mode selector"
-              />
-            </div>
+            {activeView !== 'hub' && activeView !== 'walkthrough' && (
+              <div className="woff-rule-t pt-3">
+                <p className="mb-1.5 font-storybook text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  Playstyle
+                </p>
+                <PlaystyleModeSelector
+                  value={playstyle}
+                  onChange={setPlaystyle}
+                  variant="rail"
+                  ariaLabel="Sidebar playstyle mode selector"
+                />
+              </div>
+            )}
 
-            {/* WoFF-Inspired Status Plaque (echoing Funds / Play Time below the left menu) */}
-            <div className="woff-inset space-y-2 p-3">
+            <div className="woff-rule-t space-y-1 pt-3 text-xs">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="font-storybook text-xs font-bold uppercase tracking-wider text-[var(--accent-prism-strong)]">
-                  {playstyle === 'story'
-                    ? 'Story Progress'
-                    : playstyle === 'platinum'
-                      ? 'Platinum Progress'
-                      : 'Codex Progress'}
-                </span>
-                <span className="font-mono text-sm font-medium tabular-nums text-[var(--accent-royal-strong)]">
+                <span className="font-semibold text-[var(--text-secondary)]">{progressTitle}</span>
+                <span className="font-mono font-medium tabular-nums text-[var(--accent-royal-strong)]">
                   {summary.overallPercent}%
                 </span>
               </div>
-              <StarlightPrismProgress
-                value={summary.overallDone}
-                max={summary.overallTotal}
-                ariaLabel="Overall Grymoire completion percentage"
-                tone="gold"
-                size="sm"
-              />
-              <dl className="grid grid-cols-2 gap-1.5 pt-0.5 text-[11px]">
-                <div className="rounded-lg bg-[var(--bg-folio)] px-2 py-1">
-                  <dt className="font-semibold text-[var(--text-muted)]">Mirages</dt>
-                  <dd className="font-mono font-medium tabular-nums text-[var(--text-primary)]">
-                    {summary.miragesDone}/{summary.miragesTotal}
-                  </dd>
-                </div>
-                <div className="rounded-lg bg-[var(--bg-folio)] px-2 py-1">
-                  <dt className="font-semibold text-[var(--text-muted)]">Chests</dt>
-                  <dd className="font-mono font-medium tabular-nums text-[var(--text-primary)]">
-                    {summary.chestsOpened}/{summary.chestsTotal}
-                  </dd>
-                </div>
-              </dl>
+              <p className="font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
+                {summary.miragesDone}/{summary.miragesTotal} Mirages · {summary.chestsOpened}/
+                {summary.chestsTotal} Chests
+              </p>
             </div>
 
-            {/* Quick Volume Ribbons */}
-            <div className="woff-stitch-t pt-3">
-              <p className="mb-2 text-center font-storybook text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                Quick Volume Jump
-              </p>
-              <div className="flex flex-wrap justify-center gap-1.5">
-                {WALKTHROUGH_VOLUME_META.map((vol) => {
-                  const isCurrentVol =
-                    activeView === 'walkthrough' && state.preferences.activeVolume === vol.volume;
-                  return (
-                    <button
-                      key={vol.volume}
-                      type="button"
-                      aria-label={`Jump to ${vol.shortLabel} (${vol.chapterSpan})`}
-                      title={`${vol.shortLabel}: ${vol.chapterSpan}`}
-                      onClick={() => navigateTo('walkthrough', vol.volume)}
-                      className={`woff-touch inline-flex items-center justify-center rounded-lg border px-3 font-storybook text-xs font-bold transition-colors ${
-                        isCurrentVol ? 'woff-btn-active' : 'woff-btn-ghost'
-                      }`}
-                    >
-                      {VOLUME_ROMAN[vol.volume - 1] ?? vol.volume}
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="woff-rule-t pt-3">
+              <label
+                htmlFor="woff-rail-volume-jump"
+                className="mb-1.5 block font-storybook text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
+              >
+                Jump to Volume
+              </label>
+              <select
+                id="woff-rail-volume-jump"
+                value={activeView === 'walkthrough' ? String(state.preferences.activeVolume) : ''}
+                onChange={(e) => {
+                  const vol = Number(e.target.value);
+                  if (vol) navigateTo('walkthrough', vol);
+                }}
+                className="woff-control woff-touch w-full px-2.5 py-2 text-xs font-semibold"
+              >
+                <option value="" disabled>
+                  Choose a volume…
+                </option>
+                {WALKTHROUGH_VOLUME_META.map((vol) => (
+                  <option key={vol.volume} value={vol.volume}>
+                    {vol.shortLabel} ({vol.chapterSpan})
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
         </aside>
@@ -755,24 +677,17 @@ export function App() {
         inert={effectiveOverlay !== 'none'}
         className="woff-footer mt-8 py-5 text-center text-xs text-[var(--text-muted)]"
       >
-        <div className="mx-auto flex max-w-[1380px] flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-5">
-          <p className="inline-flex items-center gap-2 font-storybook text-sm font-semibold text-[var(--text-secondary)]">
-            <GrymoireStorybookIcon className="h-5 w-5 shrink-0" />
-            <span>
-              World of Final Fantasy: Maxima · Grymoire Illustrated Storybook &amp; Mirage Stack
-              Codex
-            </span>
+        <div className="mx-auto flex max-w-[1380px] flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-5">
+          <p className="font-storybook text-sm font-semibold text-[var(--text-secondary)]">
+            World of Final Fantasy: Maxima · Grymoire Guide
           </p>
-          <p className="woff-badge-prism inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-medium">
-            <ChampionMedallionIcon className="h-4 w-4 shrink-0" />
-            <span>
-              {summary.overallDone} / {summary.overallTotal} Milestones ({summary.overallPercent}%)
-            </span>
+          <p className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
+            {summary.overallDone}/{summary.overallTotal} milestones · {summary.overallPercent}%
           </p>
         </div>
       </footer>
 
-      {/* <lg Focus-Trapped Chapters Slide-Over Drawer */}
+      {/* <lg focus-trapped slide-over navigation drawer */}
       {effectiveOverlay === 'drawer' && (
         <div
           className="fixed inset-0 z-50 flex justify-end bg-[var(--scrim)] lg:hidden"
@@ -785,29 +700,29 @@ export function App() {
             id="woff-chapters-drawer"
             role="dialog"
             aria-modal="true"
-            aria-label="Chapters and Storybook Navigation"
+            aria-label="Chapters and guide menu"
             tabIndex={-1}
-            className="flex h-full w-full max-w-xs flex-col border-l-2 border-[var(--book-outline)] bg-[var(--bg-folio)] shadow-2xl"
+            className="flex h-full w-full max-w-xs flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-folio)] shadow-xl"
           >
-            <div className="flex items-center justify-between border-b-2 border-dashed border-[var(--border-gilt)] bg-[var(--bg-elevated)] px-4 py-3.5">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3">
               <div className="flex items-center gap-2">
-                <PrismStackCrest size={30} />
+                <PrismStackCrest size={28} />
                 <span className="font-storybook text-base font-bold text-[var(--text-primary)]">
-                  Grymoire Chapters
+                  Grymoire Menu
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => closeOverlay()}
-                aria-label="Close chapters drawer"
-                className="woff-btn-ghost woff-touch inline-flex h-11 w-11 items-center justify-center"
+                aria-label="Close guide menu"
+                className="woff-btn-plain woff-touch inline-flex h-11 w-11 items-center justify-center"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
             <div className="flex-1 space-y-5 overflow-y-auto p-4">
-              <nav aria-label="Primary sections" className="space-y-1.5">
+              <nav aria-label="Primary sections" className="space-y-1">
                 {NAV_TABS.map((tab) => {
                   const Icon = tab.icon;
                   const current = activeView === tab.id;
@@ -821,30 +736,61 @@ export function App() {
                         navigateTo(tab.id);
                         focusMainContent();
                       }}
-                      className="woff-ribbon-tab woff-touch px-3 py-2.5 text-left text-sm"
+                      className="woff-ribbon-tab woff-touch px-3 py-2 text-left text-sm"
                     >
-                      {current && (
-                        <StarRibbonPointerIcon className="woff-star-pointer h-4 w-5 shrink-0" />
-                      )}
                       <Icon className="h-5 w-5 shrink-0" />
-                      <span className="min-w-0 truncate">{tab.label}</span>
+                      <span className="min-w-0 flex-1 truncate">{tab.label}</span>
+                      {current && <StarRibbonPointerIcon className="h-4 w-5 shrink-0" />}
                     </button>
                   );
                 })}
               </nav>
 
-              <div className="woff-stitch-t pt-4">
-                <p className="woff-chapter-ribbon mb-2.5">Playstyle Mode</p>
+              <div className="woff-rule-t space-y-2.5 pt-4">
+                <p className="font-storybook text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  Reading &amp; Save
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    aria-pressed={spoilerSafe}
+                    onClick={() => setSpoilerSafe(!spoilerSafe)}
+                    className={`woff-touch inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold ${
+                      spoilerSafe ? 'woff-btn-active' : 'woff-btn-ghost'
+                    }`}
+                  >
+                    {spoilerSafe ? (
+                      <EyeOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    ) : (
+                      <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    )}
+                    <span>Spoiler-Safe</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openOverlay('backup')}
+                    className="woff-btn-ghost woff-touch inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold"
+                  >
+                    <Archive className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>Backup</span>
+                  </button>
+                </div>
                 <PlaystyleModeSelector
                   value={playstyle}
                   onChange={setPlaystyle}
                   variant="rail"
                   ariaLabel="Mobile drawer playstyle mode selector"
                 />
+                <p className="font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
+                  {progressTitle} {summary.overallPercent}% · {summary.chestsOpened}/
+                  {summary.chestsTotal} Chests
+                </p>
               </div>
 
-              <div className="woff-stitch-t pt-4">
-                <p className="woff-chapter-ribbon mb-2.5">Jump to Volume</p>
+              <div className="woff-rule-t pt-4">
+                <p className="mb-2 font-storybook text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  Jump to Volume
+                </p>
                 <div className="space-y-1.5">
                   {WALKTHROUGH_VOLUME_META.map((vol) => (
                     <button

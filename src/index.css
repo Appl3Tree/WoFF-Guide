@@ -4,197 +4,131 @@
 
 :root {
   color-scheme: light;
-  --woff-header-height: 76px;
+  --woff-header-height: 4rem;
 
-  /* Nine Wood Hills Sunlit Storybook (Light Default) */
-  --bg-ground: #faf2de;
-  --bg-folio: #fffdf7;
-  --bg-elevated: #fff7e4;
-  --bg-inset: #f3e6c7;
+  /* Grymoire parchment */
+  --bg-ground: #f6efdf;
+  --canvas-tint: rgb(168 112 43 / 0.05);
+  --bg-folio: #fffcf6;
+  --bg-elevated: #fbf4e7;
+  --bg-inset: #f3ebde;
+  --text-primary: #281f30;
+  --text-secondary: #4e4555;
+  --text-muted: #63596a;
 
-  --text-primary: #221b33;
-  --text-secondary: #433b59;
-  --text-muted: #5c5376;
+  --accent-royal: #487f9a;
+  --accent-royal-btn: #316784;
+  --accent-royal-strong: #285772;
+  --accent-royal-soft: #e8f1f5;
+  --accent-royal-ink: #fff;
 
-  /* Prism-Sky Primary Accent */
-  --accent-royal: #0284c7;
-  --accent-royal-btn: #0369a1;
-  --accent-royal-strong: #075985;
-  --accent-royal-soft: #e1f3ff;
-  --accent-royal-ink: #ffffff;
+  --accent-prism: #a57337;
+  --accent-prism-ribbon: #c49a5b;
+  --accent-prism-strong: #794e20;
+  --accent-prism-soft: #f5ead7;
 
-  /* Honey-Gold Storybook Accent */
-  --accent-prism: #d97706;
-  --accent-prism-ribbon: #f59e0b;
-  --accent-prism-strong: #92400e;
-  --accent-prism-soft: #fef3c7;
-  --accent-prism-ink: #221b33;
+  --accent-rose: #aa4560;
+  --accent-rose-strong: #8e2c46;
+  --accent-rose-soft: #f8e9ed;
+  --accent-emerald: #428268;
+  --accent-emerald-strong: #2f674f;
+  --accent-emerald-soft: #e5f0e9;
 
-  /* Coral-Rose Enamel Accent */
-  --accent-rose: #e11d48;
-  --accent-rose-strong: #9f1239;
-  --accent-rose-soft: #ffe8ee;
-  --accent-rose-ink: #ffffff;
-
-  /* Clover-Mint Enamel Accent */
-  --accent-emerald: #059669;
-  --accent-emerald-strong: #065f46;
-  --accent-emerald-soft: #dff9ee;
-  --accent-emerald-ink: #ffffff;
-
-  /* Starlight Prism Progress Sheen */
-  --prism-shine-sky: #bae6fd;
-  --prism-shine-gold: #fef08a;
-  --prism-shine-mint: #a7f3d0;
-  --prism-shine-rose: #fecdd3;
-
-  /* Illustrated Main-Menu Title Emblem & Jewel-Icon Parchment Tokens */
+  /* Illustrated menu emblems and guide diagrams */
+  --prism-shine-sky: #c5e3f0;
+  --prism-shine-gold: #f3dfa9;
+  --prism-shine-rose: #edc8d1;
   --emblem-ink: #221b33;
   --emblem-halo: #fffdf7;
-  --emblem-gold-start: #fde047;
-  --emblem-gold-end: #b45309;
+  --emblem-gold-start: #f3d782;
+  --emblem-gold-end: #a36b31;
   --emblem-arc-fill: #dff2ff;
-  --emblem-sky-glow: rgba(2, 132, 199, 0.16);
-  --emblem-gold-glow: rgba(245, 158, 11, 0.24);
+  --emblem-sky-glow: rgb(72 127 154 / 0.12);
+  --emblem-gold-glow: rgb(165 115 55 / 0.16);
   --icon-parchment: #fffdf7;
   --icon-parchment-shade: #fff2d4;
   --icon-ink: #2a2140;
-
-  /* Tactile Hardcover Storybook Outlines, Double Gold Stitching & Book-Edge Shadows */
   --book-outline: #2e2542;
-  --book-edge: #ccb68a;
-  --pin-shadow: rgba(46, 37, 66, 0.14);
-  --track-inset: rgba(46, 37, 66, 0.09);
-  --border-subtle: #d8c69f;
-  --border-control: #6e5f88;
-  --border-gilt: #d97706;
-  --border-gilt-soft: rgba(217, 119, 6, 0.34);
-  --focus-ring: #0369a1;
+  --pin-shadow: rgb(46 37 66 / 0.12);
 
-  --folio-shadow: 3px 3px 0 0 var(--book-edge);
-  --plaque-shadow: 4px 4px 0 0 var(--book-edge);
-  --scrim: rgba(26, 20, 44, 0.56);
+  --border-subtle: #ded1bc;
+  --border-control: #8d7e90;
+  --border-gilt: #a57337;
+  --border-gilt-soft: rgb(165 115 55 / 0.44);
+  --focus-ring: #316784;
+  --scrim: rgb(26 20 44 / 0.56);
 }
 
 .dark {
   color-scheme: dark;
 
-  /* Cozy Starlit Grymoire Library Twilight (Warm Lantern Gold & Plum-Indigo Velvet) */
-  --bg-ground: #161426;
-  --bg-folio: #211e36;
-  --bg-elevated: #2a2644;
-  --bg-inset: #19162b;
+  /* Grymoire at night */
+  --bg-ground: #181625;
+  --canvas-tint: rgb(228 174 105 / 0.05);
+  --bg-folio: #221f30;
+  --bg-elevated: #2a2639;
+  --bg-inset: #1c192a;
+  --text-primary: #f7f0e6;
+  --text-secondary: #ded7e4;
+  --text-muted: #b7aebf;
 
-  --text-primary: #faf4e8;
-  --text-secondary: #ddd6ee;
-  --text-muted: #b4acd0;
+  --accent-royal: #7db0ca;
+  --accent-royal-btn: #99bfd3;
+  --accent-royal-strong: #afd4e8;
+  --accent-royal-soft: rgb(125 176 202 / 0.14);
+  --accent-royal-ink: #141b26;
 
-  /* Luminous Prism-Sky Accent */
-  --accent-royal: #38bdf8;
-  --accent-royal-btn: #38bdf8;
-  --accent-royal-strong: #7dd3fc;
-  --accent-royal-soft: rgba(56, 189, 248, 0.16);
-  --accent-royal-ink: #091524;
+  --accent-prism: #c29a61;
+  --accent-prism-ribbon: #d5ac70;
+  --accent-prism-strong: #debc85;
+  --accent-prism-soft: rgb(194 154 97 / 0.15);
 
-  /* Warm Lantern Starlight Gold Accent */
-  --accent-prism: #f59e0b;
-  --accent-prism-ribbon: #fbbf24;
-  --accent-prism-strong: #fcd34d;
-  --accent-prism-soft: rgba(251, 191, 36, 0.17);
-  --accent-prism-ink: #1f1404;
+  --accent-rose: #d27e93;
+  --accent-rose-strong: #f0aabb;
+  --accent-rose-soft: rgb(210 126 147 / 0.15);
+  --accent-emerald: #79b99e;
+  --accent-emerald-strong: #a3d7bf;
+  --accent-emerald-soft: rgb(121 185 158 / 0.14);
 
-  /* Coral-Rose Jewel Accent */
-  --accent-rose: #fb7185;
-  --accent-rose-strong: #fda4af;
-  --accent-rose-soft: rgba(251, 113, 133, 0.18);
-  --accent-rose-ink: #240810;
-
-  /* Clover-Mint Jewel Accent */
-  --accent-emerald: #34d399;
-  --accent-emerald-strong: #6ee7b7;
-  --accent-emerald-soft: rgba(52, 211, 153, 0.16);
-  --accent-emerald-ink: #052016;
-
-  /* Starlight Prism Progress Sheen */
-  --prism-shine-sky: #e0f2fe;
-  --prism-shine-gold: #fef9c3;
-  --prism-shine-mint: #d1fae5;
-  --prism-shine-rose: #ffe4e6;
-
-  /* Illustrated Main-Menu Title Emblem & Jewel-Icon Parchment Tokens */
+  --prism-shine-sky: #d6e9f3;
+  --prism-shine-gold: #f7e5b9;
+  --prism-shine-rose: #f4d2da;
   --emblem-ink: #fffaf0;
   --emblem-halo: #1a1730;
-  --emblem-gold-start: #fef08a;
-  --emblem-gold-end: #d97706;
-  --emblem-arc-fill: #1b3659;
-  --emblem-sky-glow: rgba(56, 189, 248, 0.22);
-  --emblem-gold-glow: rgba(251, 191, 36, 0.24);
+  --emblem-gold-start: #f1d891;
+  --emblem-gold-end: #ba864a;
+  --emblem-arc-fill: #233b55;
+  --emblem-sky-glow: rgb(125 176 202 / 0.14);
+  --emblem-gold-glow: rgb(194 154 97 / 0.18);
   --icon-parchment: #faf0dc;
   --icon-parchment-shade: #ecd9b5;
   --icon-ink: #2a2140;
+  --book-outline: #5e5572;
+  --pin-shadow: rgb(6 5 16 / 0.26);
 
-  /* Cozy Velvet Hardcover Outlines & Gilded Twilight Shadows */
-  --book-outline: #585282;
-  --book-edge: #0b0917;
-  --pin-shadow: rgba(6, 5, 16, 0.5);
-  --track-inset: rgba(6, 5, 16, 0.45);
-  --border-subtle: #3d3861;
-  --border-control: #7972a6;
-  --border-gilt: #f59e0b;
-  --border-gilt-soft: rgba(251, 191, 36, 0.36);
-  --focus-ring: #fbbf24;
-
-  --folio-shadow: 3px 3px 0 0 var(--book-edge);
-  --plaque-shadow: 4px 4px 0 0 var(--book-edge);
-  --scrim: rgba(8, 6, 18, 0.8);
-}
-
-@media (max-width: 1023px) {
-  :root {
-    --woff-header-height: 118px;
-  }
-}
-
-@media (max-width: 639px) {
-  :root {
-    --woff-header-height: 162px;
-  }
+  --border-subtle: #463e55;
+  --border-control: #82768f;
+  --border-gilt: #c29a61;
+  --border-gilt-soft: rgb(194 154 97 / 0.46);
+  --focus-ring: #e1bf85;
+  --scrim: rgb(8 6 18 / 0.76);
 }
 
 html {
   background-color: var(--bg-ground);
   color: var(--text-primary);
   font-family: 'Nunito', system-ui, -apple-system, sans-serif;
-  scroll-padding-top: calc(var(--woff-header-height, 76px) + 18px);
+  scroll-padding-top: calc(var(--woff-header-height) + 1rem);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg-ground);
-  /* Nine Wood Hills sunlit storybook parchment + sky-azure & warm honey sunbeams */
-  background-image:
-    radial-gradient(rgba(217, 119, 6, 0.16) 1.3px, transparent 1.3px),
-    radial-gradient(rgba(2, 132, 199, 0.11) 1.1px, transparent 1.1px),
-    radial-gradient(circle at 8% 0%, rgba(2, 132, 199, 0.14), transparent 42%),
-    radial-gradient(circle at 92% 6%, rgba(245, 158, 11, 0.14), transparent 40%),
-    linear-gradient(180deg, rgba(225, 243, 255, 0.34) 0%, rgba(250, 242, 222, 0) 320px);
-  background-size: 28px 28px, 42px 42px, 100% 100%, 100% 100%, 100% 100%;
-  background-position: 0 0, 14px 14px, 0 0, 0 0, 0 0;
+  background-image: radial-gradient(ellipse 56rem 24rem at 50% 0, var(--canvas-tint), transparent);
+  background-repeat: no-repeat;
   color: var(--text-primary);
   line-height: 1.58;
-}
-
-.dark body {
-  /* Cozy starlit Grymoire library twilight with warm lantern-gold & prism starlight */
-  background-image:
-    radial-gradient(rgba(251, 191, 36, 0.2) 1.35px, transparent 1.35px),
-    radial-gradient(rgba(125, 211, 252, 0.13) 1.1px, transparent 1.1px),
-    radial-gradient(circle at 12% 0%, rgba(251, 191, 36, 0.11), transparent 42%),
-    radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.11), transparent 40%),
-    linear-gradient(180deg, rgba(42, 38, 68, 0.55) 0%, rgba(22, 20, 38, 0) 340px);
-  background-size: 34px 34px, 52px 52px, 100% 100%, 100% 100%, 100% 100%;
-  background-position: 0 0, 17px 17px, 0 0, 0 0, 0 0;
 }
 
 /* Keep hidden auth helper iframes completely off-screen */
@@ -208,7 +142,6 @@ iframe[src*='/__/auth/iframe'] {
   pointer-events: none;
 }
 
-/* Hide native browser clear icon so custom accessible Clear buttons stay crisp */
 input[type='search']::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
@@ -219,215 +152,120 @@ input[type='search']::-webkit-search-cancel-button {
   outline-offset: 2px;
 }
 
-/* ============================================================
-   Joyful Illustrated Storybook Plaques:
-   16px–18px Rounded Corners, Double Golden-Amber Stitched Borders
-   & Four Jewel-Toned Corner Rivets (Sky · Gold · Rose · Mint)
-   ============================================================ */
+@layer components {
+/* Reading surfaces */
+.woff-folio,
+.woff-inset,
+.woff-callout-royal,
+.woff-callout-prism,
+.woff-callout-rose,
+.woff-callout-emerald {
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+}
+
 .woff-folio {
   background-color: var(--bg-folio);
-  border: 2px solid var(--book-outline);
-  border-radius: 16px;
-  box-shadow:
-    inset 0 0 0 2px var(--bg-folio),
-    inset 0 0 0 3.5px var(--border-gilt-soft),
-    var(--folio-shadow);
-}
-
-.woff-storybook-plaque,
-.woff-gilt-rule {
-  position: relative;
-  border-radius: 18px;
-  border: 2px solid var(--book-outline);
-  border-top: 4px solid var(--accent-prism);
-  background-color: var(--bg-folio);
-  /* Four jewel-toned corner rivets (TL Sky, TR Gold, BL Rose, BR Mint) */
-  background-image:
-    radial-gradient(circle at 13px 13px, var(--accent-royal) 0 3px, var(--book-outline) 3px 4.2px, transparent 4.4px),
-    radial-gradient(circle at calc(100% - 13px) 13px, var(--accent-prism-ribbon) 0 3px, var(--book-outline) 3px 4.2px, transparent 4.4px),
-    radial-gradient(circle at 13px calc(100% - 13px), var(--accent-rose) 0 3px, var(--book-outline) 3px 4.2px, transparent 4.4px),
-    radial-gradient(circle at calc(100% - 13px) calc(100% - 13px), var(--accent-emerald) 0 3px, var(--book-outline) 3px 4.2px, transparent 4.4px);
-  box-shadow:
-    inset 0 0 0 2.5px var(--bg-folio),
-    inset 0 0 0 4px var(--border-gilt-soft),
-    var(--plaque-shadow);
-}
-
-.woff-storybook-plaque::before,
-.woff-gilt-rule::before {
-  content: '';
-  position: absolute;
-  inset: 6px;
-  border: 1.5px dashed var(--border-gilt);
-  border-radius: 12px;
-  opacity: 0.72;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.woff-storybook-plaque > *,
-.woff-gilt-rule > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Illustrated Two-Column Storybook Cover Spread (Landing Hero) */
-.woff-cover-spread {
-  background-image:
-    radial-gradient(circle at 13px 13px, var(--accent-royal) 0 3.2px, var(--book-outline) 3.2px 4.4px, transparent 4.6px),
-    radial-gradient(circle at calc(100% - 13px) 13px, var(--accent-prism-ribbon) 0 3.2px, var(--book-outline) 3.2px 4.4px, transparent 4.6px),
-    radial-gradient(circle at 13px calc(100% - 13px), var(--accent-rose) 0 3.2px, var(--book-outline) 3.2px 4.4px, transparent 4.6px),
-    radial-gradient(circle at calc(100% - 13px) calc(100% - 13px), var(--accent-emerald) 0 3.2px, var(--book-outline) 3.2px 4.4px, transparent 4.6px),
-    linear-gradient(135deg, var(--accent-royal-soft) 0%, var(--bg-folio) 46%, var(--bg-elevated) 100%);
-}
-
-.woff-cover-emblem-stage {
-  background-color: var(--bg-elevated);
-  background-image:
-    radial-gradient(circle at 50% 44%, var(--emblem-gold-glow), transparent 60%),
-    radial-gradient(circle at 16% 18%, var(--emblem-sky-glow), transparent 46%),
-    radial-gradient(circle at 84% 82%, var(--emblem-sky-glow), transparent 46%);
-  border: 2px solid var(--border-subtle);
-  border-radius: 16px;
-  box-shadow: inset 0 0 0 2px var(--bg-folio);
-}
-
-/* Warm Adventure-Log Parchment Bookplate beside the Emblem */
-.woff-bookplate {
-  background-color: var(--bg-elevated);
-  border: 2px solid var(--border-gilt);
-  border-radius: 15px;
-  box-shadow:
-    inset 0 0 0 2px var(--bg-folio),
-    0 2px 0 0 var(--pin-shadow);
-}
-
-/* Ornate Codex Title Flourish inspired by WoFF's Who's Who / Codex Header */
-.woff-codex-flourish {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-prism-strong);
-}
-
-.woff-codex-flourish::before,
-.woff-codex-flourish::after {
-  content: '✦';
-  color: var(--border-gilt);
-  font-size: 0.78rem;
-}
-
-.woff-stitch-t {
-  border-top: 2px dashed var(--border-subtle);
 }
 
 .woff-inset {
   background-color: var(--bg-inset);
-  border: 2px dashed var(--border-gilt-soft);
-  border-radius: 14px;
 }
 
-.woff-marginalia {
-  background-color: var(--bg-elevated);
-  border: 2px solid var(--book-outline);
-  border-left: 6px solid var(--accent-prism);
-  border-radius: 15px;
-  box-shadow: var(--folio-shadow);
+.woff-rule-t {
+  border-top: 1px solid var(--border-subtle);
 }
 
-/* Playful Swallowtail Storybook Ribbon-Bookmark Chapter Tag */
+/* The Hub cover is the only stitched card. */
+.woff-cover-spread {
+  position: relative;
+  border-color: var(--border-gilt-soft);
+  border-radius: 18px;
+}
+
+.woff-cover-spread::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px dashed var(--border-gilt-soft);
+  border-radius: 11px;
+  pointer-events: none;
+}
+
+/* Bookmark labels and guide chrome */
 .woff-chapter-ribbon {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  padding: 0.25rem 1.1rem 0.25rem 0.7rem;
-  background-color: var(--accent-prism-ribbon);
-  color: var(--accent-prism-ink);
+  padding: 0.25rem 0.875rem 0.25rem 0.6rem;
+  background-color: var(--accent-prism-soft);
+  color: var(--accent-prism-strong);
   font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border-radius: 8px 2px 2px 8px;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: 6px 2px 2px 6px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 50%, 100% 100%, 0 100%);
 }
 
-.woff-chapter-ribbon-sky {
-  background-color: var(--accent-royal-btn);
-  color: var(--accent-royal-ink);
-}
-
-/* Persistent Header Storybook-Ribbon Back-Link (← All Guides) */
-.woff-hub-ribbon {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: 44px;
-  padding: 0.35rem 0.85rem;
-  background-color: var(--accent-prism-ribbon);
-  border: 2px solid var(--book-outline);
-  border-radius: 999px;
-  color: var(--accent-prism-ink);
-  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  box-shadow: 2px 2px 0 0 var(--book-edge);
-  transition: transform 120ms ease, box-shadow 120ms ease, filter 140ms ease;
-}
-
-.woff-hub-ribbon:hover {
-  filter: brightness(1.04);
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 0 var(--book-edge);
-}
-
-.woff-hub-ribbon:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 0 var(--book-edge);
-}
-
-.woff-hub-ribbon:focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-/* Hardcover Masthead & Footer Trim */
-.woff-masthead {
+.woff-masthead,
+.woff-footer {
   background-color: var(--bg-folio);
-  border-bottom: 2px solid var(--book-outline);
-  box-shadow:
-    inset 0 -3px 0 0 var(--border-gilt-soft),
-    0 3px 0 0 var(--book-edge);
+}
+
+.woff-masthead {
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .woff-footer {
-  background-color: var(--bg-folio);
-  border-top: 2px solid var(--book-outline);
-  box-shadow: inset 0 3px 0 0 var(--border-gilt-soft);
+  border-top: 1px solid var(--border-subtle);
 }
 
-/* ============================================================
-   Interactive Tactile Storybook Controls & Buttons
-   ============================================================ */
+.woff-ribbon-tab {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 8px 999px 999px 8px;
+  color: var(--text-secondary);
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  font-weight: 600;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.woff-ribbon-tab:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-elevated);
+}
+
+.woff-ribbon-tab[aria-current='page'] {
+  color: var(--accent-royal-strong);
+  background-color: var(--accent-royal-soft);
+  border-color: var(--accent-royal);
+}
+
+/* Controls */
 .woff-touch {
   min-height: 44px;
   min-width: 44px;
 }
 
-.woff-control {
+.woff-control,
+.woff-btn-plain,
+.woff-btn-primary,
+.woff-btn-gold,
+.woff-btn-ghost,
+.woff-btn-active {
+  border-radius: 10px;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.woff-control,
+.woff-btn-ghost {
   background-color: var(--bg-folio);
-  border: 2px solid var(--border-control);
-  border-radius: 12px;
+  border: 1px solid var(--border-control);
   color: var(--text-primary);
-  box-shadow: inset 0 2px 0 0 var(--track-inset);
-  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 input.woff-control,
@@ -435,269 +273,117 @@ select.woff-control {
   min-height: 44px;
 }
 
-.woff-control:hover:not(:disabled) {
-  border-color: var(--accent-prism);
+.woff-control:hover:not(:disabled),
+.woff-control:focus,
+.woff-btn-ghost:hover:not(:disabled) {
+  border-color: var(--accent-royal);
 }
 
-.woff-control:focus {
-  border-color: var(--accent-royal);
+.woff-btn-plain {
+  color: var(--text-secondary);
+}
+
+.woff-btn-plain:hover:not(:disabled),
+.woff-btn-ghost:hover:not(:disabled) {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.woff-btn-primary,
+.woff-btn-gold {
+  border: 1px solid transparent;
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  font-weight: 600;
 }
 
 .woff-btn-primary {
   background-color: var(--accent-royal-btn);
-  border: 2px solid var(--book-outline);
-  border-radius: 12px;
   color: var(--accent-royal-ink);
-  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
-  font-weight: 600;
-  box-shadow: 2px 2px 0 0 var(--book-edge);
-  transition: background-color 140ms ease, transform 120ms ease, box-shadow 120ms ease;
 }
 
 .woff-btn-primary:hover:not(:disabled) {
   background-color: var(--accent-royal-strong);
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 0 var(--book-edge);
-}
-
-.dark .woff-btn-primary:hover:not(:disabled) {
-  background-color: var(--accent-royal-strong);
-  color: var(--accent-royal-ink);
-}
-
-.woff-btn-primary:active:not(:disabled) {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 0 var(--book-edge);
 }
 
 .woff-btn-gold {
-  background-color: var(--accent-prism-ribbon);
-  border: 2px solid var(--book-outline);
-  border-radius: 12px;
-  color: var(--accent-prism-ink);
-  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
-  font-weight: 700;
-  box-shadow: 2px 2px 0 0 var(--book-edge);
-  transition: filter 140ms ease, transform 120ms ease, box-shadow 120ms ease;
+  background-color: var(--accent-prism-soft);
+  border-color: var(--border-gilt);
+  color: var(--accent-prism-strong);
 }
 
 .woff-btn-gold:hover:not(:disabled) {
-  filter: brightness(1.05);
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 0 var(--book-edge);
-}
-
-.woff-btn-gold:active:not(:disabled) {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 0 var(--book-edge);
-}
-
-.woff-btn-ghost {
-  background-color: var(--bg-folio);
-  border: 2px solid var(--border-control);
-  border-radius: 12px;
-  color: var(--text-primary);
-  box-shadow: 0 2px 0 0 var(--pin-shadow);
-  transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
-}
-
-.woff-btn-ghost:hover:not(:disabled) {
   background-color: var(--bg-elevated);
-  border-color: var(--accent-prism);
-}
-
-.woff-btn-ghost:active:not(:disabled) {
-  transform: translateY(1px);
-  box-shadow: none;
 }
 
 .woff-btn-active {
   background-color: var(--accent-royal-soft);
-  border: 2px solid var(--accent-royal);
-  border-radius: 12px;
+  border: 1px solid var(--accent-royal);
   color: var(--accent-royal-strong);
   font-weight: 700;
-  box-shadow:
-    inset 0 0 0 1px var(--border-gilt-soft),
-    0 2px 0 0 var(--pin-shadow);
 }
 
-/* ============================================================
-   Authentic WoFF Left-Docked Storybook Bookmark-Ribbon Rail
-   Echoes WoFF's in-game left pill-ribbon command menu +
-   playful golden star-and-ribbon active pointer!
-   ============================================================ */
-.woff-ribbon-tab {
-  position: relative;
-  display: flex;
-  width: 100%;
-  align-items: center;
-  gap: 0.55rem;
-  border: 2px solid var(--border-subtle);
-  border-radius: 11px 999px 999px 11px;
-  background-color: var(--bg-elevated);
+/* Metadata and status chips */
+.woff-badge-muted {
+  background-color: var(--bg-inset);
   color: var(--text-secondary);
-  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
-  font-weight: 600;
-  box-shadow: 0 2px 0 0 var(--pin-shadow);
-  transition:
-    color 140ms ease,
-    border-color 140ms ease,
-    background-color 140ms ease,
-    transform 140ms ease,
-    box-shadow 140ms ease;
 }
 
-.woff-ribbon-tab:hover {
-  color: var(--text-primary);
-  background-color: var(--bg-folio);
-  border-color: var(--border-gilt);
-  transform: translateX(2px);
-}
-
-.woff-ribbon-tab[aria-current='page'] {
-  color: var(--accent-royal-strong);
+.woff-badge-royal,
+.woff-callout-royal {
   background-color: var(--accent-royal-soft);
-  background-image: linear-gradient(
-    90deg,
-    var(--accent-prism-soft) 0%,
-    var(--accent-royal-soft) 45%,
-    var(--accent-royal-soft) 100%
-  );
-  border-color: var(--accent-royal);
-  border-left-width: 5px;
-  border-left-color: var(--accent-prism);
-  transform: translateX(4px);
-  box-shadow:
-    inset 0 0 0 1.5px var(--border-gilt-soft),
-    2px 2px 0 0 var(--book-edge);
 }
 
-@keyframes woff-star-bob {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(2.5px);
-  }
+.woff-badge-prism,
+.woff-callout-prism {
+  background-color: var(--accent-prism-soft);
 }
 
-.woff-star-pointer {
-  animation: woff-star-bob 1.9s ease-in-out infinite;
+.woff-badge-rose,
+.woff-callout-rose {
+  background-color: var(--accent-rose-soft);
 }
 
-/* ============================================================
-   Collectible Enamel Pin Badges & Mirage S / M / L / XL Stack Emblems
-   ============================================================ */
+.woff-badge-emerald,
+.woff-callout-emerald {
+  background-color: var(--accent-emerald-soft);
+}
+
 .woff-badge-royal {
-  background-color: var(--accent-royal-soft);
-  border: 2px solid var(--accent-royal);
   color: var(--accent-royal-strong);
-  box-shadow: 0 2px 0 0 var(--pin-shadow);
 }
 
 .woff-badge-prism {
-  background-color: var(--accent-prism-soft);
-  border: 2px solid var(--accent-prism);
   color: var(--accent-prism-strong);
-  box-shadow: 0 2px 0 0 var(--pin-shadow);
 }
 
 .woff-badge-rose {
-  background-color: var(--accent-rose-soft);
-  border: 2px solid var(--accent-rose);
   color: var(--accent-rose-strong);
-  box-shadow: 0 2px 0 0 var(--pin-shadow);
 }
 
 .woff-badge-emerald {
-  background-color: var(--accent-emerald-soft);
-  border: 2px solid var(--accent-emerald);
   color: var(--accent-emerald-strong);
-  box-shadow: 0 2px 0 0 var(--pin-shadow);
 }
 
-.woff-badge-muted {
-  background-color: var(--bg-inset);
-  border: 2px solid var(--border-subtle);
-  color: var(--text-secondary);
+.woff-cutoff-active {
+  border-inline-start: 3px solid var(--border-gilt);
 }
 
-/* Dedicated Mirage Stack Collectible Enamel Pins (S / M / L / XL) */
-.woff-pin-s {
-  background-color: var(--accent-rose-soft);
-  border: 2px solid var(--accent-rose);
-  color: var(--accent-rose-strong);
-  box-shadow: 0 2px 0 0 var(--pin-shadow);
+.woff-cutoff-active.woff-callout-rose {
+  border-inline-start-color: var(--accent-rose);
 }
 
-.woff-pin-m {
-  background-color: var(--accent-prism-soft);
-  border: 2px solid var(--accent-prism);
-  color: var(--accent-prism-strong);
-  box-shadow: 0 2px 0 0 var(--pin-shadow);
-}
-
-.woff-pin-l {
-  background-color: var(--accent-royal-soft);
-  border: 2px solid var(--accent-royal);
-  color: var(--accent-royal-strong);
-  box-shadow: 0 2px 0 0 var(--pin-shadow);
-}
-
-.woff-pin-xl {
-  background-color: var(--accent-emerald-soft);
-  border: 2px solid var(--accent-emerald);
-  color: var(--accent-emerald-strong);
-  box-shadow: 0 2px 0 0 var(--pin-shadow);
-}
-
-/* ============================================================
-   Illustrated Storybook Callouts
-   ============================================================ */
-.woff-callout-royal {
-  background-color: var(--accent-royal-soft);
-  border: 2px solid var(--accent-royal);
-  border-left-width: 6px;
-  border-radius: 14px;
-}
-
-.woff-callout-prism {
-  background-color: var(--accent-prism-soft);
-  border: 2px solid var(--accent-prism);
-  border-left-width: 6px;
-  border-radius: 14px;
-}
-
-.woff-callout-rose {
-  background-color: var(--accent-rose-soft);
-  border: 2px solid var(--accent-rose);
-  border-left-width: 6px;
-  border-radius: 14px;
-}
-
-.woff-callout-emerald {
-  background-color: var(--accent-emerald-soft);
-  border: 2px solid var(--accent-emerald);
-  border-left-width: 6px;
-  border-radius: 14px;
-}
-
-/* Starlight Prism Progress Track */
 .woff-prism-track {
   background-color: var(--bg-inset);
-  border: 2px solid var(--book-outline);
-  box-shadow: inset 0 2px 0 0 var(--track-inset);
+  border: 1px solid var(--border-subtle);
 }
 
-/* Collapsible Inline Dossier Summaries */
 .woff-details > summary {
   list-style: none;
 }
 
 .woff-details > summary::-webkit-details-marker {
   display: none;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -230,7 +230,7 @@ export function TrophiesView({
 
   return (
     <div className="space-y-6">
-      <section className="woff-storybook-plaque space-y-4 p-5 sm:p-6">
+      <section className="woff-folio space-y-4 p-5 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <span className="woff-chapter-ribbon">
@@ -298,9 +298,9 @@ export function TrophiesView({
         </div>
 
         {/* Xbox One Transcender of Time Bug Tip */}
-        <div className="woff-callout-rose flex items-start gap-2.5 p-3.5 text-xs text-[var(--text-primary)] sm:text-sm">
+        <div className="woff-callout-prism flex items-start gap-2.5 p-3.5 text-xs text-[var(--text-primary)] sm:text-sm">
           <AlertTriangle
-            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-rose-strong)]"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-prism-strong)]"
             aria-hidden="true"
           />
           <p>

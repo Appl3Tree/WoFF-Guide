@@ -81,7 +81,7 @@ export function ScratchpadBox({
   };
 
   return (
-    <section className="woff-marginalia p-3.5 sm:p-4">
+    <section className="woff-folio p-4">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <label
           htmlFor={textareaId}

@@ -259,7 +259,7 @@ export function QuestsAndExplorationView({
   return (
     <div className="space-y-6">
       {/* Section Header & WAI-ARIA Tabs */}
-      <section className="woff-storybook-plaque p-5 sm:p-6">
+      <section className="woff-folio p-5 sm:p-6">
         <span className="woff-chapter-ribbon mb-1.5">
           <SerafieScrollIcon className="h-4 w-4 shrink-0" />
           <span>Tearoom &amp; Rift Atlas</span>
@@ -398,7 +398,7 @@ export function QuestsAndExplorationView({
               />
             </div>
 
-            <div className="woff-callout-rose flex items-start gap-2.5 p-4">
+            <div className="woff-callout-rose woff-cutoff-active flex items-start gap-2.5 p-4">
               <ShieldAlert
                 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-rose-strong)]"
                 aria-hidden="true"

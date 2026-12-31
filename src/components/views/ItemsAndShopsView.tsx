@@ -243,7 +243,7 @@ export function ItemsAndShopsView({
 
   return (
     <div className="space-y-6">
-      <section className="woff-storybook-plaque p-5 sm:p-6">
+      <section className="woff-folio p-5 sm:p-6">
         <span className="woff-chapter-ribbon mb-1.5">
           <MirajewelEmporiumIcon className="h-4 w-4 shrink-0" />
           <span>Chocolatte’s Emporium &amp; Jewels</span>
@@ -333,9 +333,9 @@ export function ItemsAndShopsView({
           aria-labelledby="items-tab-mirajewels"
           className="space-y-4"
         >
-          <div className="woff-callout-rose flex items-start gap-2.5 p-4 text-xs text-[var(--text-primary)] sm:text-sm">
+          <div className="woff-callout-prism flex items-start gap-2.5 p-4 text-xs text-[var(--text-primary)] sm:text-sm">
             <AlertTriangle
-              className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-rose-strong)]"
+              className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-prism-strong)]"
               aria-hidden="true"
             />
             <p>
@@ -655,7 +655,7 @@ export function ItemsAndShopsView({
                       <SpoilerText text={seed.name} />
                     </h3>
                     <div className="flex gap-1.5">
-                      <span className="woff-badge-emerald rounded-md px-2 py-0.5 text-[11px] font-bold">
+                      <span className="woff-badge-muted rounded-md px-2 py-0.5 text-[11px] font-medium">
                         {seed.category}
                       </span>
                       {seed.cost && (

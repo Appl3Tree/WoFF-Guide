@@ -33,10 +33,10 @@ export function PlaystyleModeSelector({
               type="button"
               aria-pressed={active}
               onClick={() => onChange(opt.id)}
-              className={`woff-touch flex flex-col items-start gap-1 rounded-xl border-2 p-3 text-left transition-colors ${
+              className={`woff-touch flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition-colors ${
                 active
                   ? 'woff-btn-active'
-                  : 'border-[var(--border-control)] bg-[var(--bg-elevated)] hover:border-[var(--border-gilt)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--accent-royal)]'
               }`}
             >
               <span className="inline-flex items-center gap-1.5 font-storybook text-xs font-bold text-[var(--text-primary)] sm:text-sm">
@@ -91,7 +91,7 @@ export function PlaystyleModeSelector({
     <div
       role="group"
       aria-label={ariaLabel}
-      className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border-2 border-[var(--border-subtle)] bg-[var(--bg-inset)] p-1"
+      className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-1"
     >
       {PLAYSTYLE_OPTIONS.map((opt) => {
         const active = value === opt.id;
@@ -103,10 +103,10 @@ export function PlaystyleModeSelector({
             aria-pressed={active}
             title={opt.description}
             onClick={() => onChange(opt.id)}
-            className={`woff-touch inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-storybook text-xs font-bold transition-colors ${
+            className={`woff-touch inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-storybook text-xs font-semibold transition-colors ${
               active
                 ? 'woff-btn-active'
-                : 'border-2 border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-folio)] hover:text-[var(--text-primary)]'
+                : 'border border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-folio)] hover:text-[var(--text-primary)]'
             }`}
           >
             <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

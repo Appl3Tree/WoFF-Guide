@@ -194,7 +194,7 @@ export function ChestsAndPuzzlesView({
   return (
     <div className="space-y-6">
       {/* Header + Live 253 Chest Meter + Collapsible Field Actions SVG */}
-      <section className="woff-storybook-plaque p-5 sm:p-6">
+      <section className="woff-folio p-5 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <span className="woff-chapter-ribbon">
@@ -559,10 +559,10 @@ export function ChestsAndPuzzlesView({
                           >
                             {sw.scope}
                           </span>
-                          <span className="woff-badge-rose rounded-md px-2 py-0.5 text-[11px] font-bold">
+                          <span className="woff-badge-muted rounded-md px-2 py-0.5 text-[11px] font-medium">
                             Weight {sw.minWeight}+
                           </span>
-                          <span className="woff-badge-emerald rounded-md px-2 py-0.5 text-[11px] font-bold">
+                          <span className="woff-badge-muted rounded-md px-2 py-0.5 text-[11px] font-medium">
                             {sw.element} {sw.minResistance}+
                           </span>
                         </div>

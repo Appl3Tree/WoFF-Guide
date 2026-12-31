@@ -7,30 +7,27 @@ interface MirageSizePinProps {
   className?: string;
 }
 
-const SIZE_META: Readonly<
-  Record<MirageSize, { pinClass: string; fullLabel: string; pips: number }>
-> = {
-  S: { pinClass: 'woff-pin-s', fullLabel: 'Small', pips: 1 },
-  M: { pinClass: 'woff-pin-m', fullLabel: 'Medium', pips: 2 },
-  L: { pinClass: 'woff-pin-l', fullLabel: 'Large', pips: 3 },
-  XL: { pinClass: 'woff-pin-xl', fullLabel: 'Mega XL', pips: 4 },
+const SIZE_LABEL: Readonly<Record<MirageSize, string>> = {
+  S: 'Small',
+  M: 'Medium',
+  L: 'Large',
+  XL: 'Mega XL',
 };
 
 /**
- * Collectible enamel pin badge for Mirage Stack sizes (S / M / L / XL)
- * with miniature stacked-prism gem icons.
+ * Compact Mirage Stack size chip (S / M / L / XL) with stacked-prism gem icons.
  */
 export const MirageSizePin = memo(function MirageSizePin({
   size,
   showWord = false,
   className = '',
 }: MirageSizePinProps) {
-  const meta = SIZE_META[size];
+  const fullLabel = SIZE_LABEL[size];
 
   return (
     <span
-      title={`Stack Size ${size} (${meta.fullLabel})`}
-      className={`${meta.pinClass} inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[11px] font-medium leading-none tracking-tight ${className}`}
+      title={`Stack Size ${size} (${fullLabel})`}
+      className={`woff-badge-muted inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[11px] font-medium leading-none tracking-tight ${className}`}
     >
       <svg
         width="12"

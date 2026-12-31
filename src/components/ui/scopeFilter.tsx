@@ -66,8 +66,8 @@ export function ScopeFilterBar({
               onClick={() => onToggleScope(opt.id)}
               className={`woff-touch inline-flex items-center rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-80 ${
                 active
-                  ? 'woff-badge-prism'
-                  : 'border-[var(--border-control)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                  ? 'woff-btn-active'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
               {compact ? opt.shortLabel : opt.label}

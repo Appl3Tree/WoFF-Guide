@@ -70,7 +70,7 @@ export const RECOVERY_BADGE_META: Readonly<Record<RecoveryStatus, RecoveryBadgeM
     shortLabel: 'Reopens Post-True Ending',
   },
   recoverable: {
-    badgeClass: 'woff-badge-emerald',
+    badgeClass: 'woff-badge-muted',
     shortLabel: 'Recoverable via Revisit / Replay',
   },
   'inventory-cap': {

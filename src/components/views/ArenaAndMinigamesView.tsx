@@ -198,7 +198,7 @@ export function ArenaAndMinigamesView({
   return (
     <div className="space-y-6">
       {/* Header & Tabs */}
-      <section className="woff-storybook-plaque p-5 sm:p-6">
+      <section className="woff-folio p-5 sm:p-6">
         <span className="woff-chapter-ribbon mb-1.5">
           <ColiseumArenaIcon className="h-4 w-4 shrink-0" />
           <span>Champion Summons &amp; Arena</span>
@@ -423,7 +423,7 @@ export function ArenaAndMinigamesView({
                     <h4 className="font-storybook text-sm font-bold text-[var(--text-primary)]">
                       {dlc.name}
                     </h4>
-                    <span className="woff-badge-muted rounded px-1.5 py-0.5 text-[10px] font-bold">
+                    <span className="woff-badge-muted rounded px-1.5 py-0.5 text-[11px] font-semibold">
                       {dlc.gameOrigin}
                     </span>
                   </div>
@@ -489,7 +489,7 @@ export function ArenaAndMinigamesView({
                 Cleared {coliseumDone}/{COLISEUM_BOUTS.length}
               </span>
             </div>
-            <div className="woff-stitch-t flex flex-wrap items-center justify-between gap-2 pt-2.5">
+            <div className="woff-rule-t flex flex-wrap items-center justify-between gap-2 pt-2.5">
               <StarlightPrismProgress
                 value={coliseumDone}
                 max={COLISEUM_BOUTS.length}
@@ -634,7 +634,7 @@ export function ArenaAndMinigamesView({
             </div>
           ) : (
             filteredMinigames.map((mg) => (
-              <article key={mg.id} id={mg.id} className="woff-folio woff-gilt-rule space-y-3 p-5">
+              <article key={mg.id} id={mg.id} className="woff-folio space-y-3 p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Gamepad2

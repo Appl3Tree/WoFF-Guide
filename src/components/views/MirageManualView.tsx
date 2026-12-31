@@ -265,7 +265,7 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
   return (
     <div className="space-y-6">
       {/* Header + Tabs */}
-      <section className="woff-storybook-plaque p-5 sm:p-6">
+      <section className="woff-folio p-5 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
@@ -418,16 +418,6 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
                 <div className="flex flex-wrap gap-1" role="group" aria-label="Filter by size">
                   {SIZES.map((sz) => {
                     const selected = sizeFilter === sz;
-                    const sizeToneClass =
-                      sz === 'S'
-                        ? 'woff-pin-s'
-                        : sz === 'M'
-                          ? 'woff-pin-m'
-                          : sz === 'L'
-                            ? 'woff-pin-l'
-                            : sz === 'XL'
-                              ? 'woff-pin-xl'
-                              : 'woff-btn-active';
                     return (
                       <button
                         key={sz}
@@ -437,8 +427,8 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
                           setSizeFilter(sz);
                           setVisibleCount(PAGE_SIZE);
                         }}
-                        className={`woff-touch rounded-full px-2.5 py-1 font-mono text-xs font-medium transition-transform ${
-                          selected ? `${sizeToneClass} ring-2 ring-[var(--book-outline)]` : 'woff-btn-ghost'
+                        className={`woff-touch rounded-full px-2.5 py-1 font-mono text-xs font-medium ${
+                          selected ? 'woff-btn-active' : 'woff-btn-ghost'
                         }`}
                       >
                         {sz}
@@ -532,7 +522,7 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
               </div>
             </div>
 
-            <div className="woff-stitch-t flex flex-wrap items-center justify-between gap-2 pt-2.5 text-xs text-[var(--text-muted)]">
+            <div className="woff-rule-t flex flex-wrap items-center justify-between gap-2 pt-2.5 text-xs text-[var(--text-muted)]">
               <span>
                 Showing <strong className="text-[var(--text-primary)]">{displayedMirages.length}</strong>{' '}
                 of <strong className="text-[var(--text-primary)]">{filteredMirages.length}</strong>{' '}
@@ -617,7 +607,7 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
           aria-labelledby="mirages-tab-planner"
           className="space-y-5"
         >
-          <article id="caretaker-planner" className="woff-folio woff-gilt-rule space-y-4 p-5">
+          <article id="caretaker-planner" className="woff-folio space-y-4 p-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-1">
                 <span className="woff-chapter-ribbon">100-Board Silver Star Planner</span>
@@ -695,9 +685,9 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
               </ul>
             </div>
 
-            <div className="woff-callout-rose flex items-start gap-2.5 p-3.5 text-xs text-[var(--text-primary)] sm:text-sm">
+            <div className="woff-callout-prism flex items-start gap-2.5 p-3.5 text-xs text-[var(--text-primary)] sm:text-sm">
               <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-rose-strong)]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-prism-strong)]"
                 aria-hidden="true"
               />
               <p className="font-semibold">
@@ -796,7 +786,7 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
               </button>
             </div>
 
-            <p className="woff-stitch-t pt-2.5 text-xs text-[var(--text-muted)]">
+            <p className="woff-rule-t pt-2.5 text-xs text-[var(--text-muted)]">
               Showing <strong className="text-[var(--text-primary)]">{displayedBoards.length}</strong>{' '}
               of <strong className="text-[var(--text-primary)]">{filteredBoards.length}</strong>{' '}
               matching Mirage Boards ({summary.boardsMasteredDone} mastered so far)
@@ -832,11 +822,11 @@ export function MirageManualView({ pendingNav, onConsumeNav }: MirageManualViewP
                           <span className="woff-badge-prism rounded-full px-2.5 py-0.5 text-[11px] font-bold">
                             {board.release}
                           </span>
-                          <span className="woff-badge-emerald rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
+                          <span className="woff-badge-muted rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
                             ~Lv.{board.masteryLevel}
                           </span>
                           {board.isSuiGeneris && (
-                            <span className="woff-badge-rose rounded-full px-2.5 py-0.5 text-[11px] font-bold">
+                            <span className="woff-badge-prism rounded-full px-2.5 py-0.5 text-[11px] font-semibold">
                               ★ Sui Generis
                             </span>
                           )}

@@ -25,7 +25,7 @@ export class ViewBoundary extends Component<ViewBoundaryProps, ViewBoundaryState
   render(): ReactNode {
     if (this.state.hasError) {
       return (
-        <section className="woff-folio woff-gilt-rule p-6 text-center">
+        <section className="woff-folio p-6 text-center">
           <div className="mx-auto flex max-w-md flex-col items-center gap-3">
             <AlertTriangle
               className="h-8 w-8 text-[var(--accent-rose-strong)]"

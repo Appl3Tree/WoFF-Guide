@@ -52,12 +52,12 @@ export const MirageDossierBody = memo(function MirageDossierBody({
           {mirage.family}
         </span>
         {mirage.isSuiGeneris && (
-          <span className="woff-badge-rose rounded-full px-2.5 py-0.5 font-bold">
+          <span className="woff-badge-prism rounded-full px-2.5 py-0.5 font-semibold">
             ★ Sui Generis
           </span>
         )}
         {mirage.masteryLevel !== undefined && (
-          <span className="woff-badge-emerald rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
+          <span className="woff-badge-muted rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
             Mastery ~Lv.{mirage.masteryLevel}
           </span>
         )}
@@ -112,7 +112,7 @@ export const MirageDossierBody = memo(function MirageDossierBody({
           {mirage.supportAbilities.map((ab) => (
             <span
               key={ab}
-              className="woff-badge-emerald rounded-md px-2 py-0.5 text-[11px] font-semibold"
+              className="woff-badge-muted rounded-md px-2 py-0.5 text-[11px] font-medium"
             >
               {ab}
             </span>
@@ -138,7 +138,7 @@ export const MirageDossierBody = memo(function MirageDossierBody({
       )}
 
       {mirage.notes && (
-        <p className="woff-stitch-t pt-2 leading-relaxed">
+        <p className="woff-rule-t pt-2 leading-relaxed">
           <SpoilerText text={mirage.notes} />
         </p>
       )}
@@ -161,7 +161,7 @@ export const InterventionDossierBody = memo(function InterventionDossierBody({
           {quest.costArmaGems} Arma {quest.costArmaGems === 1 ? 'Gem' : 'Gems'}
         </span>
         {quest.trueEndingRequired && (
-          <span className="woff-badge-emerald rounded-full px-2.5 py-0.5 font-bold">
+          <span className="woff-badge-royal rounded-full px-2.5 py-0.5 font-semibold">
             41-Quest EX Gate
           </span>
         )}
@@ -210,8 +210,19 @@ export const InterventionDossierBody = memo(function InterventionDossierBody({
       )}
 
       {quest.warningNote && (
-        <div className="woff-callout-rose flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
-          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-rose-strong)]" aria-hidden="true" />
+        <div
+          className={`flex items-start gap-2 p-2.5 text-[var(--text-primary)] ${
+            !quest.repeatable ? 'woff-callout-rose' : 'woff-callout-prism'
+          }`}
+        >
+          <AlertTriangle
+            className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
+              !quest.repeatable
+                ? 'text-[var(--accent-rose-strong)]'
+                : 'text-[var(--accent-prism-strong)]'
+            }`}
+            aria-hidden="true"
+          />
           <p className="font-medium">
             <SpoilerText text={quest.warningNote} />
           </p>
@@ -302,7 +313,7 @@ export const WalkthroughFieldNotesBody = memo(function WalkthroughFieldNotesBody
                   <SpoilerText text={note.title} />
                 </p>
                 {note.badge && (
-                  <span className="woff-badge-prism rounded-full px-2 py-0.5 text-[10px] font-bold">
+                  <span className="woff-badge-prism rounded-full px-2 py-0.5 text-[11px] font-semibold">
                     {note.badge}
                   </span>
                 )}
@@ -324,7 +335,7 @@ export const WalkthroughShopUnlockDossier = memo(function WalkthroughShopUnlockD
   unlock: WalkthroughShopUnlock;
 }) {
   return (
-    <details className="woff-details group rounded-xl border-2 border-[var(--border-gilt)] bg-[var(--bg-elevated)] p-2.5">
+    <details className="woff-details group rounded-xl border border-[var(--border-gilt-soft)] bg-[var(--bg-elevated)] p-2.5">
       <summary className="woff-touch flex cursor-pointer items-center justify-between gap-2 px-1 py-1 text-xs font-bold text-[var(--text-primary)] sm:text-sm">
         <span className="inline-flex flex-wrap items-center gap-1.5">
           <ShoppingBag
@@ -334,11 +345,11 @@ export const WalkthroughShopUnlockDossier = memo(function WalkthroughShopUnlockD
           <span>
             New Shop Stock &amp; Recommended Buys: <SpoilerText text={unlock.shopName} />
           </span>
-          <span className="woff-badge-prism rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold">
+          <span className="woff-badge-prism rounded-full px-2 py-0.5 font-mono text-[11px] font-medium">
             {unlock.currency}
           </span>
           {unlock.temporaryNote && (
-            <span className="woff-badge-rose rounded-full px-2 py-0.5 text-[10px] font-bold">
+            <span className="woff-badge-prism rounded-full px-2 py-0.5 text-[11px] font-semibold">
               Temporary Vendor
             </span>
           )}
@@ -349,15 +360,15 @@ export const WalkthroughShopUnlockDossier = memo(function WalkthroughShopUnlockD
         />
       </summary>
 
-      <div className="woff-stitch-t mt-2 space-y-2.5 px-1 pt-2.5 text-xs text-[var(--text-secondary)]">
+      <div className="woff-rule-t mt-2 space-y-2.5 px-1 pt-2.5 text-xs text-[var(--text-secondary)]">
         <p>
           <span className="font-bold text-[var(--text-primary)]">Unlock Trigger: </span>
           <SpoilerText text={unlock.trigger} />
         </p>
 
-        <div className="woff-callout-emerald flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
+        <div className="woff-callout-royal flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
           <Star
-            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-emerald-strong)]"
+            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-royal-strong)]"
             aria-hidden="true"
           />
           <p className="font-medium">
@@ -367,9 +378,9 @@ export const WalkthroughShopUnlockDossier = memo(function WalkthroughShopUnlockD
         </div>
 
         {unlock.temporaryNote && (
-          <div className="woff-callout-rose flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
+          <div className="woff-callout-prism flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
             <AlertTriangle
-              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-rose-strong)]"
+              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-prism-strong)]"
               aria-hidden="true"
             />
             <p className="font-medium">
@@ -396,7 +407,7 @@ export const WalkthroughShopUnlockDossier = memo(function WalkthroughShopUnlockD
                         <SpoilerText text={row.item} />
                       </span>
                       {row.recommended && (
-                        <span className="woff-badge-emerald rounded-full px-1.5 py-0.5 text-[10px] font-bold">
+                        <span className="woff-badge-prism rounded-full px-1.5 py-0.5 text-[11px] font-semibold">
                           ★ Recommended
                         </span>
                       )}
@@ -440,9 +451,9 @@ export const DungeonPuzzleGuideBody = memo(function DungeonPuzzleGuideBody({
           </div>
 
           {section.warning && (
-            <div className="woff-callout-rose mt-2 flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
+            <div className="woff-callout-prism mt-2 flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
               <AlertTriangle
-                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-rose-strong)]"
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-prism-strong)]"
                 aria-hidden="true"
               />
               <p className="font-semibold">
@@ -481,17 +492,17 @@ export const ChestAreaDossierBody = memo(function ChestAreaDossierBody({
           Vol. {area.volume} · {area.chapterRange}
         </span>
         {area.mimicCount > 0 && (
-          <span className="woff-badge-rose rounded-full px-2.5 py-0.5 font-bold">
+          <span className="woff-badge-prism rounded-full px-2.5 py-0.5 font-semibold">
             {area.mimicCount} {area.mimicCount === 1 ? 'Mimic' : 'Mimics'} (Counts!)
           </span>
         )}
         {area.jiantRequired && (
-          <span className="woff-badge-royal rounded-full px-2.5 py-0.5 font-bold">
+          <span className="woff-badge-royal rounded-full px-2.5 py-0.5 font-semibold">
             Jiant Form Required
           </span>
         )}
         {area.supportRequired?.map((ab) => (
-          <span key={ab} className="woff-badge-emerald rounded-full px-2.5 py-0.5 font-bold">
+          <span key={ab} className="woff-badge-muted rounded-full px-2.5 py-0.5 font-medium">
             {ab}
           </span>
         ))}
@@ -529,7 +540,7 @@ export const ChestAreaDossierBody = memo(function ChestAreaDossierBody({
               aria-hidden="true"
             />
           </summary>
-          <div className="woff-stitch-t mt-2.5 pt-2.5">
+          <div className="woff-rule-t mt-2.5 pt-2.5">
             <DungeonPuzzleGuideBody sections={area.puzzleSolution} />
           </div>
         </details>
@@ -564,7 +575,7 @@ export const ChestAreaDossierBody = memo(function ChestAreaDossierBody({
                 aria-hidden="true"
               />
             </summary>
-            <ol className="woff-stitch-t mt-2 list-decimal space-y-1 pl-5 pt-2 leading-relaxed">
+            <ol className="woff-rule-t mt-2 list-decimal space-y-1 pl-5 pt-2 leading-relaxed">
               {area.chestItems.map((entry, idx) => (
                 <li key={idx}>
                   <SpoilerText text={entry} />
@@ -575,8 +586,19 @@ export const ChestAreaDossierBody = memo(function ChestAreaDossierBody({
         ))}
 
       {area.notoriousChests && (
-        <div className="woff-callout-rose flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
-          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-rose-strong)]" aria-hidden="true" />
+        <div
+          className={`flex items-start gap-2 p-2.5 text-[var(--text-primary)] ${
+            area.recoveryStatus === 'permanent' ? 'woff-callout-rose' : 'woff-callout-prism'
+          }`}
+        >
+          <AlertTriangle
+            className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
+              area.recoveryStatus === 'permanent'
+                ? 'text-[var(--accent-rose-strong)]'
+                : 'text-[var(--accent-prism-strong)]'
+            }`}
+            aria-hidden="true"
+          />
           <p>
             <span className="font-bold">Watchpoint Chests: </span>
             <SpoilerText text={area.notoriousChests} />
@@ -600,7 +622,7 @@ export const MurkriftDossierBody = memo(function MurkriftDossierBody({
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="woff-badge-rose rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
+        <span className="woff-badge-prism rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
           Lv. {murk.recommendedLevel}
         </span>
         <span className="woff-badge-royal rounded-full px-2.5 py-0.5 font-bold">
@@ -633,7 +655,7 @@ export const MurkriftDossierBody = memo(function MurkriftDossierBody({
       </dl>
 
       {murk.unlockNote && (
-        <p className="woff-stitch-t pt-2">
+        <p className="woff-rule-t pt-2">
           <SpoilerText text={murk.unlockNote} />
         </p>
       )}
@@ -649,7 +671,7 @@ export const SecretAreaDossierBody = memo(function SecretAreaDossierBody({
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="woff-badge-emerald rounded-md px-2 py-0.5 font-bold">
+        <span className="woff-badge-muted rounded-md px-2 py-0.5 font-medium">
           Secret Area #{secret.number}
         </span>
         <span className="woff-badge-royal rounded-md px-2 py-0.5 font-semibold">
@@ -702,7 +724,7 @@ export const ChampionDossierBody = memo(function ChampionDossierBody({
           {champion.hasBaseMedal ? 'Base Medal + Maxima Jewel' : 'Maxima Champion Jewel'}
         </span>
         {champion.jewelTwin !== 'None' && (
-          <span className="woff-badge-emerald rounded-md px-2 py-0.5 font-semibold">
+          <span className="woff-badge-muted rounded-md px-2 py-0.5 font-medium">
             {champion.jewelTwin} Avatar Change
           </span>
         )}
@@ -778,7 +800,7 @@ export const AchievementDossierBody = memo(function AchievementDossierBody({
           {achievement.release}
         </span>
         {achievement.watchpoint && (
-          <span className="woff-badge-rose rounded-full px-2.5 py-0.5 font-bold">
+          <span className="woff-badge-prism rounded-full px-2.5 py-0.5 font-semibold">
             Watchpoint
           </span>
         )}
@@ -795,16 +817,16 @@ export const AchievementDossierBody = memo(function AchievementDossierBody({
         </div>
       </div>
 
-      <div className="woff-callout-emerald flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
-        <Compass className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-emerald-strong)]" aria-hidden="true" />
+      <div className="woff-callout-royal flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
+        <Compass className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-royal-strong)]" aria-hidden="true" />
         <p>
           <SpoilerText text={achievement.guideTip} />
         </p>
       </div>
 
       {achievement.watchpoint && (
-        <div className="woff-callout-rose flex items-start gap-2 p-2 text-[var(--text-primary)]">
-          <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-rose-strong)]" aria-hidden="true" />
+        <div className="woff-callout-prism flex items-start gap-2 p-2 text-[var(--text-primary)]">
+          <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-prism-strong)]" aria-hidden="true" />
           <p className="font-medium">
             Review the tip carefully before advancing past this milestone.
           </p>
@@ -829,10 +851,10 @@ export const PuzzleSwitchDossierBody = memo(function PuzzleSwitchDossierBody({
         >
           {sw.scope}
         </span>
-        <span className="woff-badge-rose rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
+        <span className="woff-badge-muted rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
           Wt {sw.minWeight}+
         </span>
-        <span className="woff-badge-emerald rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
+        <span className="woff-badge-muted rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium">
           {sw.element} {sw.minResistance}+
         </span>
       </div>
@@ -919,9 +941,9 @@ const SANDSTALKER_COLS = [1, 2, 3, 4, 5] as const;
 const SANDSTALKER_PRIMARY_UNITS: Readonly<
   Record<string, { badge: string; label: string }>
 > = {
-  B2: { badge: 'woff-pin-l', label: 'Terra (3)' },
-  D4: { badge: 'woff-pin-m', label: 'Shelke (2)' },
-  A5: { badge: 'woff-pin-s', label: 'Vivi (1)' },
+  B2: { badge: 'woff-badge-royal', label: 'Terra (3)' },
+  D4: { badge: 'woff-badge-prism', label: 'Shelke (2)' },
+  A5: { badge: 'woff-badge-muted', label: 'Vivi (1)' },
 };
 
 const SandstalkerGridReference = memo(function SandstalkerGridReference() {
@@ -978,7 +1000,7 @@ const SandstalkerGridReference = memo(function SandstalkerGridReference() {
                       </div>
                       {unit && (
                         <span
-                          className={`${unit.badge} mt-0.5 inline-block rounded px-1.5 py-0.5 font-sans text-[10px] font-bold`}
+                          className={`${unit.badge} mt-0.5 inline-block rounded px-1.5 py-0.5 font-sans text-[11px] font-semibold`}
                         >
                           {unit.label}
                         </span>
@@ -1042,9 +1064,9 @@ export const MinigameDossierBody = memo(function MinigameDossierBody({
       )}
 
       {minigame.baseVsMaximaNote && (
-        <div className="woff-callout-rose flex items-start gap-2.5 p-3 text-xs text-[var(--text-primary)] sm:text-sm">
+        <div className="woff-callout-prism flex items-start gap-2.5 p-3 text-xs text-[var(--text-primary)] sm:text-sm">
           <AlertTriangle
-            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-rose-strong)]"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-prism-strong)]"
             aria-hidden="true"
           />
           <p className="font-semibold">

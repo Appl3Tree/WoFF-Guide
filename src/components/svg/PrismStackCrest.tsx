@@ -18,7 +18,7 @@ export function PrismStackCrest({ size = 36, className = '' }: PrismStackCrestPr
       className={className}
     >
       {/* Tactile offset storybook badge shadow */}
-      <rect x="4.5" y="4.5" width="39" height="39" rx="12" fill="var(--book-edge)" />
+      <rect x="4.5" y="4.5" width="39" height="39" rx="12" fill="var(--border-subtle)" />
 
       {/* Hardcover enamel medallion frame */}
       <rect
