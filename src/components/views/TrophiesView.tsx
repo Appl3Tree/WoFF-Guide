@@ -304,10 +304,9 @@ export function TrophiesView({
             aria-hidden="true"
           />
           <p>
-            <strong>Xbox One Workaround (Transcender of Time):</strong> If{' '}
-            <em>Transcender of Time</em> does not unlock right after finishing all 41 Base
-            Intervention Quests, replay 1–2 early Intervention Quests in the Girl’s Tearoom (0 Arma
-            Gems on replay) to trigger the unlock cleanly.
+            <strong>Xbox (Transcender of Time):</strong> If the achievement does not unlock after
+            all 41 Base Intervention Quests, finish the three Maxima postgame quests and try replaying
+            the first Tearoom quest for free (reported; exact unlock trigger not confirmed).
           </p>
         </div>
 

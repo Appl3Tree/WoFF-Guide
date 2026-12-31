@@ -293,7 +293,7 @@ export interface MurkriftEntry {
   spoilerSafeName?: string;
   scope: 'Dungeon' | 'Airship World Map' | 'Maxima';
   location: string;
-  recommendedLevel: number;
+  recommendedLevel: number | string;
   mirages: string;
   prismtunity: string;
   unlockNote?: string;

@@ -409,7 +409,7 @@ export const INTERVENTION_QUESTS: InterventionQuest[] = [
     "costArmaGems": 2,
     "unlockCondition": "Clear all \"The Five Cogna Lords\" quests.",
     "repeatable": false,
-    "bossOrEnemies": "Shantotto (x1) (Battle 1); Cenchos (x1) (Battle 2)",
+    "bossOrEnemies": "Phase 1: Shantotto — 360,000 HP (reported; some guides estimate 225k–300k). Phase 2: Cenchos.",
     "rewards": "Initial: Cenchos Memento (x1); Watera Seed (x1) (One-time clear; non-repeatable)",
     "trophyNote": "Opens Secret Quacheon 7 (Secret Area #14 for 'Thirst for the Undiscovered' + 3 chests for 'Treasure Liberator').",
     "warningNote": "ONE-TIME NON-REPEATABLE QUEST: Cannot be replayed once cleared. Enter Sunken Temple — Secret Quacheon 7 and open ALL 3 treasure chests immediately; Phase 1 Shantotto also has optional one-time victory dialogue if defeated instead of surviving.",
@@ -626,7 +626,7 @@ export const INTERVENTION_QUESTS: InterventionQuest[] = [
     "repeatable": true,
     "bossOrEnemies": "Shivalry★ (x1) (Battle 1); Golden Flan (x1) (Battle 2)",
     "rewards": "Initial: Shivalry Memento (x1); Blizzara Seed (x1) · Replay (0 Gems): Solid Frigicite (x1)",
-    "trophyNote": "Unlocks 'It's Just Justice' and completes all 41 Base Interventions for 'Transcender of Time' (replay 1–2 early quests on Xbox One if the unlock stalls).",
+    "trophyNote": "Unlocks 'It's Just Justice' and completes the set of 41 Base Interventions. If 'Transcender of Time' does not unlock on Xbox, try replaying the first Tearoom quest for free (reported workaround; not confirmed).",
     "warningNote": "Clear all 41 Base Interventions BEFORE telling Serafie 'Yes' for Operation Salvation so EX Dungeons A, B, and C open immediately after the True Ending.",
     "tags": [
       "base",
@@ -644,7 +644,7 @@ export const INTERVENTION_QUESTS: InterventionQuest[] = [
     "repeatable": true,
     "bossOrEnemies": "Omega God (x1)",
     "rewards": "Initial: Omega God prismarium; Resist Accuracy ↓ Seed (x1) · Replay (0 Gems): Hi-Potion (x1)",
-    "trophyNote": "Free DLC quest (Secret Memory Key Item) — NOT required for 'Transcender of Time', awards Omega God Prismarium.",
+    "trophyNote": "Free DLC quest (Secret Memory Key Item). Awards the Omega God Prismarium; does not count toward the 41 Base Interventions for EX Dungeons.",
     "tags": [
       "dlc",
       "postgame"
@@ -2582,7 +2582,7 @@ export const MURKRIFTS: MurkriftEntry[] = [
     "name": "Pyreglow Forest Murkrift (Sharqual)",
     "scope": "Dungeon",
     "location": "Pyreglow Forest — Branch 2",
-    "recommendedLevel": 12,
+    "recommendedLevel": "12–13 (varies across guides)",
     "mirages": "Sharqual ×4",
     "prismtunity": "Use fire attacks.",
     "unlockNote": "Ideal candidate for 'Sweet Revenge' once your stacks hit Lv. 14+.",

@@ -71,7 +71,7 @@ requireCues(
   /41\s+Base\s+Intervention/i,
   /Operation\s+Salvation/i,
   /EX\s+Dungeons\s+A,\s*B,\s*and\s+C/i,
-  /replay\s+1-2\s+early/i,
+  /\btry\s+(?:replaying|to\s+replay)\s+the\s+first\s+Tearoom\s+quest\b[^.!?]*\bnot\s+confirmed\b/i,
 );
 
 // 4. Hard 99-Mirajewel Inventory Cap

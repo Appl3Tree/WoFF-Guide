@@ -80,7 +80,7 @@ export const GRYMOIRE_PRIMER_GUIDE: Record<
       'Maxima Endgame Loop: Claim all 20 Avatar Change Champion Jewels (incl. Noctis Fishing 10k→Leviathan→20k, 5 Old Journalist Notes, and 5 white cat Old Personal Postings), clear the Hidden Dungeon, break all 6 Airship Elemental Seals, challenge Nine Bean Coffee, and unlock the Secret Ending.',
     ],
     warning:
-      'Xbox One Bug Note: If Transcender of Time fails to unlock after clearing all 41 Base Intervention Quests, replay 1–2 early Intervention Quests in the Girl’s Tearoom to trigger the unlock.',
+      'If Transcender of Time does not unlock on Xbox after all 41 Base Intervention Quests, finish the three Maxima postgame quests and try replaying the first Tearoom quest (reported; exact unlock trigger not confirmed).',
   },
 };
 

@@ -2431,7 +2431,7 @@ export const WOFF_ACHIEVEMENTS: AchievementEntry[] = [
       "switch"
     ],
     "conditionSafe": "Defeated your first murkrift Mirage.",
-    "guideTip": "Clear any of the 19 Base Murkrifts (Pyreglow Forest Branch 2 Lv. 12 Sharquals is the earliest).",
+    "guideTip": "Clear any of the 19 Base Murkrifts. The earliest is the Sharqual Murkrift in Pyreglow Forest Branch 2, Lv. 12–13 (varies across guides).",
     "tags": [
       "base"
     ]
@@ -2546,7 +2546,7 @@ export const WOFF_ACHIEVEMENTS: AchievementEntry[] = [
       "switch"
     ],
     "conditionSafe": "Completed every last intervention battle.",
-    "guideTip": "Complete all 41 Base Intervention Quests in the Girl’s Tearoom (82 Arma Gems; Free DLC ‘A Bridge’s Woes’ is excluded, while the 3 Maxima postgame quests unlock Cecil, Zack, and Serah’s Jewels for ‘Save the World’). Xbox Bug Workaround: if it does not pop after #41, replay 1–2 early quests for free.",
+    "guideTip": "Complete all 41 Base Intervention Quests in the Girl’s Tearoom (82 Arma Gems). If the Xbox achievement stays locked, clear the three Maxima postgame quests and try replaying the first Tearoom quest for free (reported; exact unlock trigger not confirmed). The three Maxima quests also earn Jewels for ‘Save the World’ and do not count toward the EX Dungeon gate.",
     "watchpoint": true,
     "tags": [
       "base",

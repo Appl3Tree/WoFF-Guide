@@ -301,7 +301,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       tactics: [
         'Keep the Warrior of Light medal equipped for “Where Art Thou, Smoochy-Poo?” and finish Princess Goblin★ with Oversoul for “Love Tap.” You can replay this quest for free if you miss the finishing blow.',
         'The quest battle won’t let you catch Princess Goblin★. After the quest, look for her in the Cornelia Region and inflict Blind to catch her. If you beat her there instead, you can fight her again at the Coliseum.',
-        'Catch Babyhemoth and Moogle here. Return to Branch 2’s Sharqual Murkrift around Lv. 14 with Thunder for damage and Fire to open a Prismtunity.',
+        'Catch Babyhemoth and Moogle here. The Branch 2 Sharqual Murkrift is Lv. 12–13 (varies across guides). Return around Lv. 14 with Thunder for damage and Fire to open a Prismtunity.',
       ],
       linkedMirageIds: ['mir-070', 'mir-076', 'mir-080', 'mir-086', 'mir-104', 'mir-217'],
       linkedInterventionIds: ['int-01', 'int-02'],
@@ -1044,7 +1044,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       tactics: [
         'Unstack Lann cleanly when Quacho Queen drops into red HP and finish her with Lann’s solo attack or item for “Accursed Man-thing!”',
         '100 Dark Resistance (Floating Eye, Undead Princess, Mordskull, Deathskull, Werebat) completely nullifies Tonberry King’s Everyone’s Grudge.',
-        'You don’t have to beat Shantotto to finish “The Sunken Temple’s Secret.” The first fight ends on its own after several turns. Winning that fight gives different dialogue. Then beat Cenchos to open Secret Quacheon 7 and collect the Curaga Mirajewel and two Ability Seeds.',
+        'Shantotto has 360,000 HP in the first fight of “The Sunken Temple’s Secret” (reported; some guides estimate 225k–300k). The fight ends on its own after several turns if you just want to clear the quest; winning gives different dialogue. Then beat Cenchos to open Secret Quacheon 7 and collect the Curaga Mirajewel and two Ability Seeds.',
       ],
       linkedMirageIds: ['mir-107', 'mir-111', 'mir-112', 'mir-129', 'mir-130', 'mir-133', 'mir-156', 'mir-181', 'mir-214', 'mir-215'],
       linkedInterventionIds: ['int-13'],
@@ -1317,7 +1317,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       tactics: [
         'Clear any unfinished Tearoom quests before you say “Yes” to Serafie. Finish the 41 original-game quests and claim their rewards to avoid repeating the final fight later.',
         'Bahamut★ (Megaflare) and Odin★ join Behemonster as top-tier XL Mega Mirages for postgame farming and superbosses.',
-        'Open and read every Girl’s Diary in Key Items if you also aim for 100% Who’s Who completion.',
+        'Open and read every Girl’s Diary in Key Items for Who’s Who. On PS4 and Switch, a New Game+ bug hides Rydia’s “Prismarium Prison Breaks” section even if Who’s Who shows 100%. Keep your original save if you want to read it; it is not required for any trophy.',
       ],
       linkedMirageIds: ['mir-202', 'mir-203', 'mir-204', 'mir-205'],
       linkedInterventionIds: ['int-37', 'int-38', 'int-39', 'int-40'],
@@ -1346,7 +1346,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
             'Prioritize Dispel, Haste, and Reflect Seeds (4 Gems each), then Death (for EX Dungeon Z XP farming), Flare, and Ultima only for active endgame stacks. Never trade Arma Gems for Gil until all Medals & Jewels are bought!',
           items: [
             { item: 'Dispel / Haste / Reflect Seeds', cost: '4 Arma Gems each', recommended: true, note: 'Core endgame utility trio' },
-            { item: 'Death Seed', cost: '10 Arma Gems', recommended: true, note: 'Quickly wipes EX Dungeon Z Behemoth stacks' },
+            { item: 'Death Seed', cost: '10 Arma Gems', recommended: true, note: 'Can instantly KO EX Dungeon Z Behemoth stacks (odds not confirmed)' },
             { item: 'Flare / Holy / Meteor / Arise Seeds', cost: '10 Arma Gems each', recommended: true, note: 'Endgame superboss & Time Attack staples' },
             { item: 'Ultima Seed', cost: '15 Arma Gems', recommended: true, note: 'Top AoE finisher for Time Attacks' },
             { item: 'Quake / Bio / Regen / Bravery / Faith / Abyss Seeds', cost: '4 Arma Gems each' },
@@ -1360,7 +1360,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
         'Start “Vestiges of Life” with Serafie: speak to the Girl in the Tearoom, visit Sherlotta, fight through the short Icicle Ridge path to defeat Kyubi, then return to the Tearoom and answer “No” when Serafie asks to start the finale. Claim the Miniventure reward in your Adventure Log for the Tamamohimé and Kyubi Mementos and transfigure Tama for “Nine Lives.” Show Tamamohimé at Besaid Shore (#32) and defeat 6 Minotaurs in Big Bridge Segment 2 (#35) to finish all 35 Miniventures (“People Pleaser”). Before starting Operation Salvation, finish and claim rewards for all 41 Base Tearoom Interventions (#1–#41 Base only, ending with #35 “A Smidge of Micro-Envy” and #41 “Cold, Hard Justice”) for “Transcender of Time.” Free DLC #42 “A Bridge’s Woes” (Omega God) is optional and does not count toward the 41-quest gate.',
       tactics: [
         'Verify 41/41 Base Interventions (82 Arma Gems) with rewards claimed in the Girl’s Tearoom — do NOT count Free DLC #42 or Maxima #43–#45 toward the 41-base pre-Salvation gate.',
-        'Xbox One Workaround: If “Transcender of Time” fails to pop after your 41st Base Intervention, replay 1–2 early Tearoom quests for free until it unlocks.',
+        'If “Transcender of Time” does not unlock on Xbox after all 41 Base Interventions, finish the three Maxima postgame quests and try replaying the first Tearoom quest for free (reported; exact unlock trigger not confirmed). The EX Dungeon gate still only checks the 41 Base Interventions.',
         'Miniventure #35 Minotaurs ONLY spawn in Big Bridge Segment 2 — do not hunt Segments 1, 3, or 4.',
         'Omega God (#42 “A Bridge’s Woes”) masters around Lv. 35–45 (46 SP), making it one of the fastest free boards toward Legendary Caretaker.',
       ],
@@ -1479,7 +1479,7 @@ const VOLUME_STEPS: WalkthroughVolume['steps'][] = [
       details:
         'Camp beside the Wellspring Woods save crystal in EX Dungeon Z Area 6 with EXP Boost + Lure Mirajewels equipped (remove Stealth!). Power your two main endgame stacks (such as Ponini/Reynn/Holy Dragon + Zapt/Lann/Ramuh★) plus Behemonster and Bahamut★ to Lv. 99 while rotating 6 reserve Mirages through your party to master 100 Mirage Boards for “Legendary Caretaker” and cross 500 battles for “Battle Fanatic.”',
       tactics: [
-        'The Death Mirajewel or Seed reliably one-shots Area 6 Behemoth stacks; Ramuh★ Judgement Bolt and Bahamut★ Megaflare sweep Kraken and the remaining waves quickly.',
+        'The Death Mirajewel or Seed can instantly KO Area 6 Behemoth stacks when it lands (exact odds not confirmed). Keep Ramuh★ Judgement Bolt or Bahamut★ Megaflare ready for misses, Kraken, and the other waves.',
         'Master all standalone ★ Sui Generis and DLC/Maxima boards first (Lv. 45–60 each) before tackling multi-branch families.',
         'Heal free at the Area 6 save crystal after every wave — zero item burn.',
       ],
